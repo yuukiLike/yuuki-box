@@ -12,9 +12,9 @@ const metadata = pageMetadata(Astro.url.pathname);
   <DefaultPageTitle />
   <ReadingStatus />
 </div>
-<div class="page-topics" data-topic={metadata?.color}>
-  {metadata && <TopicTags tags={metadata.tags} color={metadata.color} />}
-</div>
+{metadata?.tags?.length ? <div class="page-topics" data-topic={metadata.color}>
+  <TopicTags tags={metadata.tags} color={metadata.color} />
+</div> : null}
 {metadata?.description && <p class="page-description">{metadata.description}</p>}
 <LearningGuide />
 

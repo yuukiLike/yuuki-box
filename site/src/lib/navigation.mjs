@@ -40,7 +40,7 @@ export const navigation = [
         label: '选读：工具调用简史',
         tags: ['Agent 历史'],
         items: [
-          page('ai-from-scaling/extra-tool-use-story', '工具调用简史：ReAct、函数调用、MCP 与 Skills', ['Agent 历史', '选读'], '番外 · 工具调用简史'),
+          page('ai-from-scaling/extra-tool-use-story', '工具调用简史：ReAct、函数调用、MCP 与 Skills', ['Agent 历史'], '番外 · 工具调用简史'),
         ],
       },
     ],
@@ -48,18 +48,19 @@ export const navigation = [
   {
     label: 'MCP 案例',
     color: 'emerald',
-    description: '天气主线之后的扩展案例：Blender 建模、GitHub 修复验证与选修音乐工作台。',
-    tags: [topic('项目选择', 'mcp-projects'), topic('天气工具', 'ai-from-scaling/07-weatherkit-mcp'), topic('Blender', 'ai-from-scaling/05-blender-mcp'), topic('GitHub', 'ai-from-scaling/06-github-lab-mcp'), topic('音乐选修', 'ai-from-scaling/07-music-space-mcp')],
+    description: '缓存命中率、Blender 建模与 GitHub 修复验证。音乐案例为选修。',
+    tags: [topic('缓存 Statusbar', 'mcp-projects/codex-cache-statusline'), topic('Blender', 'ai-from-scaling/05-blender-mcp'), topic('GitHub', 'ai-from-scaling/06-github-lab-mcp'), topic('钢琴排练台', 'ai-from-scaling/07-music-space-mcp')],
     items: [
-      page('mcp-projects', 'MCP 案例：工具与验证目标', ['选做', '项目入口']),
+      page('mcp-projects', '案例索引', []),
+      page('mcp-projects/codex-cache-statusline', 'Codex 缓存 Statusbar', []),
       page('ai-from-scaling/05-blender-mcp', 'Blender MCP：参数建模、预览与 STL 导出', ['Blender', '3D 建模'], 'Blender MCP · 参数建模'),
       page('ai-from-scaling/06-github-lab-mcp', 'GitHub MCP：复现 bug、验证修复与补丁对照', ['GitHub', '修复验证'], 'GitHub MCP · 修复验证'),
       {
-        label: '选修：音乐 MCP',
-        tags: ['选修', 'MIDI', '视频导出'],
+        label: '音乐 MCP',
+        tags: ['MIDI', '视频导出'],
         items: [
-          page('ai-from-scaling/07-music-space-mcp', '选修 1：MIDI 钢琴排练台', ['选修', 'MIDI', 'Three.js']),
-          page('ai-from-scaling/08-music-photo-mcp', '选修 2：舞台预演台', ['选修', '舞台布局', '视频导出']),
+          page('ai-from-scaling/07-music-space-mcp', 'MIDI 钢琴排练台', ['Three.js']),
+          page('ai-from-scaling/08-music-photo-mcp', '舞台预演台', ['舞台布局', '视频导出']),
         ],
       },
     ],
@@ -88,7 +89,7 @@ export const navigation = [
       {
         label: '选读：配置与实验',
         collapsed: true,
-        tags: ['选读', '工作流配置', '路线对照'],
+        tags: ['工作流配置', '路线对照'],
         items: [
           page('issue-garden/01-first-scan', '扫描配置：生成候选 Issue 清单', ['问题发现', 'Actions']),
           page('issue-garden/02-first-repair', '修复练习：复现问题并验证补丁', ['修复验证']),
@@ -130,9 +131,9 @@ export const navigation = [
       },
       {
         label: '选读：容量与工程实现',
-        tags: ['选读', '内存计算', '工程实现'],
+        tags: ['内存计算', '工程实现'],
         items: [
-          page('kv-cache/00-why-so-large', '选读 · KV 容量：层数、token 与数据精度', ['选读', '内存计算']),
+          page('kv-cache/00-why-so-large', '选读 · KV 容量：层数、token 与数据精度', ['内存计算']),
           { label: '交互实验：计算 KV Cache 内存容量', link: '/labs/kv-memory/', tags: ['交互实验', '内存计算'] },
           page('kv-cache/04-deepseek-harness', '进阶 · Harness：请求装配与缓存复用', ['Harness', '请求装配']),
           page('kv-cache/05-pi', '进阶 · Pi：用量映射、缓存计费与预热', ['Pi', '用量统计']),
@@ -194,10 +195,10 @@ export const navigation = [
       },
       {
         label: '选读：API 额度与多模态',
-        tags: ['选读', 'API', '语音与图片'],
+        tags: ['API', '语音与图片'],
         items: [
           page('agent-engineering/openai-api', 'OpenAI API：额度、图片与语音', ['API 额度', '图片生成', 'TTS', topic('社区妙用', 'agent-engineering/openai-api#community-ideas')], 'OpenAI API · 额度与妙用'),
-          page('agent-engineering/openai-api-projects', '选修：OpenAI 语音、音乐与多模态项目', ['选修', '语音项目', '音乐制作', '多模态', 'API 用量'], '选修 · OpenAI 多模态项目'),
+          page('agent-engineering/openai-api-projects', 'OpenAI 语音、音乐与多模态项目', ['语音项目', '音乐制作', '多模态', 'API 用量'], 'OpenAI 多模态项目'),
         ],
       },
     ],
@@ -220,12 +221,12 @@ export const navigation = [
       },
       {
         label: '进阶选读：故障、安全与迁移',
-        tags: ['选读', '复杂任务'],
+        tags: ['复杂任务'],
         items: [
           page('ai-practices/03-error-to-fix', '故障修复：Sentry Seer 定位根因与生成补丁', ['Sentry Seer', '调试']),
           page('ai-practices/04-security-autofix', '安全修复：从扫描告警追到修复验证', ['CodeQL', '漏洞修复']),
           page('ai-practices/06-code-migration', '代码迁移：限定升级范围与核对关联改动', ['版本升级', '迁移']),
-          page('ai-practices/your-workflow', '工作流选读：复现、修复、验收与返工分析', ['工作流', '验收', '选读']),
+          page('ai-practices/your-workflow', '工作流选读：复现、修复、验收与返工分析', ['工作流', '验收']),
         ],
       },
     ],
@@ -244,10 +245,10 @@ export const navigation = [
       page('ai-communication/05-failure', '5 · 通信失败：超时、取消与远端执行', ['超时', '取消']),
       {
         label: '进阶选读：真实连接与源码追踪',
-        tags: ['选读', '断线重连', '项目源码'],
+        tags: ['断线重连', '项目源码'],
         items: [
-          page('ai-communication/03-sse-http', 'HTTP SSE：断线重连与结束状态', ['选读', 'SSE', '断线重连']),
-          page('ai-communication/06-yuuki', '6 · Yuuki：在项目中追踪通信路径', ['选读', '代码追踪']),
+          page('ai-communication/03-sse-http', 'HTTP SSE：断线重连与结束状态', ['SSE', '断线重连']),
+          page('ai-communication/06-yuuki', '6 · Yuuki：在项目中追踪通信路径', ['代码追踪']),
         ],
       },
     ],
@@ -275,7 +276,7 @@ export const navigation = [
           page('wasm', 'Wasm 入门：JavaScript 与模块调用边界', ['WebAssembly']),
           { label: '交互实验：JavaScript 调用 Wasm 整数加法', link: '/labs/wasm-bridge/', tags: ['交互实验', 'Wasm'] },
           page('wasm/workers-and-memory', 'Worker：内存、数据搬运与任务取消', ['Worker', '内存']),
-          page('wasm/browser-ai', '进阶选读：浏览器 AI 与模型运行时', ['选读', 'WebGPU', '推理运行时']),
+          page('wasm/browser-ai', '进阶选读：浏览器 AI 与模型运行时', ['WebGPU', '推理运行时']),
         ],
       },
       {
@@ -296,7 +297,7 @@ export const navigation = [
     items: [
       page('tts/让-Yuuki-开口说第一句话', 'TTS：合成并播放中文', ['语音合成']),
       page('tts', '语音工具总览：edge-tts、Whisper 与 Silero VAD', ['TTS', 'ASR', 'VAD']),
-      page('architecture/ai-and-speech-foundation', '进阶选读：语音、模型与运行时集成', ['选读', 'DeepSeek', 'Whisper']),
+      page('architecture/ai-and-speech-foundation', '进阶选读：语音、模型与运行时集成', ['DeepSeek', 'Whisper']),
     ],
   },
   {
@@ -365,9 +366,9 @@ export const navigation = [
       page('codex-cloud/04-agent-symphony', 'agent-symphony：云端事件与回放验证', ['Agent Symphony', '事件与回放']),
       {
         label: '选读：社区案例',
-        tags: ['选读', '社区案例'],
+        tags: ['社区案例'],
         items: [
-          page('codex-cloud/02-community', '社区做法：公开案例与界面截图', ['选读', '社区案例', '截图']),
+          page('codex-cloud/02-community', '社区做法：公开案例与界面截图', ['社区案例', '截图']),
         ],
       },
     ],
@@ -376,11 +377,11 @@ export const navigation = [
     label: 'Windows 本地 AI',
     color: 'emerald',
     description: '先用 RTX 5060 Ti 16GB 与 ComfyUI 完成 Qwen Image 出图，ACE-Step 配乐为选修。',
-    tags: [topic('本地运行基础', 'windows-local-ai'), topic('Qwen Image 出图', 'windows-local-ai/01-qwen-image'), topic('配乐选修', 'windows-local-ai/02-ace-step-music')],
+    tags: [topic('本地运行基础', 'windows-local-ai'), topic('Qwen Image 出图', 'windows-local-ai/01-qwen-image'), topic('ACE-Step 配乐', 'windows-local-ai/02-ace-step-music')],
     items: [
       page('windows-local-ai', 'Windows 本地 AI：图片与音乐生成', ['Windows', '本地模型'], 'Windows 本地 AI · 从这里开始'),
       page('windows-local-ai/01-qwen-image', '1 · Windows 第一次运行 Qwen Image', ['Qwen Image', 'ComfyUI', 'RTX 5060 Ti'], '1 · Qwen Image 首次出图'),
-      page('windows-local-ai/02-ace-step-music', '选修 · ACE-Step 1.5 Turbo：配乐生成', ['选修', 'ACE-Step', '音乐生成', 'ComfyUI'], '选修 · ACE-Step 配乐'),
+      page('windows-local-ai/02-ace-step-music', 'ACE-Step 1.5 Turbo：配乐生成', ['ACE-Step', '音乐生成', 'ComfyUI'], 'ACE-Step 配乐'),
     ],
   },
   {
@@ -389,7 +390,7 @@ export const navigation = [
     description: '先看跨设备使用流程，再按需阅读 Apple 登录、同步接口与数据库实现。',
     tags: [topic('使用流程', 'learning/apple-reading-sync#user-view'), topic('实现与部署', 'learning/apple-reading-sync#developer-view'), topic('Apple 登录', 'learning/apple-reading-sync#apple-setup')],
     items: [
-      page('learning/apple-reading-sync', '阅读同步：使用流程与实现', ['使用流程', '开发选读', 'Apple 登录'], '阅读同步 · 使用与实现'),
+      page('learning/apple-reading-sync', '阅读同步：使用流程与实现', ['使用流程', 'Apple 登录'], '阅读同步 · 使用与实现'),
     ],
   },
   {
@@ -399,7 +400,7 @@ export const navigation = [
     tags: [topic('模型分类', 'appendix/openai-api-models#类型速查'), topic('语音与图片', 'appendix/openai-api-models'), topic('停用计划', 'appendix/openai-api-models#已弃用但尚未停用')],
     items: [
       page('appendix/openai-api-models', '附录 OpenAI API 模型分类与选型', ['OpenAI API', '模型选型', '分类查阅']),
-      page('rag', 'RAG：检索、引用与资料更新', ['选读']),
+      page('rag', 'RAG：检索、引用与资料更新', []),
     ],
   },
 ];

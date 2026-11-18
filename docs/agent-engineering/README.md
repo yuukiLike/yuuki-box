@@ -28,7 +28,7 @@
 
 调用前后自动检查见 [AI Hooks](hooks.md)：比较配置与插件事件，分清执行前拒绝、执行后反馈和 Stop 续跑。
 
-后续七课是实现建议，片段<mark class="caution">尚未接入本仓库 runtime</mark>。先跑入门，再按需选做。MCP / Skills 字段以当前规范为准。资料核对：2026-10-23。
+后续七课提供实现建议，片段<mark class="caution">尚未接入本仓库 runtime</mark>。先运行入门示例，再按需查阅。MCP / Skills 字段以当前规范为准。资料核对：2026-10-23。
 
 ## 能力分类：MCP、Skill、Hook、Computer Use 与 Harness
 

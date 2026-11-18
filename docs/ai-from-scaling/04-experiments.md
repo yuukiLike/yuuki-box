@@ -102,7 +102,7 @@ pnpm demo:harness --write-to "$AI_CANCEL_DIR/summary.md"
 ```
 
 <details>
-<summary>四小时路线选做：对照训练计算与上下文</summary>
+<summary>对照训练计算与上下文</summary>
 
 先完成[字符模型训练](02-train-a-model.md)，再做下面的对照。
 

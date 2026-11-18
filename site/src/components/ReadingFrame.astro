@@ -10,7 +10,7 @@ const metadata = pageMetadata(Astro.url.pathname);
 <div class:list={['reading-frame', { 'with-toc': Boolean(toc), 'directory-frame': isDirectory }]} data-topic={metadata?.color}>
   <div class="main-pane"><slot /></div>
   {toc && <aside class="reading-toc print:hidden">
-    {metadata && <div class="outline-topics"><TopicTags tags={metadata.tags} color={metadata.color} /></div>}
+    {metadata?.tags?.length ? <div class="outline-topics"><TopicTags tags={metadata.tags} color={metadata.color} /></div> : null}
     <slot name="right-sidebar" />
   </aside>}
 </div>

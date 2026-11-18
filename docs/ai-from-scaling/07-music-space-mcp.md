@@ -1,6 +1,6 @@
-# 选修 · 音乐 1：用 MCP 控制钢琴排练台
+# MIDI 钢琴排练台
 
-[MCP 案例](../mcp-projects/README.md)的音乐选修，可独立开始；初次接入先看[Codex MCP 入门](00-codex-mcp.md)。
+本案例可独立运行。初次接入可查阅[Codex MCP 入门](00-codex-mcp.md)。
 
 操作目标：<mark class="key">定位第八小节，独听第二声部</mark>，把音名对应到亮起的琴键，再对照实际 MCP 请求与结果。
 

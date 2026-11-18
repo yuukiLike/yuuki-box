@@ -10,10 +10,10 @@ interface Props {
 const { tags, color, linked = false } = Astro.props;
 ---
 
-<span class="topic-tags" data-topic={color}>
+{tags.length > 0 && <span class="topic-tags" data-topic={color}>
   {tags.map((tag) => linked && typeof tag !== 'string' ? (
     <a class="topic-tag" href={tag.href}>{tag.text}</a>
   ) : (
     <span class="topic-tag">{tagText(tag)}</span>
   ))}
-</span>
+</span>}

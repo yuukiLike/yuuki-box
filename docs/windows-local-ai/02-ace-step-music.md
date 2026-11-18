@@ -1,4 +1,4 @@
-# 选修 · ACE-Step 1.5 Turbo：Windows 配乐生成
+# ACE-Step 1.5 Turbo：Windows 配乐生成
 
 用 ACE-Step 1.5 Turbo 为竹林画面<mark class="key">生成 30 秒钢琴配乐</mark>，保存可剪辑素材。
 

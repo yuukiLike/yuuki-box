@@ -45,7 +45,9 @@
 
 ## 接入实际功能
 
-选做：[语音工具](../tts/README.md)检测人声并转写；[浏览器 AI](../wasm/browser-ai.md)比较关键字与语义查询；[Agent 工程实验](../agent-engineering/README.md)追踪启动、取消和恢复。
+- [语音工具](../tts/README.md)检测人声并转写。
+- [浏览器 AI](../wasm/browser-ai.md)比较关键字与语义查询。
+- [Agent 工程实验](../agent-engineering/README.md)追踪启动、取消和恢复。
 
 <div class="heading-alias" id="现有资料怎样放回学习地图" aria-hidden="true"></div>
 
