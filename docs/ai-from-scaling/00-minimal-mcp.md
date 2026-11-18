@@ -66,7 +66,7 @@ pnpm demo:mini-mcp
 # yuuki-box
 ……
 ## 下一步
-我随便写一个
+test
 ……
 --- Markdown 结束 ---
 [验证] 新进程已从同一文件读回记录。

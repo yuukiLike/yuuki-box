@@ -15,6 +15,7 @@ prev:
 | 目标 | 入口 | 额外准备 | 第一份成果 |
 | --- | --- | --- | --- |
 | 查询天气、筛选出门时段 | [本地 Apple 天气 MCP](../ai-from-scaling/07-weatherkit-mcp.md) | 样本可离线跑；真实查询需要 Apple 配置 | 一份带时间、来源与筛选依据的天气结果 |
+| 查看 Codex 缓存命中率 | [Codex 缓存命中率状态栏](codex-cache-statusline.md) | TypeScript，原生显示需 Codex 实验功能 | 一次可复查的工具调用 |
 | 改尺寸、检查模型并导出 | [Blender MCP](../ai-from-scaling/05-blender-mcp.md) | 本机 Blender | 可编辑模型、预览图与 STL |
 | 判断一个 bug 是否修好 | [GitHub MCP](../ai-from-scaling/06-github-lab-mcp.md) | 按原教程准备 GitHub 与本地实验环境 | 同一断言在基线、候选与参考修复中的对照 |
 | 选修 · MIDI 排练与琴键 | [钢琴排练台](../ai-from-scaling/07-music-space-mcp.md) | 按教程准备音乐 MCP 与示例 MIDI | 小节定位、独听与 GLB 导出 |
