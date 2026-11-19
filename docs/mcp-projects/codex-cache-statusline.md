@@ -1,3 +1,9 @@
+---
+prev:
+  link: /ai-from-scaling/07-weatherkit-mcp/
+  label: 本地 Apple 天气 MCP
+---
+
 # Codex 缓存 Statusbar
 
 用 MCP 查询输入缓存命中率。1,000 个输入 token 中有 950 个命中缓存，命中率为 95%。

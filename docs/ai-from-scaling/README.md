@@ -15,7 +15,7 @@
 | 1 · 最简 demo | [工具调用与文件读写](00-minimal-mcp.md) | 保存记录，重启服务后取回 |
 | 2 · 记录服务 | [MCP 服务：保存与取回](00-codex-mcp.md) | 在 Codex 会话中保存、取回本地记录 |
 | 3 · 天气查询 | [本地 Apple 天气 MCP](07-weatherkit-mcp.md) | 离线样本、WeatherKit 配置与天气查询 |
-| 其他案例 | [MCP 案例](../mcp-projects/README.md) | 建模与修复验证；音乐案例为选修 |
+| 其他案例 | [MCP 案例](../mcp-projects/README.md) | 缓存命中率、STL 模型、修复验证报告或舞台短片 |
 
 最简 demo 用脚本编排真实 MCP 调用与文件读写；第一节即可完成运行验证，客户端实现细节按需阅读。
 
@@ -87,9 +87,11 @@ Transformer 实现可先复习 [Attention 与 KV Cache](../kv-cache/02-attention
 
 接入 Yuuki 读[共享运行时](../../examples/shared/runtime/README.md)与[可取消和恢复的运行](../agent-engineering/05-harness-vertical-slice.md)。MCP 用 Markdown 持久化；最简 demo 清理临时记录，Codex 保留日常记录。小型 Harness 事件仅存在内存与终端，持久化和恢复留到工程专题。
 
-## 音乐 MCP（选修）
+<div class="heading-alias" id="音乐-mcp选修" aria-hidden="true"></div>
 
-选修案例包括[钢琴排练台](07-music-space-mcp.md)或[舞台预演台](08-music-photo-mcp.md)：对照真实 MCP 参数、结果与模型变化，练习定位独听、部件调整和 PNG／MP4／GLB 导出。两篇共用本地存储、时间轴与工具，不作为天气主线前置，也无需先完成模型训练。
+## 音乐 MCP
+
+在[钢琴排练台](07-music-space-mcp.md)定位小节、独听声部；在[舞台预演台](08-music-photo-mcp.md)调整部件与机位，导出 PNG／MP4／GLB。两个场景共用本地存储、时间轴与 MCP 工具。
 
 ## 番外：工具调用怎样长成 Agent
 

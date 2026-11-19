@@ -22,7 +22,7 @@
 
 使用 OpenAI 赠额前，读 [API：额度、图片与语音](openai-api.md)，确认领取、到期与用途。第二课脚本使用 DeepSeek，OpenAI 入门另列。
 
-语音笔记、口答复习与选修音乐案例见[OpenAI API 小项目](openai-api-projects.md)，按输入、API 与本地处理组织实验。
+语音笔记、口答复习与配乐案例见[OpenAI API 小项目](openai-api-projects.md)，按输入、API 与本地处理组织实验。
 
 </details>
 

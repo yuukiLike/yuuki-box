@@ -3,8 +3,8 @@ prev:
   link: /ai-from-scaling/00-codex-mcp/
   label: MCP 记录服务
 next:
-  link: /mcp-projects/
-  label: MCP 工具案例
+  link: /mcp-projects/codex-cache-statusline/
+  label: Codex 缓存 Statusbar
 ---
 
 # Apple 天气 MCP：从查询天气到安排出门
@@ -274,4 +274,4 @@ pnpm check:weatherkit-mcp
 
 后续按需增加城市搜索、分钟级降雨或预警，先确认地区支持与缺失时的回答。
 
-返回[MCP 案例](../mcp-projects/README.md) · 选修[客户端与调用链实验](00-minimal-mcp.md) · 对照[MCP 官方天气教程](https://modelcontextprotocol.io/docs/develop/build-server)。
+[按成果选择其他 MCP 案例](../mcp-projects/README.md#按成果选择) · [客户端与调用链实验](00-minimal-mcp.md) · 对照[MCP 官方天气教程](https://modelcontextprotocol.io/docs/develop/build-server)。

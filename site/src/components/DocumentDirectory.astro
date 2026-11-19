@@ -44,7 +44,7 @@ function firstLink(items: StarlightRouteData['sidebar']): Extract<StarlightRoute
         <>
           <Heading id={`${prefix}-${index + 1}`} class:list={['directory-heading', { 'directory-heading-root': depth === 0 }]}>
             {preview ? (
-              <a class="directory-heading-link" href={preview.href}>{entry.label}</a>
+              <a class="directory-heading-link" href={metadata?.link ?? preview.href}>{entry.label}</a>
             ) : entry.label}
           </Heading>
           {metadata && <>

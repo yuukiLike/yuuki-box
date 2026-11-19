@@ -2,7 +2,7 @@
 
 围绕<mark class="key">可复用的成果</mark>组织实验：语音笔记、有声复习与音乐画面。各项按输入、调用与产物展开。
 
-领取、有效期与模型见[API 入门](openai-api.md)；音乐 MCP 与本地配乐为选修。
+领取、有效期与模型见[API 入门](openai-api.md)。
 
 以下均为待验证方案；能力核对：**2026-10-31**。仅完成文档设计，未付费调用。
 
@@ -67,7 +67,9 @@
 
 <div class="heading-alias" id="音乐从创作想法走到试听和画面" aria-hidden="true"></div>
 
-## 音乐（选修）：编排、试听与画面
+<div class="heading-alias" id="音乐选修编排试听与画面" aria-hidden="true"></div>
+
+## 音乐：编排、试听与画面
 
 OpenAI 生成**编排、歌词、说明、配图与旁白**；音乐工具负责生成或渲染音频。
 

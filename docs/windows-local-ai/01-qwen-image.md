@@ -183,6 +183,6 @@ ComfyUI 版本：
 
 已核对模型、节点、采样与 JSON 静态连接；**未在 Windows 目标环境实测，不保证耗时或峰值内存**。失败时保留报错、工作流和记录。
 
-选修：[用 ACE-Step 1.5 Turbo 生成配乐 →](02-ace-step-music.md)
+[用 ACE-Step 1.5 Turbo 生成配乐 →](02-ace-step-music.md)
 
 [返回 Windows 本地 AI 专题](README.md)。

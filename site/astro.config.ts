@@ -22,7 +22,7 @@ export default defineConfig({
       title: 'Yuuki 学习手记',
       credits: false,
       disable404Route: true,
-      description: '最简 MCP demo、天气工具与 Agent 工程学习资料，包含模型、通信、性能与语音，音乐案例为选修。',
+      description: '最简 MCP demo、天气工具与 Agent 工程学习资料，包含模型、通信、性能、语音与音乐案例。',
       locales: { root: { label: '简体中文', lang: 'zh-CN' } },
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/yuukiLike/yuuki-box' }],
       customCss: ['./src/styles/custom.css'],

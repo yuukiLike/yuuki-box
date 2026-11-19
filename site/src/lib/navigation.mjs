@@ -47,11 +47,11 @@ export const navigation = [
   },
   {
     label: 'MCP 案例',
+    link: '/mcp-projects/',
     color: 'emerald',
-    description: '缓存命中率、Blender 建模与 GitHub 修复验证。音乐案例为选修。',
+    description: '查询缓存命中率、导出 STL、验证 GitHub 补丁，或用音乐时间轴排练和导出短片。',
     tags: [topic('缓存 Statusbar', 'mcp-projects/codex-cache-statusline'), topic('Blender', 'ai-from-scaling/05-blender-mcp'), topic('GitHub', 'ai-from-scaling/06-github-lab-mcp'), topic('钢琴排练台', 'ai-from-scaling/07-music-space-mcp')],
     items: [
-      page('mcp-projects', '案例索引', []),
       page('mcp-projects/codex-cache-statusline', 'Codex 缓存 Statusbar', []),
       page('ai-from-scaling/05-blender-mcp', 'Blender MCP：参数建模、预览与 STL 导出', ['Blender', '3D 建模'], 'Blender MCP · 参数建模'),
       page('ai-from-scaling/06-github-lab-mcp', 'GitHub MCP：复现 bug、验证修复与补丁对照', ['GitHub', '修复验证'], 'GitHub MCP · 修复验证'),
@@ -376,7 +376,7 @@ export const navigation = [
   {
     label: 'Windows 本地 AI',
     color: 'emerald',
-    description: '先用 RTX 5060 Ti 16GB 与 ComfyUI 完成 Qwen Image 出图，ACE-Step 配乐为选修。',
+    description: '在 RTX 5060 Ti 16GB 上运行 ComfyUI，用 Qwen Image 出图，用 ACE-Step 配乐。',
     tags: [topic('本地运行基础', 'windows-local-ai'), topic('Qwen Image 出图', 'windows-local-ai/01-qwen-image'), topic('ACE-Step 配乐', 'windows-local-ai/02-ace-step-music')],
     items: [
       page('windows-local-ai', 'Windows 本地 AI：图片与音乐生成', ['Windows', '本地模型'], 'Windows 本地 AI · 从这里开始'),
@@ -410,7 +410,7 @@ export const tagText = (tag) => typeof tag === 'string' ? tag : tag.text;
 export function starlightSidebar(items = navigation, inheritedColor = 'sky') {
   return items.map(({ tags, description, sidebarLabel, color = inheritedColor, ...item }) => {
     // Starlight 会自动展开当前页的祖先分组，其余分组默认收起。
-    if (item.items) return { collapsed: true, ...item, items: starlightSidebar(item.items, color) };
+    if (item.items) return { label: item.label, collapsed: item.collapsed ?? true, items: starlightSidebar(item.items, color) };
     if (item.autogenerate) return { ...item, autogenerate: { ...item.autogenerate, attrs: { 'data-topic': color } } };
     return { ...item, label: sidebarLabel ?? item.label, attrs: { 'data-topic': color, title: item.label, 'aria-label': item.label } };
   });

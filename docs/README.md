@@ -18,12 +18,12 @@
 
 首页提供目录与继续阅读，章节目标默认折叠。点击“开始”选择任务，浏览其他章节不替换任务，点击“完成”结束。
 
-各专题可独立选学：先完成最小实验，再读机制和工程选读。**MCP：最简 demo → 记录服务 → 本地天气 → 其他案例 → 远程授权；音乐选修。** 云端从 for-safe 只读任务开始。
+先运行最小实验，再读原理和工程实现。**MCP：最简 demo → 记录服务 → 本地天气 → 其他案例 → 远程授权。** 云端从 for-safe 只读任务开始。
 
 | 需要时查阅的专题 | 从哪里出发 | 第一份成果 |
 | --- | --- | --- |
 | **MCP 入门** | [最简 demo](ai-from-scaling/00-minimal-mcp.md) → [记录服务](ai-from-scaling/00-codex-mcp.md) → [天气](ai-from-scaling/07-weatherkit-mcp.md) | 工具调用、本地读写与外部查询 |
-| **MCP 案例** | [天气、Blender、GitHub 与音乐项目](mcp-projects/README.md) | 一个兴趣项目及工具产物 |
+| **MCP 案例** | [缓存、Blender、GitHub 与音乐项目](mcp-projects/README.md) | 一个兴趣项目及工具产物 |
 | **远程 MCP 与授权** | [Supabase × WeatherKit](ai-communication/weather-mcp/README.md) | 凭证、登录、权限与天气查询 |
 | **Issue 自动化与 AI 协作** | [完整方案](issue-garden/README.md) | 任务、审查、通知与多 AI 演进 |
 | **模型基础** | [参数、概率与训练](ai-from-scaling/01-understand-models.md) | 字符模型、预测与参数更新 |
@@ -53,9 +53,9 @@
 
 ### MCP 案例
 
-从[案例总览](mcp-projects/README.md)选择案例，核对前置与验证边界；记录服务在天气之前；Blender、GitHub 与音乐按需选读。
+[案例总览](mcp-projects/README.md)列出各项目的运行条件与产物。
 
-天气先验证离线样本；音乐为选修，可用[钢琴排练台](ai-from-scaling/07-music-space-mcp.md)定位小节与独听，或在[舞台预演台](ai-from-scaling/08-music-photo-mcp.md)调整部件、机位并导出 PNG／MP4／GLB；均不以模型／Harness 为前置。
+在[钢琴排练台](ai-from-scaling/07-music-space-mcp.md)定位小节、独听声部，或在[舞台预演台](ai-from-scaling/08-music-photo-mcp.md)调整部件与机位，导出 PNG／MP4／GLB。
 
 ### 远程 MCP 与授权
 
@@ -139,7 +139,7 @@ Memory 仅选读，不列课程或前置。
 
 ### Windows 本地 AI
 
-按 RTX 5060 Ti 16GB、i5-10400F、16GB 内存，从[本地基础](windows-local-ai/README.md)到 [Qwen Image](windows-local-ai/01-qwen-image.md)安装 ComfyUI 并完成出图；[ACE-Step 配乐](windows-local-ai/02-ace-step-music.md)为选修，先用短曲观察资源关系。
+按 RTX 5060 Ti 16GB、i5-10400F、16GB 内存，从[本地基础](windows-local-ai/README.md)到 [Qwen Image](windows-local-ai/01-qwen-image.md)安装 ComfyUI 并完成出图；用 [ACE-Step](windows-local-ai/02-ace-step-music.md) 生成 30 秒配乐，观察显存和内存占用。
 
 ### 阅读同步
 
