@@ -6,25 +6,51 @@ prev:
 
 # Codex 缓存 Statusbar
 
-用 MCP 查询输入缓存命中率。1,000 个输入 token 中有 950 个命中缓存，命中率为 95%。
+[缓存服务](../../examples/codex-cache-statusline/src/cache-stats-stdio.ts)根据 Codex 传来的当前线程累计用量，计算**已缓存输入 token ÷ 总输入 token**。它衡量输入复用率，不是上下文占用率。
+
+**版本限制：** 本机 `codex-cli 0.170.0` 的状态栏只能选择内置项目。下面的协议测试验证了服务返回的文本，未验证真实 CLI 页脚渲染。
+
+## 在 Codex 登记服务
+
+需要 Node.js ≥22.22、pnpm 11.14 和 Codex CLI。在仓库根目录运行：
+
+```sh
+pnpm install:codex-cache-statusline
+pnpm build:codex-cache-statusline
+codex mcp add cache-stats -- \
+  "$(command -v node)" \
+  "$PWD/examples/codex-cache-statusline/dist/src/cache-stats-stdio.js"
+codex mcp get cache-stats
+```
+
+已登记过 `cache-stats` 时，用同名命令更新路径。核对 `args` 指向上面编译的文件；`enabled` 仅表示已登记。[Codex MCP 配置](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)
+
+## Codex 原生状态栏
+
+在支持实验状态栏提供方的 CLI 中启动新会话：
+
+```sh
+codex --enable tui_extensions_statusline
+```
+
+打开 `/statusline` → **Choose a status line provider** → **输入缓存命中率**。实验提供方会替换默认状态栏，不是追加一项。
+
+Codex 从 `tools/list` 发现状态栏入口，刷新时通过 `resources/read` 传入 `thread.usage.total`，无需调用模型。缓存读取 950、总输入 1,000 时，服务返回 `Cache 95.0%`；有输入但零命中返回 `Cache 0.0%`；无有效用量返回 `Cache —`。
+
+协议参考 `0.171.0-alpha.13` 的[状态栏模板](https://github.com/openai/codex/blob/rust-v0.171.0-alpha.13/codex-rs/skills/src/assets/samples/create-statusline/SKILL.md)与[用量结构](https://github.com/openai/codex/blob/rust-v0.171.0-alpha.13/codex-rs/tui/src/chatwidget/statusline_state/usage.rs)。
 
 ## 本地工具验证
 
-在仓库根目录安装依赖并启动 MCP Inspector。
-
-```sh
-pnpm install:mini-mcp
-npx @modelcontextprotocol/inspector node examples/minimal-mcp/src/cache-stats-stdio.ts
-```
-
-连接服务后，在 Tools 中列出并调用 `get_cache_stats`。传入 `inputTokens: 1000` 和 `cachedInputTokens: 950`，预期返回 `{"hitRate":0.95}`。总输入为零时，`hitRate` 为 `null`。[TypeScript 服务](../../examples/minimal-mcp/src/cache-stats-stdio.ts)
+`pnpm check:codex-cache-statusline` 运行[协议测试](../../examples/codex-cache-statusline/tests/cache-statusline.test.ts)，用模拟线程用量检查资源响应，不需要 Codex 会话。
 
 <details>
-<summary>Codex 原生状态栏</summary>
+<summary>用 MCP Inspector 单独检查计算结果</summary>
 
-服务在 `tools/list` 中声明资源入口。Codex 刷新时用 `resources/read` 传入当前会话的用量，服务按 `thread.usage.total` 计算累计命中率并返回界面描述。刷新由 Codex 调度，无需请求模型。
+```sh
+npx @modelcontextprotocol/inspector node examples/codex-cache-statusline/dist/src/cache-stats-stdio.js
+```
 
-示例参考 `0.171.0-alpha.13` 的实验功能 `tui_extensions_statusline`。官方模板用模拟数据返回了 `Cache 95.0%` 的界面描述，真实会话渲染待验证。[状态栏模板](https://github.com/openai/codex/blob/rust-v0.171.0-alpha.13/codex-rs/skills/src/assets/samples/create-statusline/SKILL.md) · [用量数据结构](https://github.com/openai/codex/blob/rust-v0.171.0-alpha.13/codex-rs/tui/src/chatwidget/statusline_state/usage.rs)
+在 Tools 中调用 `get_cache_stats`：`inputTokens: 1000`、`cachedInputTokens: 950` 应返回 `{"hitRate":0.95}`。总输入为零时返回 `{"hitRate":null}`。这些数字来自手动输入，不是实时会话用量。
 
 </details>
 

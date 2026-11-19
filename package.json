@@ -8,6 +8,7 @@
     "docs:dev": "pnpm --dir site dev",
 
     "install:blender-mcp": "pnpm --dir examples/blender-mcp install --frozen-lockfile",
+    "install:codex-cache-statusline": "pnpm --dir examples/codex-cache-statusline install --frozen-lockfile",
     "install:codex-continue-mcp": "pnpm --dir examples/codex-continue-mcp install --frozen-lockfile",
     "install:github-lab-mcp": "pnpm --dir examples/github-lab-mcp install --frozen-lockfile",
     "install:mini-mcp": "pnpm --dir examples/minimal-mcp install --frozen-lockfile",
@@ -26,6 +27,7 @@
     "demo:weatherkit-mcp:live": "pnpm --dir examples/weatherkit-mcp live",
 
     "build:blender-mcp": "pnpm --dir examples/blender-mcp build",
+    "build:codex-cache-statusline": "pnpm --dir examples/codex-cache-statusline build",
     "build:codex-continue-mcp": "pnpm --dir examples/codex-continue-mcp build",
     "build:github-lab-mcp": "pnpm --dir examples/github-lab-mcp build",
     "build:mini-mcp": "pnpm --dir examples/minimal-mcp build",
@@ -33,6 +35,7 @@
     "build:weatherkit-mcp": "pnpm --dir examples/weatherkit-mcp build",
 
     "check:blender-mcp": "pnpm --dir examples/blender-mcp check",
+    "check:codex-cache-statusline": "pnpm --dir examples/codex-cache-statusline check",
     "check:codex-continue-mcp": "pnpm --dir examples/codex-continue-mcp check",
     "check:rag": "node --test docs/rag/labs/rag.test.mjs",
     "check:github-lab-mcp": "pnpm --dir examples/github-lab-mcp check",

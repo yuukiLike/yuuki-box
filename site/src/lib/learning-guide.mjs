@@ -105,7 +105,7 @@ export const learningSteps = {
   'learning/harness-scenario-lab': ['选择 W2 或 G2 场景，只改变一个因素。', '已记录可复现现象和同一指标的前后结果。', '实验步骤'],
   'learning/rendering-performance': ['区分模型回复等待与界面卡顿。', '待测的响应行为与问题对应。', '1. 界面响应指标'],
   'mcp-projects': ['打开一个案例。', '找到运行步骤和预期结果。', '按成果选择'],
-  'mcp-projects/codex-cache-statusline': ['在 MCP Inspector 中调用 get_cache_stats。', '样例返回 0.95。', '本地工具验证'],
+  'mcp-projects/codex-cache-statusline': ['构建缓存服务，在 Codex 中登记 cache-stats。', 'codex mcp get cache-stats 显示缓存项目的启动路径。', '在 Codex 登记服务'],
   'plan/first-mac-loop': ['核对首轮开发的交付范围。', '输入、工具执行与结果的闭环明确。'],
   'research/zed-raycast-warp': ['核对当前结论与决策边界。', '判断依据及其失效条件明确。'],
   'side-by-side': ['打开 Issue 自动化完整方案。', '任务流程与实现路线可在同一页查阅。'],

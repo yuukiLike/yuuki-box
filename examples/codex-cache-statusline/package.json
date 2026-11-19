@@ -1,0 +1,24 @@
+{
+  "name": "yuuki-codex-cache-statusline",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@11.14.0",
+  "engines": { "node": ">=22.22.0" },
+  "scripts": {
+    "start": "node --enable-source-maps dist/src/cache-stats-stdio.js",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "test": "pnpm run build && node --enable-source-maps --test dist/tests/*.test.js",
+    "check": "pnpm run typecheck && pnpm run test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0",
+    "@types/node": "22.20.5",
+    "typescript": "6.0.3"
+  }
+}
