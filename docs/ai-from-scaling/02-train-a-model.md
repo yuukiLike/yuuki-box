@@ -59,6 +59,17 @@ pnpm demo:tiny-model --context 2
 
 扩大上下文也增加了参数与训练工作。这是多个变量的对照，不是缩放定律复现。
 
+<details id="training-epochs">
+<summary>固定上下文，比较训练轮数</summary>
+
+```bash
+pnpm demo:tiny-model --context 2 --epochs 30
+```
+
+与上面的默认 120 轮对照，比较训练 loss、验证 loss 和“猫吃”后“鱼”的概率。
+
+</details>
+
 <div class="heading-alias" id="最后五分钟-保存模型再加载" aria-hidden="true"></div>
 
 ## 4. 保存模型再加载

@@ -45,9 +45,7 @@
 
 先运行[最简 demo](ai-from-scaling/00-minimal-mcp.md)，用[MCP 记录服务](ai-from-scaling/00-codex-mcp.md)接入 Codex 并保存、取回记录，再增加[天气 API](ai-from-scaling/07-weatherkit-mcp.md)。
 
-最简演示后的[客户端深入实验](ai-from-scaling/00-minimal-mcp.md)与 [TypeScript](ai-from-scaling/00-minimal-mcp.md#typescript-stack)均为选读。
-
-[工具调用简史](ai-from-scaling/extra-tool-use-story.md)串联 ReAct、Plugins、Code Interpreter、函数调用、MCP、Skills，仅选读。
+选读：[TypeScript 技术栈](ai-from-scaling/extra-mcp-typescript.md) · [工具调用简史](ai-from-scaling/extra-tool-use-story.md)
 
 <div class="heading-alias" id="mcp-项目实战" aria-hidden="true"></div>
 
@@ -55,11 +53,11 @@
 
 [案例总览](mcp-projects/README.md)列出各项目的运行条件与产物。
 
-在[钢琴排练台](ai-from-scaling/07-music-space-mcp.md)定位小节、独听声部，或在[舞台预演台](ai-from-scaling/08-music-photo-mcp.md)调整部件与机位，导出 PNG／MP4／GLB。
+音乐选修：[钢琴排练台](ai-from-scaling/07-music-space-mcp.md)与[舞台预演台](ai-from-scaling/08-music-photo-mcp.md)。
 
 ### 远程 MCP 与授权
 
-本地工具调用稳定后，选读 [Supabase × WeatherKit](ai-communication/weather-mcp/README.md)：增加网站登录、多用户与部署，区分用户和 Apple token。
+[Supabase × WeatherKit](ai-communication/weather-mcp/README.md)：给天气服务增加登录与授权，区分用户凭证与 Apple 凭证。
 
 <div class="heading-alias" id="ai-搭子同行者" aria-hidden="true"></div>
 
@@ -83,9 +81,7 @@
 
 先做离线 [Harness](ai-from-scaling/03-build-a-harness.md)，再[接真实模型](ai-from-scaling/04-experiments.md)；用单文件 [Skill](agent-engineering/03-skills-structure.md)复用流程，随后按需接 [MCP](agent-engineering/01-mcp-tool-source.md)、补[运行恢复](agent-engineering/05-harness-vertical-slice.md)。工程七项为未接入 runtime 的建议。
 
-[API 指南](agent-engineering/openai-api.md)列领取、到期、模型入口；[社区实验](agent-engineering/openai-api.md#community-ideas)提供截图记忆、口答卡、漫画与语音冒险。
-
-[多模态小项目](agent-engineering/openai-api-projects.md)从语音灵感卡走向配乐、本地试听、封面与短片。
+[API 指南](agent-engineering/openai-api.md)说明额度与调用入口；[多模态实验](agent-engineering/openai-api-projects.md)收录语音、图片、音乐方案和社区案例。
 
 [Hooks](agent-engineering/hooks.md)先记录工具调用，再试无害命令拒绝。
 

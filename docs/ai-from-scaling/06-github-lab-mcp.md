@@ -1,3 +1,9 @@
+---
+next:
+  link: /ai-communication/weather-mcp/
+  label: 远程天气 MCP 与授权
+---
+
 # GitHub MCP：证明一次修复有效
 
 通过 MCP，用<mark class="key">同一断言对照三个版本</mark>：旧代码、候选修改、官方修复。

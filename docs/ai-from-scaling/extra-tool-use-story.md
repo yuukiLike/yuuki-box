@@ -132,6 +132,18 @@ function calling：模型 API 表达调用意图 → Host 处理
 MCP：             Host 内的 Client ↔ 工具 Server
 ```
 
+<details class="qa">
+<summary>模型采样：temperature 与 top_p</summary>
+
+- `temperature` 调整候选 token 的概率差距；越低越集中。
+- `top_p` 按概率从高到低保留累计概率达到阈值的候选，再从中抽取。
+
+[![中文小说的示意选词中，调低温度让「雾」的概率从 50% 升至约 92%；英文诗句中，top_p 为 0.8 时排除 song，再按 62.5% 与 37.5% 选取 silence 或 sleep。](../../site/public/diagrams/ai-from-scaling/sampling-memory-card.svg)](../../site/public/diagrams/ai-from-scaling/sampling-memory-card.svg)
+
+这是模型生成参数，不决定工具权限。先确认模型支持，再固定输入、一次只改一项。[OpenAI 参数说明](https://developers.openai.com/api/reference/python/resources/responses/methods/create)
+
+</details>
+
 ## 2023 到 2024：先分发，再标准化
 
 ### Dify 与 n8n：把能力画成图
@@ -212,21 +224,9 @@ MCP 接工具，Skills 保存复现/修改/验证步骤，Harness 执行与控�
 | 2025.12.18 | Agent Skills 发布为开放标准 | 跨平台复用技能格式 |
 
 <div class="heading-alias" id="回到你的项目" aria-hidden="true"></div>
+<div class="heading-alias" id="对照示例实现" aria-hidden="true"></div>
 
-## 对照示例实现
-
-回到 [`server.ts`](../../examples/codex-continue-mcp/src/server.ts) 对应职责；下表是教学归纳，不是产品溯源：
-
-| 设计项 | 实际职责 |
-| --- | --- |
-| `stopWhen` | 保存“做到哪里就停”的文字；不会主动停止 Agent 循环 |
-| `readOnlyHint` 与 `destructiveHint` | 提供行为提示；不能替代真正的权限检查 |
-| `outputSchema` 与 `structuredContent` | 描述、返回可校验的结果 |
-| `save_checkpoint` 与 `resume` | 显式保存、取回 Markdown 记录；不会自动管理全部会话记忆 |
-| `get_usage_stats` | 返回本服务的调用统计；不是模型 token 账单 |
-| stdio server | 通过进程标准输入、输出交换协议消息 |
-| `.describe()` | 为字段补充用途说明，帮助调用方填写参数 |
-| `z.strictObject` | 拒绝不符合 schema 的输入；不能证明动作可行或已获授权 |
+工具注册与执行见[记录服务源码](00-codex-mcp.md#对照源码)。
 
 <div class="heading-alias" id="为什么像故事" aria-hidden="true"></div>
 

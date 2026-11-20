@@ -8,22 +8,18 @@
 
 ## MCP 练习路线
 
-主线为 **[最简 demo](00-minimal-mcp.md) → [MCP 记录服务](00-codex-mcp.md) → [本地天气](07-weatherkit-mcp.md) → 其他案例**。先做本地文件读写与客户端接入，再增加天气 API。
-
 | 路线 | 内容 | 第一份成果 |
 | --- | --- | --- |
 | 1 · 最简 demo | [工具调用与文件读写](00-minimal-mcp.md) | 保存记录，重启服务后取回 |
 | 2 · 记录服务 | [MCP 服务：保存与取回](00-codex-mcp.md) | 在 Codex 会话中保存、取回本地记录 |
 | 3 · 天气查询 | [本地 Apple 天气 MCP](07-weatherkit-mcp.md) | 离线样本、WeatherKit 配置与天气查询 |
-| 其他案例 | [MCP 案例](../mcp-projects/README.md) | 缓存命中率、STL 模型、修复验证报告或舞台短片 |
+| 其他案例 | [MCP 案例](../mcp-projects/README.md) | 缓存命中率、STL 模型或修复验证报告 |
 
-最简 demo 用脚本编排真实 MCP 调用与文件读写；第一节即可完成运行验证，客户端实现细节按需阅读。
-
-本地调用稳定后，按需做其他案例；需要网站登录、多用户与部署时，再进入[远程 MCP 与授权](../ai-communication/weather-mcp/README.md)。消息机制见[应用通信](../ai-communication/README.md)。
+本地案例之后，[远程 MCP 与授权](../ai-communication/weather-mcp/README.md)增加网站登录与多用户权限。协议见[应用通信](../ai-communication/README.md)。
 
 各演示统一在仓库根目录运行，例如 `pnpm demo:mini-mcp`、`pnpm demo:tiny-model`、`pnpm demo:harness`；运行 `pnpm run` 查看全部脚本。
 
-TS 工程基础见 [TypeScript 技术栈与学习顺序](00-minimal-mcp.md#typescript-stack)：Node.js、Zod、异步、进程通信和测试。
+工程选读：[TypeScript 技术栈](extra-mcp-typescript.md)，含 Zod 校验、编译、进程通信与测试。
 
 ## 四小时跨专题路线
 
@@ -91,7 +87,7 @@ Transformer 实现可先复习 [Attention 与 KV Cache](../kv-cache/02-attention
 
 ## 音乐 MCP
 
-在[钢琴排练台](07-music-space-mcp.md)定位小节、独听声部；在[舞台预演台](08-music-photo-mcp.md)调整部件与机位，导出 PNG／MP4／GLB。两个场景共用本地存储、时间轴与 MCP 工具。
+音乐选修：[钢琴排练台](07-music-space-mcp.md)定位小节、独听声部；[舞台预演台](08-music-photo-mcp.md)调整场景并导出短片。
 
 ## 番外：工具调用怎样长成 Agent
 

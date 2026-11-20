@@ -41,6 +41,8 @@
 
 可以这样要求文本模型：
 
+选做：把任务卡整理成 Issue 草稿，补齐现象、期望和验收条件；人工核对并授权后再提交。[Issue 自动化](../issue-garden/README.md)
+
 > 根据这段转写整理一张灵感卡。保留原话中的犹豫和未确定项，给出一个能在十分钟内验证的下一步，并引用对应原句。
 
 录 3 段，核对术语、否定词、数字及整理是否忠实。文件先用 `gpt-transcribe`；麦克风流另走实时转写。[转写说明](https://developers.openai.com/api/docs/guides/speech-to-text)
@@ -117,7 +119,7 @@ MIDI → 解析后的音符与小节 → 文字讲解 → 人工核对 → 旁�
 
 20 张截图编号后，生成说明与可见文字，保存原图路径；查询“粉色侧栏设置页”时返回候选原图。
 
-用五种说法查已知截图并核对命中；仅新增或换图时更新说明，索引可复用。来源与步骤见[截图记忆库](openai-api.md#community-ideas)。
+用五种说法查已知截图并核对命中；仅新增或换图时更新说明，索引可复用。
 
 ### 8 · 学习漫画：同一个角色解释三个步骤
 
@@ -136,6 +138,22 @@ MIDI → 解析后的音符与小节 → 文字讲解 → 人工核对 → 旁�
 | 输入素材与提示词 | 换模型或调整要求时能否比较 |
 | 原始返回与最终成果 | 哪部分来自模型，哪部分经过修改 |
 | 模型、用量与实际费用 | 评估实验扩展成本 |
+<details>
+<summary>社区案例</summary>
+
+<div class="heading-alias" id="community-ideas" aria-hidden="true"></div>
+
+以下为作者自述，本仓库未复现。
+
+- [Trickle：截图检索](https://news.ycombinator.com/item?id=37432793)。原方案用 OCR 和文本模型。
+- [Hands-Free Anki：口答复习](https://news.ycombinator.com/item?id=38620389)。
+- [Podcastfy：学习播客](https://news.ycombinator.com/item?id=41852401)。
+- [连续漫画：用同一角色续作](https://community.openai.com/t/gpt-image-general-ai-art-gallery-art-created-by-users-of-openai-products-2026/1388609?page=61)。
+- [Homebox Companion：拍照收纳](https://www.reddit.com/r/homebox/comments/1pf5orf/homebox_companion_ai_powered_photo_cataloging_for/)。选做：从 3 张照片提取物品信息，人工确认存放位置。
+- [语音冒险讨论](https://community.openai.com/t/using-chatgpt-as-a-dm-in-dnd/259037)。选做：用 5 回合验证场景和道具存档，重开后核对。
+
+</details>
+
 | 后续任务 | 明确下一轮修改范围 |
 
 在 [Usage](https://platform.openai.com/usage) 查用量，[Billing](https://platform.openai.com/settings/organization/billing/) 查余额与到期。赠额仅抵扣关联组织符合规则的 API，用完会继续扣购买余额。[赠额规则](https://developers.openai.com/api/docs/guides/chatgpt-api-credits)。

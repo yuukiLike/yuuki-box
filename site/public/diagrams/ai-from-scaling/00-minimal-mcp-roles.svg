@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="364" viewBox="0 0 480 364" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="zh-CN">
+  <title id="title">最简 demo 的三个角色</title>
+  <desc id="desc">本章演示完整调用链，不启动 Codex、Zed 或 Raycast，也不接入模型。主进程里的 demo.ts 模拟宿主安排调用，client.ts 使用 MCP SDK 收发消息；服务端在独立子进程中与客户端通过 stdio 真实通信，由 server.ts 执行工具。</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #21314b; }
+    .title { font-size: 28px; font-weight: 650; }
+    .role { font-size: 23px; font-weight: 650; }
+    .file { font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace; font-size: 21px; }
+    .note { font-size: 21px; fill: #52627a; }
+    .link { font-size: 21px; fill: #255b40; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 9 10" refX="9" refY="5" markerWidth="9" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L9 5 L0 10 Z" fill="#35695a"/>
+    </marker>
+  </defs>
+
+  <rect x=".5" y=".5" width="479" height="363" rx="16" fill="#fff" stroke="#dce4ee"/>
+  <text class="title" x="24" y="46">最简 demo 的三个角色</text>
+  <text class="note" x="24" y="78">不接入 Codex、Zed、Raycast 等宿主</text>
+
+  <rect x="16" y="100" width="448" height="140" rx="12" fill="#f7f9fc" stroke="#dce4ee"/>
+  <text class="note" x="30" y="125">同一进程 · 不接入模型</text>
+  <g text-anchor="middle">
+    <rect x="30" y="138" width="176" height="86" rx="9" fill="#fff5e5" stroke="#d9b678"/>
+    <text class="role" x="118" y="164">Host · 宿主</text>
+    <text class="file" x="118" y="187">demo.ts</text>
+    <text class="note" x="118" y="212">脚本安排调用</text>
+
+    <rect x="274" y="138" width="176" height="86" rx="9" fill="#edf3ff" stroke="#9fb7dd"/>
+    <text class="role" x="362" y="164">Client · 客户端</text>
+    <text class="file" x="362" y="187">client.ts</text>
+    <text class="note" x="362" y="212">SDK 收发消息</text>
+  </g>
+  <path d="M216 181 H264 m-7 -5 l7 5 -7 5" fill="none" stroke="#71809a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M362 224 V272" stroke="#35695a" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="link" text-anchor="end" x="343" y="262">真实 MCP 通信 · stdio</text>
+
+  <rect x="16" y="272" width="448" height="76" rx="12" fill="#e6f4ed" stroke="#91bda4"/>
+  <text class="role" x="30" y="303">Server · 服务端</text>
+  <text class="file" x="30" y="330">server.ts</text>
+  <g text-anchor="middle">
+    <text class="note" x="362" y="303">独立子进程</text>
+    <text class="note" x="362" y="330">执行工具</text>
+  </g>
+</svg>

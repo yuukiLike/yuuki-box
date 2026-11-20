@@ -1,3 +1,9 @@
+---
+prev:
+  link: /ai-from-scaling/06-github-lab-mcp/
+  label: GitHub MCP
+---
+
 # 天气 MCP：从 Codex 里的连接按钮，到 Apple WeatherKit
 
 [本地工具案例](../../mcp-projects/README.md) · [回补通信基础](../README.md) · [开始：用户会经历什么](01-user-journey.md)

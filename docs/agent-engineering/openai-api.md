@@ -80,97 +80,13 @@ Pro / Business 的 API 赠额可用于文字、图片和语音：<mark class="ke
 - **Codex：** <mark class="caution">不支持 API Key 调用 Codex</mark>，也不增加 ChatGPT / 登录态 Codex 限额。
 - **用完后：** 先赠额、后购买余额；无余额返回 `429 / credit_balance_exhausted`。[计费说明](https://developers.openai.com/api/docs/guides/chatgpt-api-credits)
 
-<span id="community-ideas"></span>
-
+<div class="heading-alias" id="community-ideas" aria-hidden="true"></div>
 <div class="heading-alias" id="社区里的六个妙用" aria-hidden="true"></div>
-
-## 六类社区案例
-
-来源为 HN、Reddit 与 OpenAI 社区，检索于 **2026-10-31**。“实作”是作者自述，“建议”是尚未运行的本仓库实验。老帖说明玩法，接入用当前 API；其他供应商费用不计入 OpenAI 赠额。
-
-| 目标 | 最小实验 | 所需能力 |
-| --- | --- | --- |
-| 问一句话，找回以前存的截图 | 20 张截图，返回匹配原图 | 看图理解、文本检索 |
-| 离开屏幕，开口复习技术概念 | 一篇文档、5 张口答卡 | 文本、TTS、转写 |
-| 将教程转为学习播客 | 一篇笔记、一段约 3 分钟的音频 | 文本、TTS |
-| 查出转接头放在哪个抽屉 | 3 张照片、手动指定存放位置 | 看图理解、字段提取 |
-| 用同一个角色连载学习漫画 | 一张角色参考图、3 格故事 | 文本、生图、图片编辑 |
-| 实现带存档的语音冒险 | 一个场景、一个 NPC、5 个回合 | 文本、语音、应用保存状态 |
-
-<details>
-<summary>1 · 截图记忆库：按描述检索原图</summary>
-
-**实作：** Trickle 在 2023 Show HN 展示截图收藏、检索与提问，当时使用 OCR + 文本 GPT-4，非原生看图模型。[原帖](https://news.ycombinator.com/item?id=37432793)
-
-**试做：** 给 20 张截图编号，生成标题、标签与说明，保存原图路径。查询“粉色侧栏设置页”时返回候选原图；首版直接发送说明，后续再建索引。
-
-**验收：** 用 5 种说法找已知截图，记录命中并核对原图。
-
-</details>
-
-<details>
-<summary>2 · 开口复习：让文档变成会追问的卡片</summary>
-
-**实作：** 2023 年 Hands-Free Anki 用 Anki 管理卡片与复习，组合 TTS、Faster-Whisper、ChatGPT 做读题、作答和评分。[作者介绍](https://news.ycombinator.com/item?id=38620389)
-
-**试做：** 从 KV Cache 或 SSE 提取 5 题，附答案与原文。用“TTS → 录音转写 → 文本判答”指出遗漏并追问，之后再试实时语音。
-
-**验收：** 漏答条件时能指出并链接原文；术语转写错后可修正重判。
-
-</details>
-
-<details>
-<summary>3 · 学习播客：笔记转音频</summary>
-
-**实作：** Podcastfy 在 2024 年展示网页、PDF、图片转双人音频，支持多家 TTS。[作者介绍](https://news.ycombinator.com/item?id=41852401) 另有“网页 → TTS → 音频与 RSS → Apple Podcasts”流程。[用户实作](https://news.ycombinator.com/item?id=50069680)
-
-**试做：** 一篇笔记生成约 3 分钟双人脚本，一人讲解、一人追问；核对后合成音频，保留脚本与原文，再按需接 RSS。
-
-**验收：** 能复述核心区别，数字与结论有依据；先试听一小段音色和术语发音。
-
-</details>
-
-<details>
-<summary>4 · 拍照收纳：给抽屉建立可搜索的清单</summary>
-
-**实作：** Homebox Companion 用 OpenAI 视觉识别物品、数量与字段，人工修正后写入 Homebox，附仓库和演示。[Reddit 原帖](https://www.reddit.com/r/homebox/comments/1pf5orf/homebox_companion_ai_powered_photo_cataloging_for/)
-
-**试做：** 拍线材与工具，手填存放位置；模型提取物品、数量、可见型号与照片编号，存成 CSV。搜索物品时返回位置和原图。
-
-**验收：** 对照实物查漏识别和重复计数，模糊型号留空；位置由人提供，移动后更新。
-
-</details>
-
-<details>
-<summary>5 · 连载学习漫画：让同一个角色解释不同概念</summary>
-
-**实作：** `_j` 于 2026-09-29 展示按已有角色与画风续作，并讨论编辑 API 参考图。[社区第 1229 帖](https://community.openai.com/t/gpt-image-general-ai-art-gallery-art-created-by-users-of-openai-products-2026/1388609?page=61)
-
-**试做：** 用 Yuuki 参考图与角色描述，画“缓存命中 → 条件改变 → 失效”3 格故事，再续作新概念。
-
-**验收：** 核对知识、分镜及角色服装配色；漂移时单格编辑，公式代码在排版时加入。
-
-</details>
-
-<details>
-<summary>6 · 有存档的语音冒险：让一个 NPC 记得上一回合</summary>
-
-**实作：** OpenAI DnD 讨论中，作者介绍 API 互动小说与语音朗读，当时历史上下文仍待完善。[作者第 2、4 帖](https://community.openai.com/t/using-chatgpt-as-a-dm-in-dnd/259037)
-
-**试做：** 在“飞船维修店”用语音选择行动；模型写台词，应用保存位置、背包、进度，每回合传入。玩 5 回合后测试存档继续。
-
-**验收：** 道具交出后移除，重开后保留进度；先验证文字状态，再加语音插画。
-
-</details>
-
+<div class="heading-alias" id="六类社区案例" aria-hidden="true"></div>
 <div class="heading-alias" id="接着试什么" aria-hidden="true"></div>
 
 ## 实验入口
 
-语音与音乐方案见[额度怎么用](openai-api-projects.md)：灵感卡、笔记、复习、配乐、MIDI 与短片。
+语音、图片、配乐方案和社区案例统一见[多模态实验](openai-api-projects.md)。
 
-学习先试 **5 张口答卡**，图片先试 **3 格漫画**；核对成果与 Usage 后再扩大。
-
-本页仅查阅官方与社区资料，未付费调用；金额、到期与权限仍须后台确认。
-
-语音链路见[语音交互：合成、转写与人声检测](../tts/README.md)；工具循环见 [Agent 工程总览](README.md)。
+本页只核对资料，未付费调用；金额、到期与权限以后台为准。

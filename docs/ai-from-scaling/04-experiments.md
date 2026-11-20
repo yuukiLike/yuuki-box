@@ -2,7 +2,7 @@
 
 接着[搭建 Harness](03-build-a-harness.md)，换成真实模型，再改变工具条件：<mark class="key">先预测，再用结果核对</mark>。
 
-实验 50 分钟，结果复核 10 分钟。真实调用需 DeepSeek API key 并产生用量；无 key 可先做[离线故障实验](#offline-experiments)。字符模型对照在文末选读。
+实验 50 分钟，结果复核 10 分钟。真实调用需 DeepSeek API key 并产生用量；无 key 可先做[离线故障实验](#offline-experiments)。
 
 ## 前十分钟 接入真实模型
 
@@ -86,7 +86,7 @@ pnpm demo:harness --write-to "$AI_CANCEL_DIR/summary.md"
 
 用 Harness 输出解释调用、回传，以及任务为何可能未完成。
 
-四小时路线再结合模型文件，回答：
+四小时联读可结合[字符模型实验](02-train-a-model.md#training-epochs)，回答：
 
 1. 参数在哪里更新？生成时又使用了什么？
 2. 哪次实验改变计算量，哪次改变输入和容量？结论适用到哪里？
@@ -100,25 +100,5 @@ pnpm demo:harness --write-to "$AI_CANCEL_DIR/summary.md"
 实际看到的证据：
 下一次要弄清的问题：
 ```
-
-<details>
-<summary>对照训练计算与上下文</summary>
-
-先完成[字符模型训练](02-train-a-model.md)，再做下面的对照。
-
-固定上下文 2，只改训练轮数：
-
-```bash
-pnpm demo:tiny-model --context 2 --epochs 30
-pnpm demo:tiny-model --context 2 --epochs 120
-```
-
-比较训练/验证 loss 和“鱼”的概率；结论限于本例。
-
-1 字与 2 字上下文对照则同时改变输入、参数和工作量，解释结果时要列出这些变量。
-
-继续训练原有短句不会提供实时天气信息；这还需要相应数据或工具。
-
-</details>
 
 回到[四小时路线](README.md)。继续做产品时，从[共享运行时](../../examples/shared/runtime/README.md)对照真实模型适配与执行状态，再沿[Harness 工程实验](../agent-engineering/README.md)补持久化、恢复和故障回归。

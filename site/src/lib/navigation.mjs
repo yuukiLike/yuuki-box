@@ -30,16 +30,17 @@ export const navigation = [
   {
     label: 'MCP 入门',
     color: 'sky',
-    description: '最简 demo → 保存与取回记录的 MCP 服务 → 本地天气。客户端实现细节按需阅读。',
-    tags: [topic('最简 demo', 'ai-from-scaling/00-minimal-mcp'), topic('记录服务', 'ai-from-scaling/00-codex-mcp'), topic('天气 MCP', 'ai-from-scaling/07-weatherkit-mcp'), topic('TypeScript 技术栈', 'ai-from-scaling/00-minimal-mcp#typescript-stack')],
+    description: '用本地文件验证工具调用，把记录服务接入 Codex，再查询天气。',
+    tags: [topic('最简 demo', 'ai-from-scaling/00-minimal-mcp'), topic('记录服务', 'ai-from-scaling/00-codex-mcp'), topic('天气 MCP', 'ai-from-scaling/07-weatherkit-mcp'), topic('TypeScript 技术栈', 'ai-from-scaling/extra-mcp-typescript')],
     items: [
       page('ai-from-scaling/00-minimal-mcp', 'MCP 最简 demo：工具调用与文件读写', ['MCP', 'Client', 'stdio'], '1 · MCP 最简 demo'),
       page('ai-from-scaling/00-codex-mcp', 'MCP 服务：保存与取回记录', ['Codex', 'MCP', '文件读写'], '2 · MCP 记录服务'),
       page('ai-from-scaling/07-weatherkit-mcp', 'Apple 天气 MCP：天气查询与出门时段', ['WeatherKit', 'MCP'], '3 · Apple 天气 MCP'),
       {
-        label: '选读：工具调用简史',
-        tags: ['Agent 历史'],
+        label: 'MCP 选读',
+        tags: ['TypeScript', 'Agent 历史'],
         items: [
+          page('ai-from-scaling/extra-mcp-typescript', 'TypeScript 技术栈：MCP 工具的实现与校验', ['TypeScript', 'Zod', 'stdio'], 'TypeScript 技术栈'),
           page('ai-from-scaling/extra-tool-use-story', '工具调用简史：ReAct、函数调用、MCP 与 Skills', ['Agent 历史'], '番外 · 工具调用简史'),
         ],
       },
@@ -50,13 +51,13 @@ export const navigation = [
     link: '/mcp-projects/',
     color: 'emerald',
     description: '查询缓存命中率、导出 STL、验证 GitHub 补丁，或用音乐时间轴排练和导出短片。',
-    tags: [topic('缓存 Statusbar', 'mcp-projects/codex-cache-statusline'), topic('Blender', 'ai-from-scaling/05-blender-mcp'), topic('GitHub', 'ai-from-scaling/06-github-lab-mcp'), topic('钢琴排练台', 'ai-from-scaling/07-music-space-mcp')],
+    tags: [topic('缓存 Statusbar', 'mcp-projects/codex-cache-statusline'), topic('Blender', 'ai-from-scaling/05-blender-mcp'), topic('GitHub', 'ai-from-scaling/06-github-lab-mcp'), topic('音乐选修', 'ai-from-scaling/07-music-space-mcp')],
     items: [
       page('mcp-projects/codex-cache-statusline', 'Codex 缓存 Statusbar', []),
       page('ai-from-scaling/05-blender-mcp', 'Blender MCP：参数建模、预览与 STL 导出', ['Blender', '3D 建模'], 'Blender MCP · 参数建模'),
       page('ai-from-scaling/06-github-lab-mcp', 'GitHub MCP：复现 bug、验证修复与补丁对照', ['GitHub', '修复验证'], 'GitHub MCP · 修复验证'),
       {
-        label: '音乐 MCP',
+        label: '音乐 MCP（选修）',
         tags: ['MIDI', '视频导出'],
         items: [
           page('ai-from-scaling/07-music-space-mcp', 'MIDI 钢琴排练台', ['Three.js']),
@@ -197,8 +198,8 @@ export const navigation = [
         label: '选读：API 额度与多模态',
         tags: ['API', '语音与图片'],
         items: [
-          page('agent-engineering/openai-api', 'OpenAI API：额度、图片与语音', ['API 额度', '图片生成', 'TTS', topic('社区妙用', 'agent-engineering/openai-api#community-ideas')], 'OpenAI API · 额度与妙用'),
-          page('agent-engineering/openai-api-projects', 'OpenAI 语音、音乐与多模态项目', ['语音项目', '音乐制作', '多模态', 'API 用量'], 'OpenAI 多模态项目'),
+          page('agent-engineering/openai-api', 'OpenAI API：额度、图片与语音', ['API 额度', '图片生成', 'TTS'], 'OpenAI API · 额度与入口'),
+          page('agent-engineering/openai-api-projects', 'OpenAI 语音、音乐与多模态项目', ['语音项目', '音乐制作', '多模态', 'API 用量', topic('社区案例', 'agent-engineering/openai-api-projects#community-ideas')], 'OpenAI 多模态项目'),
         ],
       },
     ],
