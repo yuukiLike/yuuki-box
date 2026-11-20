@@ -1,12 +1,3 @@
----
-prev:
-  link: /ai-from-scaling/00-codex-mcp/
-  label: MCP 记录服务
-next:
-  link: /mcp-projects/codex-cache-statusline/
-  label: Codex 缓存状态栏
----
-
 # Apple 天气 MCP：从查询天气到安排出门
 
 接入 WeatherKit，按条件筛出门时段，保留时间、单位与依据。
@@ -274,4 +265,11 @@ pnpm check:weatherkit-mcp
 
 后续按需增加城市搜索、分钟级降雨或预警，先确认地区支持与缺失时的回答。
 
-[按成果选择其他 MCP 案例](../mcp-projects/README.md#按成果选择) · [客户端与调用链实验](00-minimal-mcp.md) · 对照[MCP 官方天气教程](https://modelcontextprotocol.io/docs/develop/build-server)。
+下一篇：[Blender MCP](05-blender-mcp.md)。要给天气工具增加登录与授权，按需阅读[远程天气 MCP](../ai-communication/weather-mcp/README.md)。
+
+<details>
+<summary>参考</summary>
+
+- [MCP 官方天气教程](https://modelcontextprotocol.io/docs/develop/build-server)
+
+</details>

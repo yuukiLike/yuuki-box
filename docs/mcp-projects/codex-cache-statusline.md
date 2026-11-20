@@ -1,9 +1,3 @@
----
-prev:
-  link: /ai-from-scaling/07-weatherkit-mcp/
-  label: 本地 Apple 天气 MCP
----
-
 # Codex 缓存状态栏
 
 [Codex CLI 0.171.0](https://github.com/openai/codex/releases/tag/rust-v0.171.0) 支持在原生状态栏选择自定义 MCP 提供方，默认未开启。本例显示当前线程的**已缓存输入 token ÷ 总输入 token**，不是上下文占用率，也不是费用折扣。

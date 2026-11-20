@@ -1,3 +1,7 @@
+---
+next: false
+---
+
 # 5 · 连接 Codex，完成第一次真实查询
 
 [上一课](04-mcp-server.md) · [目录](README.md)

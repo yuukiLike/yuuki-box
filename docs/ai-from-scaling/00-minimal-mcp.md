@@ -58,7 +58,7 @@ test
 
 核对 `saved=true`、重启后的 `found=true` 以及返回的原文。方括号是客户端日志标签，不是协议字段。演示安装后可离线运行。
 
-接入 Codex：[MCP 记录服务](00-codex-mcp.md) → [本地天气](07-weatherkit-mcp.md)。
+下一篇：[在 Codex 中保存与取回记录](00-codex-mcp.md)。
 
 <div class="heading-alias" id="选读与参考" aria-hidden="true"></div>
 

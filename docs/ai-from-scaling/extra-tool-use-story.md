@@ -1,3 +1,8 @@
+---
+prev: false
+next: false
+---
+
 # 番外：工具调用怎样长成 Agent
 
 [MCP 入门](00-codex-mcp.md) · [Agent 工程](../agent-engineering/README.md) · [Harness 入门](03-build-a-harness.md)

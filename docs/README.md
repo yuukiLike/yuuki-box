@@ -6,23 +6,13 @@
 
 [文档目录](../site/src/pages/index.astro) · [本地运行](../site/README.md#本地运行)。全文搜索需生产构建。
 
-### MCP 入门
-
-先运行[最简 demo](ai-from-scaling/00-minimal-mcp.md)，用[MCP 记录服务](ai-from-scaling/00-codex-mcp.md)接入 Codex 并保存、取回记录，再增加[天气 API](ai-from-scaling/07-weatherkit-mcp.md)。
-
-选读：[TypeScript 技术栈](ai-from-scaling/extra-mcp-typescript.md) · [工具调用简史](ai-from-scaling/extra-tool-use-story.md)
-
+<div class="heading-alias" id="mcp-入门" aria-hidden="true"></div>
 <div class="heading-alias" id="mcp-项目实战" aria-hidden="true"></div>
+<div class="heading-alias" id="远程-mcp-与授权" aria-hidden="true"></div>
 
 ### MCP 案例
 
-[案例总览](mcp-projects/README.md)列出各项目的运行条件与产物。
-
-音乐选修：[钢琴排练台](ai-from-scaling/07-music-space-mcp.md)与[舞台预演台](ai-from-scaling/08-music-photo-mcp.md)。
-
-### 远程 MCP 与授权
-
-[Supabase × WeatherKit](ai-communication/weather-mcp/README.md)：给天气服务增加登录与授权，区分用户凭证与 Apple 凭证。
+先运行[最简 demo](ai-from-scaling/00-minimal-mcp.md)，再按[案例顺序](mcp-projects/README.md)继续。远程授权、音乐和补充资料归入[进阶与选修](mcp-projects/README.md#进阶与选修)。
 
 <div class="heading-alias" id="ai-搭子同行者" aria-hidden="true"></div>
 

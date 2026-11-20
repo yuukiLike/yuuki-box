@@ -1,12 +1,3 @@
----
-prev:
-  link: /ai-from-scaling/00-minimal-mcp/
-  label: MCP 最简 demo
-next:
-  link: /ai-from-scaling/07-weatherkit-mcp/
-  label: Apple 天气 MCP
----
-
 # MCP 服务：保存与取回记录
 
 用「接着做」MCP <mark class="key">保存记录，换会话取回</mark>。
@@ -73,7 +64,7 @@ codex mcp get yuuki-continue
 
 <div class="heading-alias" id="本课完成" aria-hidden="true"></div>
 
-下一篇：[查询本地天气](07-weatherkit-mcp.md) · [其他 MCP 案例](../mcp-projects/README.md)
+下一篇：[Codex 缓存状态栏](../mcp-projects/codex-cache-statusline.md) · [案例顺序](../mcp-projects/README.md)
 
 <details>
 <summary>接入文档与源码</summary>
