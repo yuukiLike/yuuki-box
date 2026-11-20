@@ -1,7 +1,5 @@
 # OpenAI API 实验：语音、音乐与多模态
 
-围绕<mark class="key">可复用的成果</mark>组织实验：语音笔记、有声复习与音乐画面。各项按输入、调用与产物展开。
-
 领取、有效期与模型见[API 入门](openai-api.md)。
 
 以下均为待验证方案；能力核对：**2026-10-31**。仅完成文档设计，未付费调用。
@@ -31,8 +29,6 @@
 
 ### 1 · 语音灵感箱：录音转任务卡
 
-以录音保存问题，再转为结构化任务卡。
-
 ```text
 录一段话 → 转写为文字 → 整理成灵感卡 → 自己确认 → 保存
 ```
@@ -41,11 +37,11 @@
 
 可以这样要求文本模型：
 
-选做：把任务卡整理成 Issue 草稿，补齐现象、期望和验收条件；人工核对并授权后再提交。[Issue 自动化](../issue-garden/README.md)
-
 > 根据这段转写整理一张灵感卡。保留原话中的犹豫和未确定项，给出一个能在十分钟内验证的下一步，并引用对应原句。
 
 录 3 段，核对术语、否定词、数字及整理是否忠实。文件先用 `gpt-transcribe`；麦克风流另走实时转写。[转写说明](https://developers.openai.com/api/docs/guides/speech-to-text)
+
+选做：把任务卡整理成 Issue 草稿，补齐现象、期望和验收条件；人工核对并授权后再提交。[Issue 自动化](../issue-garden/README.md)
 
 ### 2 · 有声笔记：把一篇文章变成能听的讲解
 
@@ -131,13 +127,17 @@ MIDI → 解析后的音符与小节 → 文字讲解 → 人工核对 → 旁�
 
 ## 实验记录与验收
 
-先选一个方向，用上表的小样本完成一轮。为每份成果保留四项记录：
-
 | 记录 | 用途 |
 | --- | --- |
 | 输入素材与提示词 | 换模型或调整要求时能否比较 |
 | 原始返回与最终成果 | 哪部分来自模型，哪部分经过修改 |
 | 模型、用量与实际费用 | 评估实验扩展成本 |
+| 后续任务 | 明确下一轮修改范围 |
+
+在 [Usage](https://platform.openai.com/usage) 查用量，[Billing](https://platform.openai.com/settings/organization/billing/) 查余额与到期。赠额仅抵扣关联组织符合规则的 API，用完会继续扣购买余额。[赠额规则](https://developers.openai.com/api/docs/guides/chatgpt-api-credits)。
+
+先做 **3 张语音灵感卡**，完成后加语音回答；音乐方向走“配乐草案 → 本地试听 → 封面与 4 秒短片”。
+
 <details>
 <summary>社区案例</summary>
 
@@ -153,11 +153,5 @@ MIDI → 解析后的音符与小节 → 文字讲解 → 人工核对 → 旁�
 - [语音冒险讨论](https://community.openai.com/t/using-chatgpt-as-a-dm-in-dnd/259037)。选做：用 5 回合验证场景和道具存档，重开后核对。
 
 </details>
-
-| 后续任务 | 明确下一轮修改范围 |
-
-在 [Usage](https://platform.openai.com/usage) 查用量，[Billing](https://platform.openai.com/settings/organization/billing/) 查余额与到期。赠额仅抵扣关联组织符合规则的 API，用完会继续扣购买余额。[赠额规则](https://developers.openai.com/api/docs/guides/chatgpt-api-credits)。
-
-先做 **3 张语音灵感卡**，完成后加语音回答；音乐方向走“配乐草案 → 本地试听 → 封面与 4 秒短片”。
 
 返回[Agent 工程总览](README.md)，或查看[语音交互](../tts/README.md)与[音乐 MCP](../ai-from-scaling/07-music-space-mcp.md)。

@@ -4,7 +4,7 @@ prev:
   label: MCP 记录服务
 next:
   link: /mcp-projects/codex-cache-statusline/
-  label: Codex 缓存 Statusbar
+  label: Codex 缓存状态栏
 ---
 
 # Apple 天气 MCP：从查询天气到安排出门
@@ -13,7 +13,7 @@ next:
 
 实现：[examples/weatherkit-mcp](../../examples/weatherkit-mcp/README.md)。需 Node.js ≥22.22、pnpm 11.14；离线无需密钥，真实查询需 Apple 开发者会员与网络。
 
-学习顺序：[最简 demo](00-minimal-mcp.md) → [MCP 记录服务](00-codex-mcp.md) → 本篇天气实现 → 其他案例。样本与规则约 20 分钟，Apple 配置约 20–30 分钟，最后接入客户端；离线部分无需密钥。
+样本与规则约 20 分钟，Apple 配置约 20–30 分钟。工具发现与调用见[最简 demo](00-minimal-mcp.md)，Codex 接入见[记录服务](00-codex-mcp.md)。
 
 <div class="heading-alias" id="先确定它能帮你做什么" aria-hidden="true"></div>
 

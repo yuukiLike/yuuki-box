@@ -8,11 +8,9 @@ prev:
 
 [本地工具案例](../../mcp-projects/README.md) · [回补通信基础](../README.md) · [开始：用户会经历什么](01-user-journey.md)
 
-完整流程包含<mark class="key">连接、登录、授权与天气查询</mark>。
-
 Supabase Auth、Postgres、Edge Functions 承载后端，Apple WeatherKit 提供天气；业务代码实现 Server，Codex 提供 Host 和 Client。
 
-本专题为进阶工程。建议先完成[最简调用](../../ai-from-scaling/00-minimal-mcp.md)与[本地天气](../../ai-from-scaling/07-weatherkit-mcp.md)，再增加远程服务、OAuth 与多用户权限。需理解 `tools/call`、HTTP 和基础 TypeScript；无需模型训练。
+基于[最简调用](../../ai-from-scaling/00-minimal-mcp.md)与[本地天气](../../ai-from-scaling/07-weatherkit-mcp.md)增加 OAuth 和多用户权限，需 `tools/call`、HTTP 和 TypeScript 基础。
 
 [![Codex 风格的天气服务连接界面，右侧说明用户只需连接账号](../../../site/public/diagrams/weather-mcp/01-connect.svg)](../../../site/public/diagrams/weather-mcp/01-connect.svg)
 
@@ -22,11 +20,7 @@ Supabase Auth、Postgres、Edge Functions 承载后端，Apple WeatherKit 提供
 
 ## 入门验收
 
-阅读[第一课](01-user-journey.md)，区分凭证接收方：
-
-> **用户 token 与 Apple token 分别由哪个服务接收？**
-
-用户 token 发往天气服务，Apple token 发往 Apple WeatherKit；此步骤无需创建项目或配置密钥。
+在[连接流程](01-user-journey.md)中核对两段请求：用户 token 只发给天气 MCP；Apple token 只发给 WeatherKit。
 
 <div class="heading-alias" id="按这条路线跟做" aria-hidden="true"></div>
 

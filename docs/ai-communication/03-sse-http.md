@@ -1,10 +1,10 @@
 # HTTP SSE：断线重连与结束状态
 
-[SSE 入门](03-sse.md) · [目录](README.md) · [选读：运行时源码](06-yuuki.md)
+[SSE 入门](03-sse.md) · [目录](README.md) · [运行时源码](06-yuuki.md)
 
 断流后续接；<mark class="key">收到完成事件才标记完成</mark>。
 
-本课为进阶选读：先完成 SSE 入门与[取消、超时](05-failure.md)，再验证重连。使用真实 HTTP 和浏览器 `EventSource`，发送五条固定事件；无需模型或 API Key。
+用真实 HTTP 和浏览器 `EventSource` 接收五条固定事件，无需模型或 API Key。[取消与超时](05-failure.md)
 
 <div class="heading-alias" id="先运行再断一次" aria-hidden="true"></div>
 
@@ -29,19 +29,17 @@ node docs/ai-communication/labs/03-sse-http.ts
 
 再点「正常接收」，收到一段文字后点「停止接收」。已收到的文字会保留，状态应是「已停止接收；尚未确认完成」。终端按 `Ctrl+C` 退出服务。
 
-## 看图
+<div class="heading-alias" id="看图" aria-hidden="true"></div>
+
+## 按事件 ID 续接
 
 [![浏览器收到事件 1 和 2 后连接中断，重连带上 Last-Event-ID 2，服务端补发 3 到 5，客户端收到 completed 后关闭订阅](../../site/public/diagrams/ai-communication/03-sse-http.svg)](../../site/public/diagrams/ai-communication/03-sse-http.svg)
 
-<mark class="caution">连接结束不证明业务完成。</mark>
-
-`completed` 是本实验约定，SSE 没有通用的业务完成事件。
+`completed` 是本实验约定，不是 SSE 通用事件。连接结束不证明业务已完成。
 
 <div class="heading-alias" id="到这里就停" aria-hidden="true"></div>
 
 ## 验收标准
-
-区分三种状态：
 
 | 事件 | 页面状态 |
 | --- | --- |

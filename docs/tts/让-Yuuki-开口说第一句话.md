@@ -1,10 +1,6 @@
 # TTS 入门：合成并播放中文
 
-使用 Mac <mark class="key">合成并播放中文</mark>，再替换输入文本。
-
-本课使用 edge-tts，直接执行下方命令；需 Mac、Python 3 与网络；<mark class="caution">文字会上传微软在线服务</mark>。
-
-**打开 Mac 终端，依次执行：**
+在 Mac 终端运行，需 Python 3 与网络。<mark class="caution">edge-tts 会把文字发往微软在线服务。</mark>
 
 ```bash
 python3 -m venv /tmp/voice-demo
@@ -18,22 +14,16 @@ python3 -m venv /tmp/voice-demo
 afplay /tmp/hello.mp3
 ```
 
-命令创建独立环境、生成 MP3，再用 Mac 播放。
-
-**验收：音频可正常播放。** 修改 `--text`，重生成并比较长短句听感。参数见 [edge-tts 官方说明](https://github.com/rany2/edge-tts#usage)。
-
-<mark class="key">首次只需听到音频并替换一句文本</mark>；后续工具按需增加。
+应听到 `--text` 中的中文。换一句再运行合成和播放命令，对比停顿与读音。[edge-tts 参数](https://github.com/rany2/edge-tts#usage)
 
 <details>
-<summary>选读：录音转写、人声检测与应用接入</summary>
+<summary>录音转写、人声检测与应用接入</summary>
 
 | 顺序 | 仓库 | 能解决的真实问题 | 免费方式 |
 |---|---|---|---|
 | **本课** | [edge-tts](https://github.com/rany2/edge-tts) | 把文章、AI 回复读出来 | 在线使用，无需 API Key |
 | 下一步 | [whisper.cpp](https://github.com/ggml-org/whisper.cpp) | 把录音变成文字，做语音输入 | 下载模型后本地运行，适合 Mac |
 | 以后 | [silero-vad](https://github.com/snakers4/silero-vad) | 检测人声与静音，辅助切分录音 | 本地运行，免费开源 |
-
-后两项为扩展练习。
 
 Yuuki 语音接入路径：
 
@@ -43,4 +33,4 @@ Yuuki 语音接入路径：
 
 </details>
 
-资料核对日期：2026-10-14。本文是上手练习，命令尚未在本机执行验证。
+2026-10-14 核对资料；命令未在本机验证。

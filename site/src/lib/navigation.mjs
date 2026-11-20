@@ -24,7 +24,7 @@ const page = (slug, label, tags, sidebarLabel) => ({ slug, label, tags, sidebarL
 // 首页、侧栏与阅读页共用主题信息。标签链接在章节收起时仍能直达具体内容。
 /** @type {NavigationItem[]} */
 export const navigation = [
-  { label: '文档目录', link: '/', color: 'sky', tags: ['学习专题'] },
+  { label: '文档目录', link: '/', color: 'sky', tags: [] },
   { ...page('ai-from-scaling', '四小时路线：模型基础与 Agent 入门', ['跨专题导读']), color: 'sky' },
   { ...page('learning/ai-frontend-intersections', '联读指南：前端与 AI 实验', ['跨专题导读']), color: 'sky' },
   {
@@ -51,9 +51,9 @@ export const navigation = [
     link: '/mcp-projects/',
     color: 'emerald',
     description: '查询缓存命中率、导出 STL、验证 GitHub 补丁，或用音乐时间轴排练和导出短片。',
-    tags: [topic('缓存 Statusbar', 'mcp-projects/codex-cache-statusline'), topic('Blender', 'ai-from-scaling/05-blender-mcp'), topic('GitHub', 'ai-from-scaling/06-github-lab-mcp'), topic('音乐选修', 'ai-from-scaling/07-music-space-mcp')],
+    tags: [topic('缓存状态栏', 'mcp-projects/codex-cache-statusline'), topic('Blender', 'ai-from-scaling/05-blender-mcp'), topic('GitHub', 'ai-from-scaling/06-github-lab-mcp'), topic('音乐选修', 'ai-from-scaling/07-music-space-mcp')],
     items: [
-      page('mcp-projects/codex-cache-statusline', 'Codex 缓存 Statusbar', []),
+      page('mcp-projects/codex-cache-statusline', 'Codex 缓存状态栏', []),
       page('ai-from-scaling/05-blender-mcp', 'Blender MCP：参数建模、预览与 STL 导出', ['Blender', '3D 建模'], 'Blender MCP · 参数建模'),
       page('ai-from-scaling/06-github-lab-mcp', 'GitHub MCP：复现 bug、验证修复与补丁对照', ['GitHub', '修复验证'], 'GitHub MCP · 修复验证'),
       {
@@ -83,12 +83,12 @@ export const navigation = [
   {
     label: 'Issue 自动化与 AI 协作',
     color: 'emerald',
-    description: '一页串起人的决策、多人维护、Issue 修复与多 AI 协作；执行路线和配置细节按需查阅。',
+    description: '从批准 Issue 到修复、审查与交付，区分维护者和 Agent 的职责。',
     tags: [topic('完整流程', 'issue-garden#workflow'), topic('人的参与', 'issue-garden#human'), topic('多人维护', 'issue-garden#team'), topic('路线与费用', 'issue-garden#routes'), topic('独立审查', 'issue-garden#review'), topic('Outlook 通知', 'issue-garden#notifications'), topic('多 AI 演进', 'issue-garden#multi-agent')],
     items: [
       page('issue-garden', 'Issue 自动化完整方案：人的决策、协作与交付', ['完整方案', '人的参与', '多人维护'], 'Issue 自动化 · 完整方案'),
       {
-        label: '选读：配置与实验',
+        label: '配置与实验',
         collapsed: true,
         tags: ['工作流配置', '路线对照'],
         items: [
@@ -116,7 +116,7 @@ export const navigation = [
   {
     label: '模型推理与 KV Cache',
     color: 'gold',
-    description: '先追踪请求、观察前缀复用，再理解 Attention；容量计算、Harness 与 Pi 实现按需选读。',
+    description: '追踪请求与前缀复用，计算 KV 内存，对照 Harness 和 Pi 的用量统计。',
     tags: [topic('生成过程', 'kv-cache/00-first-request'), topic('Attention', 'kv-cache/02-attention-and-kv'), topic('内存容量', 'kv-cache/00-why-so-large'), topic('前缀复用', 'kv-cache/03-prefix-cache-and-yuuki')],
     items: [
       page('kv-cache', 'KV Cache 总览：原理、容量与 Agent 应用', ['模型缓存'], 'KV Cache · 原理与应用'),
@@ -131,10 +131,10 @@ export const navigation = [
         ],
       },
       {
-        label: '选读：容量与工程实现',
+        label: '容量与工程实现',
         tags: ['内存计算', '工程实现'],
         items: [
-          page('kv-cache/00-why-so-large', '选读 · KV 容量：层数、token 与数据精度', ['内存计算']),
+          page('kv-cache/00-why-so-large', 'KV 容量：层数、token 与数据精度', ['内存计算']),
           { label: '交互实验：计算 KV Cache 内存容量', link: '/labs/kv-memory/', tags: ['交互实验', '内存计算'] },
           page('kv-cache/04-deepseek-harness', '进阶 · Harness：请求装配与缓存复用', ['Harness', '请求装配']),
           page('kv-cache/05-pi', '进阶 · Pi：用量映射、缓存计费与预热', ['Pi', '用量统计']),
@@ -195,7 +195,7 @@ export const navigation = [
         ],
       },
       {
-        label: '选读：API 额度与多模态',
+        label: 'API 额度与多模态',
         tags: ['API', '语音与图片'],
         items: [
           page('agent-engineering/openai-api', 'OpenAI API：额度、图片与语音', ['API 额度', '图片生成', 'TTS'], 'OpenAI API · 额度与入口'),
@@ -207,7 +207,7 @@ export const navigation = [
   {
     label: 'AI 开发案例',
     color: 'emerald',
-    description: '从小 Issue、核实审查意见和回归测试开始，再选故障调查、安全修复与版本迁移。各案例可独立阅读。',
+    description: '从小 Issue、核实审查意见和回归测试开始，再选故障调查、安全修复与版本迁移。',
     tags: [topic('Issue → PR', 'ai-practices/02-issue-to-pr'), topic('PR 审查', 'ai-practices/01-coderabbit-review'), topic('回归测试', 'ai-practices/05-test-generation'), topic('故障调查', 'ai-practices/03-error-to-fix')],
     items: [
       page('ai-practices', '开发案例：任务修复、质量检查与代码迁移', ['Issue 修复', 'PR 审查', '回归测试']),
@@ -221,13 +221,13 @@ export const navigation = [
         ],
       },
       {
-        label: '进阶选读：故障、安全与迁移',
+        label: '故障、安全与迁移',
         tags: ['复杂任务'],
         items: [
           page('ai-practices/03-error-to-fix', '故障修复：Sentry Seer 定位根因与生成补丁', ['Sentry Seer', '调试']),
           page('ai-practices/04-security-autofix', '安全修复：从扫描告警追到修复验证', ['CodeQL', '漏洞修复']),
           page('ai-practices/06-code-migration', '代码迁移：限定升级范围与核对关联改动', ['版本升级', '迁移']),
-          page('ai-practices/your-workflow', '工作流选读：复现、修复、验收与返工分析', ['工作流', '验收']),
+          page('ai-practices/your-workflow', '工作流：复现、修复、验收与返工分析', ['工作流', '验收']),
         ],
       },
     ],
@@ -235,7 +235,7 @@ export const navigation = [
   {
     label: '应用通信',
     color: 'sky',
-    description: 'RPC → JSON-RPC → SSE → MCP → 超时与取消；真实 HTTP 重连和项目源码在基础调用后选读。',
+    description: '从跨进程读笔记到流式返回，区分请求配对、工具调用、超时与取消。',
     tags: [topic('RPC', 'ai-communication/01-rpc'), topic('JSON-RPC', 'ai-communication/02-json-rpc'), topic('SSE', 'ai-communication/03-sse'), topic('MCP', 'ai-communication/04-mcp'), topic('超时与取消', 'ai-communication/05-failure')],
     items: [
       page('ai-communication', '通信课程总览：请求、流式响应与工具调用', ['协议课程']),
@@ -245,7 +245,7 @@ export const navigation = [
       page('ai-communication/04-mcp', '4 · MCP：发现工具与执行调用', ['MCP']),
       page('ai-communication/05-failure', '5 · 通信失败：超时、取消与远端执行', ['超时', '取消']),
       {
-        label: '进阶选读：真实连接与源码追踪',
+        label: 'HTTP 重连与源码追踪',
         tags: ['断线重连', '项目源码'],
         items: [
           page('ai-communication/03-sse-http', 'HTTP SSE：断线重连与结束状态', ['SSE', '断线重连']),
@@ -277,7 +277,7 @@ export const navigation = [
           page('wasm', 'Wasm 入门：JavaScript 与模块调用边界', ['WebAssembly']),
           { label: '交互实验：JavaScript 调用 Wasm 整数加法', link: '/labs/wasm-bridge/', tags: ['交互实验', 'Wasm'] },
           page('wasm/workers-and-memory', 'Worker：内存、数据搬运与任务取消', ['Worker', '内存']),
-          page('wasm/browser-ai', '进阶选读：浏览器 AI 与模型运行时', ['WebGPU', '推理运行时']),
+          page('wasm/browser-ai', '浏览器 AI 与模型运行时', ['WebGPU', '推理运行时']),
         ],
       },
       {
@@ -293,18 +293,18 @@ export const navigation = [
   {
     label: '语音交互',
     color: 'orange',
-    description: '先合成并播放一句中文，再按需增加转写与人声检测；完整模型与工具集成选读。',
+    description: '合成并播放中文，将录音转写为文本，检测人声与静音区间。',
     tags: [topic('语音合成 / TTS', 'tts/让-Yuuki-开口说第一句话'), topic('Whisper 转写', 'tts#第二站--whispercpp把声音接回文字'), topic('VAD 人声检测', 'tts#第三站--silero-vad在录音里找出人声'), topic('模型与语音集成', 'architecture/ai-and-speech-foundation')],
     items: [
       page('tts/让-Yuuki-开口说第一句话', 'TTS：合成并播放中文', ['语音合成']),
       page('tts', '语音工具总览：edge-tts、Whisper 与 Silero VAD', ['TTS', 'ASR', 'VAD']),
-      page('architecture/ai-and-speech-foundation', '进阶选读：语音、模型与运行时集成', ['DeepSeek', 'Whisper']),
+      page('architecture/ai-and-speech-foundation', '语音、模型与运行时集成', ['DeepSeek', 'Whisper']),
     ],
   },
   {
-    label: 'AI 探索（选读）',
+    label: 'AI 探索',
     color: 'gold',
-    description: '选读与待验证构想：故障驱动、自动实验、模拟验收、规格驱动与知识整理。按兴趣查阅，不作为课程前置。',
+    description: '五个待验证的方向：故障驱动、自动实验、模拟验收、规格驱动与知识整理。',
     tags: [
       topic('故障驱动', 'ai-ideas/02-five-new-directions#1-故障驱动从真实报错生成修复任务'),
       topic('自动实验', 'ai-ideas/02-five-new-directions#2-自动实验固定评估并比较改法'),
@@ -357,7 +357,7 @@ export const navigation = [
   {
     label: '云端 Codex',
     color: 'sky',
-    description: '首条只读任务 → 资源复查 → 项目检查 → 事件回放；社区案例选读，Issue 协作查阅完整方案。',
+    description: '从首条只读任务到项目检查与事件回放，区分云端结果与本机验收。',
     tags: [topic('基础与额度', 'codex-cloud'), topic('for-safe', 'codex-cloud/01-for-safe'), topic('for-job', 'codex-cloud/03-for-job'), topic('Agent Symphony', 'codex-cloud/04-agent-symphony'), topic('Issue 完整方案', 'issue-garden#routes')],
     items: [
       page('codex-cloud', '云端 Codex：环境、任务与验证边界', ['Cloud', '基础与额度'], '云端 Codex · 从这里开始'),
@@ -366,7 +366,7 @@ export const navigation = [
       page('codex-cloud/03-for-job', 'for-job：云端检查与导出回归', ['for-job', '备份与导出']),
       page('codex-cloud/04-agent-symphony', 'agent-symphony：云端事件与回放验证', ['Agent Symphony', '事件与回放']),
       {
-        label: '选读：社区案例',
+        label: '社区案例',
         tags: ['社区案例'],
         items: [
           page('codex-cloud/02-community', '社区做法：公开案例与界面截图', ['社区案例', '截图']),
@@ -386,9 +386,9 @@ export const navigation = [
     ],
   },
   {
-    label: '阅读同步（选读）',
+    label: '阅读同步',
     color: 'emerald',
-    description: '先看跨设备使用流程，再按需阅读 Apple 登录、同步接口与数据库实现。',
+    description: '在本机记录阅读进度，通过 Apple 登录与同步接口在设备间续读。',
     tags: [topic('使用流程', 'learning/apple-reading-sync#user-view'), topic('实现与部署', 'learning/apple-reading-sync#developer-view'), topic('Apple 登录', 'learning/apple-reading-sync#apple-setup')],
     items: [
       page('learning/apple-reading-sync', '阅读同步：使用流程与实现', ['使用流程', 'Apple 登录'], '阅读同步 · 使用与实现'),

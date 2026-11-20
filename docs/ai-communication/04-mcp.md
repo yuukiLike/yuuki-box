@@ -39,7 +39,7 @@ Host 可有多个 Client，每个 Client 连一个 Server；远程 Server 可服
 
 [![MCP 全景：用户操作 Host，Host 内的 Client 连接 Server；Codex、Zed、Warp、Raycast 都可以作为 Host，外接 GitHub、Context7、Playwright 等服务](../../site/public/diagrams/ai-communication/mcp-roles-platforms.svg)](../../site/public/diagrams/ai-communication/mcp-roles-platforms.svg)
 
-点击 SVG 放大，卡片可跳转官方资料。
+图中各平台链接到官方接入文档。
 
 2026-10-26 核对：以下指平台内置 AI / Agent 接入外部 Server。
 
@@ -115,7 +115,9 @@ Warp 终端里的 Codex CLI 使用 Codex 配置，Warp Agent 使用 Warp 配置�
 
 沿源码说明工具发现、`tools/call` 与文件读取的完整链路。调用异常见[下一课](05-failure.md)。
 
-## 选读与参考
+<div class="heading-alias" id="选读与参考" aria-hidden="true"></div>
+
+## 协议版本与调用错误
 
 <details class="qa">
 <summary>接上模型后，谁提出、谁执行？</summary>
@@ -156,6 +158,6 @@ tools/call                  调用工具
 
 Streamable HTTP 替代了早期 HTTP+SSE 的传输布局。看旧教程时，要确认版本。
 
-现有 Swift runtime 还在调用内建工具。接入 MCP 的实现选读见[外部工具接入 Harness](../agent-engineering/01-mcp-tool-source.md)。
+现有 Swift runtime 还在调用内建工具。接入 MCP 的设计见[外部工具接入 Harness](../agent-engineering/01-mcp-tool-source.md)。
 
 </details>

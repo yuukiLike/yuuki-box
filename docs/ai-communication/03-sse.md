@@ -2,9 +2,7 @@
 
 [上一课](02-json-rpc.md) · [目录](README.md) · [下一课：MCP](04-mcp.md)
 
-<mark class="key">边接收事件，边显示文字。</mark>
-
-SSE 通过 HTTP 持续发送事件，OpenAI 的 HTTP 流式回复也使用它。[官方文档](https://developers.openai.com/api/docs/guides/streaming-responses)
+SSE 通过 HTTP 持续发送事件。OpenAI 的流式回复用它逐段返回文字。[官方文档](https://developers.openai.com/api/docs/guides/streaming-responses)
 
 ## 先运行
 
@@ -20,7 +18,9 @@ node docs/ai-communication/labs/03-sse.ts
 
 数据在本地模拟，没有调用模型或网络。
 
-## 看图
+<div class="heading-alias" id="看图" aria-hidden="true"></div>
+
+## 从字节分片拼出事件
 
 [![先接收字节，再拼成完整事件，最后更新页面](../../site/public/diagrams/ai-communication/03-sse.svg)](../../site/public/diagrams/ai-communication/03-sse.svg)
 
@@ -40,11 +40,7 @@ data: {"text":"你好"}
 
 ## 验收标准
 
-先拼事件、再更新文字；<mark class="caution">断流不等于完成</mark>。
-
-缺少完成标记时，即使保留文字也不标记完成。
-
-完成主线后，选读 [HTTP SSE：断线重连与结束状态](03-sse-http.md)。
+不同分片大小应拼出相同文字；未收到 `completed` 就断流时，保留文字但不标记完成。[HTTP 断线重连](03-sse-http.md)
 
 <details>
 <summary>代码与分片细节</summary>

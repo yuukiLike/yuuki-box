@@ -1,8 +1,6 @@
 # Harness：故障注入与场景回归
 
-注入断连、超时与取消竞态，验证 Agent 终态与恢复行为。
-
-用 fake model 与 fake MCP server 做<mark class="key">可重复的故障测试</mark>，无需真实模型或网络。
+用 fake model 和 fake MCP server 注入断连、超时与取消竞态，核对 Agent 终态，无需联网。
 
 实现建议；场景表尚未实现为测试套件。核对：2026-10-23。
 
@@ -13,8 +11,6 @@
 | 单元测试 | 解析、策略、路径校验、状态转换函数 | 否 | JSON 解析、越界路径拒绝 |
 | 控制面场景 | Run/ToolCall 全链路、取消、审批、恢复 | 否，用 fake model | server 断连、intent 后崩溃 |
 | 模型评测 | 回答质量、工具选择、任务完成率 | 是 | 同一任务的成功率与返工率 |
-
-三层分别验证：高模型分数不证明可恢复，场景全绿不证明回答质量。
 
 [![可控输入经过真实 Harness，再检查状态、事件和实际副作用](../../site/public/diagrams/agent-engineering/07-regression-layers.svg)](../../site/public/diagrams/agent-engineering/07-regression-layers.svg)
 
@@ -44,8 +40,6 @@ Fake 只生成确定输入，不复制生产策略。
 
 ## 事件不变量
 
-终态之外还要断言：
-
 - `seq` 单调递增，终态事件只出现一次。
 - tool call 与结果成对；没有结果的调用有 `unknown` 或取消记录。
 - 取消后不再出现新的 delta。
@@ -56,8 +50,6 @@ Fake 只生成确定输入，不复制生产策略。
 <div class="heading-alias" id="小挑战安排六次事故再重演一遍" aria-hidden="true"></div>
 
 ## 六类场景回归
-
-先做六个场景，全部使用 fake model 和 fake MCP server：
 
 1. 成功路径：一次只读工具调用，最终回答。
 2. 流式取消。

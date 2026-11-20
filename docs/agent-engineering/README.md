@@ -1,8 +1,6 @@
 # Agent 工程：工具循环、MCP、Skills 与 Computer Use
 
-先跑通<mark class="key">模型与工具循环</mark>，再保存任务流程、接入外部工具，最后补运行恢复与界面操作。
-
-路线：**入门 → Skills → MCP → 运行控制 → Computer Use。** Skills 从单文件开始；恢复与长会话报告在基础调用稳定后增加。Computer Use 可独立阅读。
+从一次<mark class="key">模型与工具循环</mark>开始：用 Skill 复用流程，用 MCP 接入外部工具，再处理运行恢复与界面操作。
 
 <div class="heading-alias" id="入门先跑通两课" aria-hidden="true"></div>
 
@@ -13,22 +11,20 @@
 | 1 | [搭建工具调用 Harness](../ai-from-scaling/03-build-a-harness.md) | 用脚本模型走完读计划、算预算、审批保存与结果核对 |
 | 2 | [接真实模型并做对照实验](../ai-from-scaling/04-experiments.md) | 更换模型入口，比较成功、工具失败、限额与取消 |
 
-两课使用 [harness.mjs](../ai-from-scaling/labs/harness.mjs)：离线无需 key，真实调用需模型配置。只学 Agent 可跳过字符模型对照；训练原理见[四小时联读路线](../ai-from-scaling/README.md)。
-
-先用一个 [Skill 文件](03-skills-structure.md)复用稳定任务，再加[脚本验收](04-skills-validation.md)；自建加载器按需选读。外接工具时再做 MCP 适配与权限检查。
+两课共用 [harness.mjs](../ai-from-scaling/labs/harness.mjs)。离线模式无需 key，真实调用需配置 DeepSeek。[模型与 Agent 联读路线](../ai-from-scaling/README.md)
 
 <details>
-<summary>选读：OpenAI API 与多模态实验</summary>
+<summary>OpenAI API 与多模态实验</summary>
 
-使用 OpenAI 赠额前，读 [API：额度、图片与语音](openai-api.md)，确认领取、到期与用途。第二课脚本使用 DeepSeek，OpenAI 入门另列。
+[OpenAI API 额度](openai-api.md)：领取、到期日期与适用模型。
 
-语音笔记、口答复习与配乐案例见[OpenAI API 小项目](openai-api-projects.md)，按输入、API 与本地处理组织实验。
+语音笔记、口答复习与配乐案例见[OpenAI API 小项目](openai-api-projects.md)。
 
 </details>
 
 调用前后自动检查见 [AI Hooks](hooks.md)：比较配置与插件事件，分清执行前拒绝、执行后反馈和 Stop 续跑。
 
-后续七课提供实现建议，片段<mark class="caution">尚未接入本仓库 runtime</mark>。先运行入门示例，再按需查阅。MCP / Skills 字段以当前规范为准。资料核对：2026-10-23。
+下表七项工程实验是设计建议，<mark class="caution">尚未接入本仓库 runtime</mark>。资料核对：2026-10-23。
 
 ## 能力分类：MCP、Skill、Hook、Computer Use 与 Harness
 
@@ -39,8 +35,6 @@
 | Hook | 在宿主定义的运行节点执行处理程序 | 自动覆盖所有操作路径、撤销已经发生的副作用 |
 | Computer Use | 把界面观察、点击和输入接入工具循环 | 自动接通所有浏览器、代替业务结果验证 |
 | Harness | 策略、审批、事件、取消、上下文、恢复、预算 | 把 MCP 或 Skill 的文本当成可信指令 |
-
-核对三处责任：谁批准调用、谁执行、谁保存运行记录。
 
 ## 工程实验：运行恢复、上下文、MCP 权限与 Skills 验收
 
@@ -62,7 +56,7 @@
 
 打开[可恢复闭环](05-harness-vertical-slice.md)，用 fake model 运行工具并中途取消。查最后一条 delta、Run 终态与副作用记录。
 
-本节先验证内存中的成功、取消与审批，再增加持久化、重启恢复、报告与故障回归；无需付费 API。Skills 与只读工具接入可先独立完成。
+内存存储可测成功、取消与审批；验证重启恢复需持久化。两类测试均无需付费 API。
 
 ## Computer Use：从界面观察到实际执行
 
@@ -74,8 +68,6 @@
 | 2 | [Codex 与 cua_repl](cua-repl.md) | 持久 JavaScript、入口选择、连接清单与状态失效 |
 | 3 | [同类工具对照](computer-use-ecosystem.md) | Claude、Gemini、Playwright MCP、Browser Use、Stagehand、UI-TARS |
 | 4 | [理解误区与自测](computer-use-misconceptions.md) | 权限与连接、结果验证、取消、超时与重复提交 |
-
-Chrome 连接故障见第二篇；产品能力比较见第一、三篇。
 
 ## 共同约定
 

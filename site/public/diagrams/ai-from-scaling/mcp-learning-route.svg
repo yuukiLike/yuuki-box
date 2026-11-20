@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="770" viewBox="0 0 800 770" role="img" aria-labelledby="title desc">
 <title id="title">MCP 学习顺序：调用、记录、天气</title>
-<desc id="desc">从最简调用进入本地记录服务，再增加天气 API。其他案例选读；通信课程复用演示，ToolSource 与权限练习需另行实现。</desc>
+<desc id="desc">从最简调用进入本地记录服务，再增加天气 API。通信课程复用演示，ToolSource 与权限练习需另行实现。</desc>
 <rect width="800" height="770" rx="18" fill="#ffffff"/>
 <text x="32" y="49" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="29" font-weight="650" fill="#20324d" text-anchor="start">MCP 学习顺序：调用、记录、天气</text>
 <text x="32" y="86" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="20" font-weight="400" fill="#52657c" text-anchor="start">最简调用 → 本地记录服务 → 天气 API。</text>
@@ -37,5 +37,5 @@
 <polyline points="275.0,656.45 282,661 275.0,665.55" fill="none" stroke="#8193ac" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="518,661 538,661" fill="none" stroke="#8193ac" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <polyline points="531.0,656.45 538,661 531.0,665.55" fill="none" stroke="#8193ac" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="32" y="747" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="400" fill="#52657c" text-anchor="start">记录服务在天气前；其他案例选读，工程练习尚未接入 runtime。</text>
+<text x="32" y="747" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="400" fill="#52657c" text-anchor="start">通信实验复用本地 demo；工程练习尚未接入 runtime。</text>
 </svg>

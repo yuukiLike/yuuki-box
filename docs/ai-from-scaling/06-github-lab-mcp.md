@@ -12,7 +12,7 @@ next:
 
 MCP 提供调用，工具实现搜索、下载、断言与报告。演示内置断言和候选补丁，<mark class="caution">不代表 AI 自主修复</mark>；本课练习补断言与核对回执。
 
-按「运行 → 读报告 → 补断言 → 核对」完成。需 Node.js ≥22.22、pnpm 11.14、Git 和 GitHub 网络；代码在 [examples/github-lab-mcp](../../examples/github-lab-mcp/README.md)。
+需 Node.js ≥22.22、pnpm 11.14、Git 和 GitHub 网络；代码在 [examples/github-lab-mcp](../../examples/github-lab-mcp/README.md)。
 
 <div class="heading-alias" id="先看一份断言三个版本" aria-hidden="true"></div>
 
@@ -57,7 +57,7 @@ pnpm demo:github-lab-mcp
 
 ## 2. 读报告：找出支持结论的证据
 
-**检查：** 对照报告检查三处：
+核对报告中的三项结果：
 
 1. 基线结果是 `assertion_failed`，并能从 `runs/` 中对应的日志找到目标断言。
 2. 候选和参考的结果是 `passed`，三者使用同一个测试指纹。
@@ -85,7 +85,7 @@ assert.doesNotThrow(() => emitter.off('missing'));
 
 **预期：** 三版本结果不变，测试指纹与回执更新；原断言继续抓住基线，新断言补查候选与参考。
 
-固定演示会恢复同一个实验并替换回归脚本。独立修复实验使用单独的数据目录和宿主客户端，配置见下方选读。
+固定演示会恢复同一个实验并替换回归脚本。独立修复实验使用单独的数据目录和宿主客户端。
 
 **验收：** 修改检查后，新回执记录对应的测试指纹。
 
@@ -122,7 +122,9 @@ assert.doesNotThrow(() => emitter.off('missing'));
 
 用报告说明行为、复现证据和当前代码/测试版本，再选择小型 PR，或回到[课程总览](README.md)。
 
-## 选读与参考
+<div class="heading-alias" id="选读与参考" aria-hidden="true"></div>
+
+## 实验配置与验证记录
 
 <details>
 <summary>实验目录、固定版本与恢复</summary>

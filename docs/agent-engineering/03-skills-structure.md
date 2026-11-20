@@ -67,19 +67,15 @@ Claude Code 使用 `.claude/skills/<name>/SKILL.md`，Codex 使用 `.agents/skil
 正文只写任务步骤；通用规则引用项目已有说明。
 
 <details>
-<summary>选读：自动触发与渐进加载</summary>
+<summary>自动触发与渐进加载</summary>
 
 [![Skill 按名称描述、正文、引用资料三层加载；工具权限另行检查](../../site/public/diagrams/agent-engineering/03-skill-loading.svg)](../../site/public/diagrams/agent-engineering/03-skill-loading.svg)
-
-读图只看：这一步为什么需要新增上下文。
 
 ## 加载是渐进的
 
 1. 启动时只把 `name` 和 `description` 放进上下文。
 2. 任务匹配后，才加载 `SKILL.md` 正文。
 3. 只有正文明确要求时，才读取 `references/` 或运行 `scripts/`。
-
-按需加载正文，避免所有规则同时占用上下文。
 
 ## description 才是触发器
 
@@ -126,4 +122,4 @@ description 要写清<mark class="key">做什么、何时用、何时不用</mar
 - [Claude Code Skills](https://code.claude.com/docs/en/skills)
 - [OpenAI Codex Skills](https://developers.openai.com/plugins/build/skills)
 
-返回[总览](README.md) · 下一篇[Skills：校验与渐进加载](04-skills-validation.md)；[MCP 工具策略](02-mcp-policy.md)按需选读。
+[总览](README.md) · [下一篇：Skill 校验](04-skills-validation.md) · [MCP 工具策略](02-mcp-policy.md)

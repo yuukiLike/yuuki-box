@@ -1,45 +1,10 @@
 # Yuuki Box：Agent 工程与案例
 
-覆盖 AI 任务执行、模型缓存与语音交互，以可验证产物为交付。
-
-目标是在 Mac 自建 Agent 工作台，掌握模型与工具循环，保持交互及时，再扩展到 Apple 多设备。
-
-核心关系：**训练提供能力，<mark class="key">上下文提供依据</mark>，工具执行动作。**
-
-评估维度：
-
-> **信息需求、可信度、时效与执行反馈。**
-
-据此学习 Prompt、上下文与 MCP：追踪信息、执行与反馈。
+在 Mac 上构建 Agent 工作台：模型提出工具调用，运行时管理执行与权限，界面显示结果。远程设备接入在本地闭环之后。
 
 ## 阅读入口
 
-用 [Astro 目录](../site/src/pages/index.astro)浏览。根目录 `pnpm i` 后运行 `pnpm docs:dev`；`pnpm run` 查演示脚本。[安装说明](../site/README.md#本地运行)。全文搜索需生产构建或 preview。
-
-首页提供目录与继续阅读，章节目标默认折叠。点击“开始”选择任务，浏览其他章节不替换任务，点击“完成”结束。
-
-先运行最小实验，再读原理和工程实现。**MCP：最简 demo → 记录服务 → 本地天气 → 其他案例 → 远程授权。** 云端从 for-safe 只读任务开始。
-
-| 需要时查阅的专题 | 从哪里出发 | 第一份成果 |
-| --- | --- | --- |
-| **MCP 入门** | [最简 demo](ai-from-scaling/00-minimal-mcp.md) → [记录服务](ai-from-scaling/00-codex-mcp.md) → [天气](ai-from-scaling/07-weatherkit-mcp.md) | 工具调用、本地读写与外部查询 |
-| **MCP 案例** | [缓存、Blender、GitHub 与音乐项目](mcp-projects/README.md) | 一个兴趣项目及工具产物 |
-| **远程 MCP 与授权** | [Supabase × WeatherKit](ai-communication/weather-mcp/README.md) | 凭证、登录、权限与天气查询 |
-| **Issue 自动化与 AI 协作** | [完整方案](issue-garden/README.md) | 任务、审查、通知与多 AI 演进 |
-| **模型基础** | [参数、概率与训练](ai-from-scaling/01-understand-models.md) | 字符模型、预测与参数更新 |
-| **模型推理与 KV Cache** | [从请求到缓存](kv-cache/README.md) | KV 容量与前缀复用 |
-| **Agent 工程** | [工具循环、运行控制与 Computer Use](agent-engineering/README.md) | Harness、工具与界面自动化 |
-| **AI 开发案例** | [修复、审查、测试与迁移](ai-practices/README.md) | 有效审查意见或可验修复 diff |
-| **应用通信** | [RPC、JSON-RPC、SSE 与 MCP](ai-communication/README.md) | 追踪一次请求、响应与取消 |
-| **前端性能** | [查找与缓存](frontend-foundations/README.md)、[浏览器计算](wasm/README.md)、[渲染](learning/rendering-performance.md) | 正确输出与工作量对照 |
-| **语音交互** | [合成并播放中文](tts/让-Yuuki-开口说第一句话.md) | 一句能播放的中文，再接转写与人声检测 |
-| **AI 探索（选读）** | [故障驱动、自动实验与知识整理](ai-ideas/README.md) | 输入、输出、标准明确的实验 |
-| **架构研究** | [产品研究](research/zed-raycast-warp.md)、[五路线实现对照](../examples/COMPARISON.md) | 技术取舍与重评证据 |
-| **项目设计与计划** | [本地 Harness 提案](architecture/mac-local-harness.md)、[实施计划](plan/first-mac-loop.md) | 明确一个切片的范围、状态和验收条件 |
-| **云端 Codex** | [环境与三个项目练习](codex-cloud/README.md) | 三个项目的任务、检查与本地验收 |
-| **Windows 本地 AI** | [图片与音乐生成](windows-local-ai/README.md) | RTX 5060 Ti 16GB 上的图片与配乐 |
-| **阅读同步** | [最后一课：Apple 登录与阅读同步](learning/apple-reading-sync.md) | 开发与跨设备同步的两张图 |
-| **附录** | [OpenAI API 模型分类与选型](appendix/openai-api-models.md) | 按用途查阅模型、价格、适用场景与停用计划 |
+[文档目录](../site/src/pages/index.astro) · [本地运行](../site/README.md#本地运行)。全文搜索需生产构建。
 
 ### MCP 入门
 
@@ -65,7 +30,7 @@
 
 <span id="issue-工作流"></span>
 
-[Issue 自动化完整方案](issue-garden/README.md)集中说明任务、路线与费用、独立审查、Outlook 通知和多 AI 演进；配置教程在文末选读。当前仍为方案，尚未启用自动化。
+[Issue 自动化方案](issue-garden/README.md)：从批准任务到审查、验收与通知。本仓库尚未启用自动化。
 
 <span id="模型基础与推理缓存"></span>
 
@@ -75,7 +40,7 @@
 
 ### 模型推理与 KV Cache
 
-从[请求](kv-cache/00-first-request.md)、前缀实验学到 Attention 与复用。容量[计算器](../site/src/pages/labs/kv-memory.astro)、[Harness](kv-cache/04-deepseek-harness.md)与 [Pi](kv-cache/05-pi.md)实现按需选读。
+[模型请求](kv-cache/00-first-request.md)与[前缀复用](kv-cache/README.md) · [KV 内存计算器](../site/src/pages/labs/kv-memory.astro) · [Harness 请求装配](kv-cache/04-deepseek-harness.md) · [Pi 用量统计](kv-cache/05-pi.md)
 
 ### Agent 工程
 
@@ -87,21 +52,17 @@
 
 [Computer Use](agent-engineering/computer-use.md)解释截图、AX、DOM 与执行器，再看 [cua_repl](agent-engineering/cua-repl.md)、[工具比较](agent-engineering/computer-use-ecosystem.md)与[误区自测](agent-engineering/computer-use-misconceptions.md)。
 
-需要 Mac 产品的完整方案时，回查项目设计与计划中的[本地 Harness 设计](architecture/mac-local-harness.md)。
-
 <div class="heading-alias" id="ai-开发实践" aria-hidden="true"></div>
 
 ### AI 开发案例
 
 先选小型 [Issue 修复](ai-practices/02-issue-to-pr.md)、[审查核实](ai-practices/01-coderabbit-review.md)或[回归测试](ai-practices/05-test-generation.md)；[故障诊断](ai-practices/03-error-to-fix.md)、[安全修复](ai-practices/04-security-autofix.md)与[迁移](ai-practices/06-code-migration.md)作为进阶。
 
-减少验收看[工作流](ai-practices/your-workflow.md)；六项案例各自标明证据边界，无需逐个安装。
+[开发工作流](ai-practices/your-workflow.md)用同一复现步骤核对修复前后结果。
 
 ### 应用通信
 
-[应用通信](ai-communication/README.md)每课一图一动作，先让程序读笔记。
-
-五课主线追请求、响应、事件、工具发现与失败；[HTTP 重连](ai-communication/03-sse-http.md)和运行时源码选读，远程授权在本地调用稳定后再接。
+[跨进程读取笔记](ai-communication/01-rpc.md) → [请求、事件与工具调用](ai-communication/README.md) → [HTTP 断线重连](ai-communication/03-sse-http.md)。
 
 ### 前端性能
 
@@ -111,17 +72,17 @@
 
 ### 语音交互
 
-从[第一句话](tts/让-Yuuki-开口说第一句话.md)到[转写、人声检测](tts/README.md)，接工作台前看[基础设计](architecture/ai-and-speech-foundation.md)；各篇保留未验项。
+从[第一句话](tts/让-Yuuki-开口说第一句话.md)到[转写、人声检测](tts/README.md)；[工作台语音接入](architecture/ai-and-speech-foundation.md)对照模型与语音组件的职责。
 
-### AI 探索（选读）
+<div class="heading-alias" id="ai-探索选读" aria-hidden="true"></div>
 
-[五个实验方向](ai-ideas/02-five-new-directions.md)保留故障驱动、自动实验、模拟验收、规格驱动与知识整理；公开记录与本项目验证分列。Issue 协作集中在前述完整方案。
+### AI 探索
 
-Memory 仅选读，不列课程或前置。
+[五个实验方向](ai-ideas/02-five-new-directions.md)：故障调查、自动实验、模拟验收、规格驱动与知识整理。本项目的用法仍是构想。
 
 ### 架构研究
 
-按需读[产品研究](research/zed-raycast-warp.md)、[Zed／Rust](deep/2026-09-26-zed-pi-rust/README.md)、[简单与组合](deep/2026-09-26-simplicity-composition-complexity/README.md)；实现参考[示例](../examples/README.md)与[取舍对照](../examples/COMPARISON.md)。
+[产品研究](research/zed-raycast-warp.md)、[Zed／Rust](deep/2026-09-26-zed-pi-rust/README.md)、[简单与组合](deep/2026-09-26-simplicity-composition-complexity/README.md)；实现参考[示例](../examples/README.md)与[取舍对照](../examples/COMPARISON.md)。
 
 [统一评估提案](architecture/technology-assessment.md)供系统比较，可从 GPUI、Swift 或 Web 开始。
 
@@ -131,7 +92,7 @@ Memory 仅选读，不列课程或前置。
 
 ### 云端 Codex
 
-先选 [`for-safe` 只读任务](codex-cloud/01-for-safe.md)，核对三项小结即可；其他项目与[社区案例](codex-cloud/02-community.md)按需续读，入口见[云端专题](codex-cloud/README.md)。
+[`for-safe` 只读任务](codex-cloud/01-for-safe.md) · [云端环境与验证](codex-cloud/README.md) · [社区案例](codex-cloud/02-community.md)
 
 ### Windows 本地 AI
 
@@ -139,7 +100,7 @@ Memory 仅选读，不列课程或前置。
 
 ### 阅读同步
 
-[Apple 阅读同步](learning/apple-reading-sync.md)先讲登录、跨设备与离线恢复，再选读实现和部署；登录可选，代码、线上与真账号验证分列。
+[阅读同步](learning/apple-reading-sync.md)：不登录也能在本机记录进度；跨设备同步使用 Apple 登录。
 
 ## 已确认的产品方向
 
@@ -168,7 +129,7 @@ Memory 仅选读，不列课程或前置。
 | 工具扩展 | 先内建少量工具，保留清楚的输入输出契约 | 出现具体第三方接入需求时添加 MCP 等适配 |
 | 多设备 | 一次运行属于一台执行主机，其他设备发送操作、订阅结果 | 完成本地恢复后再做认证、连接与事件补发 |
 
-这些是待验证建议。示例已用 Swift 子进程、DeepSeek、有限工具循环、写入审批和原子 JSON 会话；无常驻服务或 SQLite，五 UI 与后续 Rust 对照仍开放。
+现有示例使用 Swift 子进程、DeepSeek、有限工具循环、写入审批和原子 JSON 会话；无常驻服务或 SQLite，五 UI 与后续 Rust 对照仍开放。
 
 ## 三项需要记住的调研结论
 
@@ -210,4 +171,4 @@ Memory 仅选读，不列课程或前置。
 
 <div class="heading-alias" id="rag" aria-hidden="true"></div>
 
-[RAG：检索、引用与资料更新](rag/README.md)为选读，以一条政策完成查询与更新练习。
+[Retrieval-Augmented Generation（检索增强生成）](rag/README.md)：查询政策、核对出处、更新资料后重查。

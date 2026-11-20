@@ -6,7 +6,7 @@
 
 <mark class="key">MCP 传调用，Blender 创建几何</mark>。客户端把 `modelId` 传给后续工具，定位同一文件；`demo.ts` 固定参数和顺序，不调用 AI 设计。
 
-按「运行 → 看剖面 → 改尺寸 → 对照」完成；初次接入看[Codex MCP 入门](00-codex-mcp.md)。需 Blender、Node.js ≥22.22、pnpm 11.14；已有记录用 Blender 5.2.3 LTS，其他版本与打印另验。
+需 Blender、Node.js ≥22.22、pnpm 11.14。已有记录使用 Blender 5.2.3 LTS，其他版本与实物打印未验证。[Codex 接入](00-codex-mcp.md)
 
 <div class="heading-alias" id="先看三个工具怎样接力" aria-hidden="true"></div>
 
@@ -108,7 +108,9 @@ parts: [
 
 用新模型说明 MCP 调用、尺寸计算和 `modelId` 定位；`.blend` 用于编辑、PNG 预览、STL 切片。
 
-## 选读与参考
+<div class="heading-alias" id="选读与参考" aria-hidden="true"></div>
+
+## 建模参数与客户端配置
 
 <details>
 <summary>支持的形状、输出文件与导出失败</summary>

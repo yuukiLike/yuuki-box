@@ -1,8 +1,6 @@
 # 四小时路线：模型基础与 Agent 入门
 
-模型路线先看预测，再看上下文与训练；Agent 路线先跑离线工具循环，再接真实模型。两条路线可独立学习，需要基础 JavaScript、终端和文件编辑。
-
-工具开发从[最简 demo](00-minimal-mcp.md)开始，再接入[记录服务](00-codex-mcp.md)；执行循环见 [Agent 入门](03-build-a-harness.md)。<mark class="key">无需先训练模型</mark>。
+训练一个字符模型，再用现成模型运行 Agent 工具循环。两项实验互不依赖，需基础 JavaScript 和终端操作。
 
 <div class="heading-alias" id="mcp-练习怎么选" aria-hidden="true"></div>
 
@@ -23,20 +21,18 @@
 
 ## 四小时跨专题路线
 
-240 分钟连接模型与 Agent 两个专题，也可只学其中两课；MCP 时间另计。
+共 240 分钟，含 30 分钟休息与提问；MCP 实验另计。
 
 | 时间 | 内容 | 这一段要完成什么 |
 | --- | --- | --- |
 | 00—50 分钟 | [预测、上下文与训练](01-understand-models.md) | 从字符预测理解参数更新，再看上下文、训练规模与助手 |
 | 50—60 分钟 | 休息与提问 | 说明参数、上下文和工具的区别 |
-| 60—110 分钟 | [训练一个小语言模型](02-train-a-model.md) | 先比较训练前后与上下文长度，再选读概率、loss 和参数更新实现 |
+| 60—110 分钟 | [训练一个小语言模型](02-train-a-model.md) | 比较训练前后的预测，观察上下文长度与 loss |
 | 110—120 分钟 | 休息与整理 | 保存一份模型，记下一个它仍然会犯的错 |
 | 120—170 分钟 | [搭建工具调用 Harness](03-build-a-harness.md) | 跑通工具循环，找到可加统计、策略和审计的三个入口 |
 | 170—180 分钟 | 休息与提问 | 找出模型提出动作与程序执行动作的交界处 |
 | 180—230 分钟 | [接真实模型并做对照实验](04-experiments.md) | 切换模型接口，制造错误、拒绝、循环和取消，检查真实结果 |
 | 230—240 分钟 | 复述与验收 | 用两份产物解释学习、推理、行动和验证 |
-
-共 240 分钟，含 30 分钟休息与提问；跟写速度可调整。
 
 <div class="heading-alias" id="我们会做出什么" aria-hidden="true"></div>
 
@@ -60,7 +56,7 @@ node --version
 
 使用 Node.js ≥22.22。MCP 需 pnpm 安装固定版本 SDK；小模型与 Harness 无需 npm 依赖，均无需下载模型或 GPU。
 
-参考实现：[Codex MCP](../../examples/codex-continue-mcp/src/server.ts)、[最简 demo](../../examples/minimal-mcp/src/demo.ts)、[小模型](labs/tiny-model.mjs)、[Harness](labs/harness.mjs)。先跑通，再跟改关键函数。
+参考实现：[Codex MCP](../../examples/codex-continue-mcp/src/server.ts)、[最简 demo](../../examples/minimal-mcp/src/demo.ts)、[小模型](labs/tiny-model.mjs)、[Harness](labs/harness.mjs)。
 
 <mark class="caution">真实模型调用会产生用量</mark>，需 DeepSeek API key；其余实验可离线，Codex 篇沿用已有模型配置。
 
@@ -69,8 +65,7 @@ node --version
 ## 验收标准
 
 - MCP 验收：Codex 可调用自建 Server，工具结果来源清楚。
-- 基础验收：能比较训练前后输出，解释上下文与参数更新的区别；实现选读后再定位概率、loss 与更新代码。
-- 能说明为什么“多训练一些”和“让模型多看一个字”改变的是不同因素。
+- 比较训练前后输出；只改变上下文再生成，区分输入变化与参数更新。
 - 能沿着 `assistant.tool_calls → 本地执行 → tool 结果 → 下一轮模型请求` 追踪一次任务。
 - 能让保存请求被拒绝，也能经审批后创建文件，并核对文件内容。
 - 能区分模型回答结束、工具执行成功，以及用户任务确实完成。
@@ -91,6 +86,6 @@ Transformer 实现可先复习 [Attention 与 KV Cache](../kv-cache/02-attention
 
 ## 番外：工具调用怎样长成 Agent
 
-[工具调用简史](extra-tool-use-story.md)串起 ReAct、Plugins、Code Interpreter、function calling、MCP 与 Skills，区分 Skills 首次推出与开放标准发布的日期，作为背景阅读。
+[工具调用简史](extra-tool-use-story.md)串起 ReAct、Plugins、Code Interpreter、function calling、MCP 与 Skills，区分 Skills 首次推出与开放标准发布的日期。
 
 返回[文档目录](../../site/src/pages/index.astro)，或选择 [MCP 案例](../mcp-projects/README.md)。

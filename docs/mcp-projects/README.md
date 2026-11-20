@@ -4,7 +4,7 @@
 
 ## 按成果选择
 
-- [Codex 缓存 Statusbar](codex-cache-statusline.md) 根据 Codex 线程用量生成输入缓存复用率；原生显示需 CLI 支持实验状态栏提供方。
+- [Codex 缓存状态栏](codex-cache-statusline.md) 在 Codex CLI 0.171.0 的实验页脚显示线程输入缓存命中率。
 - [Blender MCP](../ai-from-scaling/05-blender-mcp.md) 调整模型尺寸并导出 STL，需安装 Blender。
 - [GitHub MCP](../ai-from-scaling/06-github-lab-mcp.md) 用同一断言验证修复，需 Git 和 GitHub 网络。
 

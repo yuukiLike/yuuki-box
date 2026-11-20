@@ -1,10 +1,12 @@
 # 第六章：AI 工作台的请求与工具执行
 
-[HTTP 重连（选读）](03-sse-http.md) · [目录](README.md)
+[HTTP 重连](03-sse-http.md) · [目录](README.md)
 
-本篇为进阶源码阅读；先完成请求、SSE 与[取消、超时](05-failure.md)。只定位<mark class="key">请求、流式接收和工具执行</mark>，无需模型 Key。
+沿 Swift runtime 源码追踪模型请求、SSE 接收与工具执行，无需模型 Key。[取消与超时](05-failure.md)
 
-## 看图
+<div class="heading-alias" id="看图" aria-hidden="true"></div>
+
+## 页面、运行时与模型
 
 [![页面发送任务，运行程序联系模型并安排工具；外部 MCP 工具留作后续接入](../../site/public/diagrams/ai-communication/request-map.svg)](../../site/public/diagrams/ai-communication/request-map.svg)
 
@@ -26,7 +28,7 @@ runtime 安排模型和工具。当前仅执行内建工具；图中虚线 MCP �
 
 ## 验收标准
 
-定位请求、SSE 接收与工具循环三处调用。
+从 `run()` 找到 `completion()` 发出的请求，再追踪工具结果怎样进入下一轮。
 
 <details>
 <summary>页面怎样收到变化</summary>

@@ -1,6 +1,6 @@
 # 第五章：取消、超时与重试
 
-[上一课](04-mcp.md) · [目录](README.md) · [进阶选读：HTTP 重连](03-sse-http.md)
+[上一课](04-mcp.md) · [目录](README.md) · [HTTP 重连](03-sse-http.md)
 
 <mark class="caution">停止等待，不等于执行方停止。</mark>
 
@@ -12,16 +12,13 @@ node docs/ai-communication/labs/05-failure.ts
 
 客户端只等 20 ms，服务端需 120 ms 才读完。
 
-## 看图
+<div class="heading-alias" id="看图" aria-hidden="true"></div>
+
+## 客户端等待与服务端执行
 
 [![客户端在 20 毫秒时停止等待，服务端在 120 毫秒时才完成读取](../../site/public/diagrams/ai-communication/05-timeout.svg)](../../site/public/diagrams/ai-communication/05-timeout.svg)
 
-实验会确认：
-
-- 客户端已经超时，服务端仍读了一次。
-- 客户端取消等待，服务端仍完成了第二次读取。
-
-计数保存在内存里，没有修改用户文件。
+服务端在内存中记录读取次数，不修改用户文件。
 
 ## 再试一次之前
 
@@ -33,7 +30,7 @@ node docs/ai-communication/labs/05-failure.ts
 
 ## 验收标准
 
-明确客户端取消等待与执行方停止之间的区别。
+第一次请求超时，服务端仍读了一次；第二次取消等待，服务端读数仍增至两次。
 
 <details>
 <summary>代码与迟到结果</summary>

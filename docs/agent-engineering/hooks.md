@@ -131,7 +131,7 @@ printf '%s\n' '{"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{
 迁移到编辑工具时重查参数：Claude `Edit` / `Write` 用 `tool_input.file_path`；Codex 即使匹配该别名仍报告 `apply_patch`，补丁在 `tool_input.command`，不能照搬 `.file_path`。[Claude 输入](https://code.claude.com/docs/en/hooks#pretooluse) · [Codex 输入](https://learn.chatgpt.com/docs/hooks#pretooluse)
 
 <details>
-<summary>选读：职责与宿主机制对照</summary>
+<summary>Hook、Skill 与 MCP 的职责</summary>
 
 <div class="heading-alias" id="hookskillmcp-怎么一起用" aria-hidden="true"></div>
 
@@ -260,7 +260,7 @@ pnpm dsh web --patch ./scratch-plugin/cordis.yml
 
 ## 项目接入场景
 
-以下练习**尚未接入本仓库**；先选一项，定义可观察结果。
+以下方案**尚未接入本仓库**。
 
 | 想解决的问题 | 可以用的入口 | 怎么判断确实有效 |
 | --- | --- | --- |
@@ -274,6 +274,8 @@ pnpm dsh web --patch ./scratch-plugin/cordis.yml
 入口依据 [Claude 指南](https://code.claude.com/docs/en/hooks-guide)、[Codex 事件](https://learn.chatgpt.com/docs/hooks)、[DeepSeek 事件图谱](https://github.com/deepseek-ai/deepseek-harness/blob/ce7073d51254c26cd63b22a60835b8f948deb447/docs/event-producer-consumer.md)；方案和验收是本课设计。
 
 本站可先记工具事件，收尾运行 `pnpm --dir site check` 和 `pnpm docs:build`；无需逐字构建，检查结果须对应当前版本。
+
+模型请求用量不在工具事件中，见 [Codex `PostModelRequest` 示例](../mcp-projects/codex-cache-statusline.md#cache-usage-hook)。
 
 ## 六个常见误解
 

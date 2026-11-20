@@ -1,24 +1,10 @@
 # AI 探索：故障驱动、自动实验、模拟验收、规格驱动与知识整理
 
-基于错误记录、评估指标或已验证经验，<mark class="key">先选一个做小实验</mark>。
-
-本组方案有公开来源，<mark class="caution">本项目接法仍是构想</mark>。Issue 协作统一见[完整方案](../issue-garden/README.md)，公开案例见[六种开发实践](../ai-practices/README.md)。
-
-[五个实验方向](02-five-new-directions.md)说明 Seer、autoresearch、StrongDM、Spec Kit 与 Letta 的来源、接法和小实验。
-
-资料核对：2026-10-21；公开时间见正文，收益以实际任务验证。
+[五个实验方向](02-five-new-directions.md)对照 Seer、autoresearch、StrongDM、Spec Kit 与 Letta 的公开做法。资料核对：2026-10-21；<mark class="caution">本项目的接法尚未验证</mark>。
 
 ## 实验定义：输入、交付物与判定标准
 
-每个实验明确三项：
-
-```text
-给它什么：一份错误记录、一段代码，或一个固定输入。
-想拿回什么：一份候选 Issue、一组实验结果，或一份整理后的笔记。
-怎样判断有用：能复现、输出正确、少做了重复工作，或下次能查回来。
-```
-
-如固定纯函数的输入输出，让 AI 最多试三种实现，保留每次检查，再决定继续与否。
+例如，固定纯函数的一组输入与预期输出，让 AI 最多试三种实现。交付物是三份改动与检查结果；只有输出保持正确的版本才进入性能比较。
 
 <div class="heading-alias" id="内容分类跟做教程公开实践与待验证构想" aria-hidden="true"></div>
 
@@ -29,5 +15,3 @@
 | [Issue 自动化完整方案](../issue-garden/README.md) | 集中说明流程与实施路线；尚未在本仓库启用自动化 |
 | [AI 开发案例](../ai-practices/README.md) | 有公开 PR、团队记录或部署论文的六项实践 |
 | 本组 | 待验证的构想与探索方向 |
-
-步骤明确后整理教程，实际运行后补证据；每阶段保留状态。

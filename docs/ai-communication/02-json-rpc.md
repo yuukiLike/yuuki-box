@@ -12,11 +12,11 @@ node docs/ai-communication/labs/02-json-rpc.ts
 
 慢请求先发、快请求先回，结果仍正确配对。
 
-## 看图
+<div class="heading-alias" id="看图" aria-hidden="true"></div>
+
+## 乱序响应与请求配对
 
 [![先发的 id 1 后回来，后发的 id 2 先回来；每个结果仍按 id 配对](../../site/public/diagrams/ai-communication/02-id.svg)](../../site/public/diagrams/ai-communication/02-id.svg)
-
-JSON-RPC 的基本字段：
 
 | 字段 | 含义 |
 | --- | --- |
@@ -26,18 +26,14 @@ JSON-RPC 的基本字段：
 | `result` | 成功时的结果 |
 | `error` | 失败时的原因 |
 
-等待表按 id 保存请求；`id: 2` 的结果只交给编号 2。
-
 <div class="heading-alias" id="到这里就停" aria-hidden="true"></div>
 
 ## 验收标准
 
-响应可乱序到达，仍按 id 配对。
+`id: 2` 的响应先到，仍只交给编号 2 的请求。
 
 <details>
 <summary>错误、通知和清理</summary>
-
-实验还会做两件事：
 
 - 调用不存在的方法，检查错误码 `-32601`。
 - 发一条没有 id 的通知。通知不需要回答。
