@@ -1,5 +1,5 @@
 ---
-import { learningStep, learningUrl } from '../lib/learning-guide.mjs';
+import { learningStep } from '../lib/learning-guide.mjs';
 
 interface Props { resume?: boolean; }
 const { resume = false } = Astro.props;
@@ -7,6 +7,10 @@ const { entry } = Astro.locals.starlightRoute;
 const id = entry.id;
 const label = entry.data.title;
 const step = learningStep(id);
+const instructions = step && [
+  { label: '先做', text: step.first, href: '#learning-step-start' },
+  { label: '验收', text: step.stop, href: null },
+];
 ---
 
 {resume && <a class="learning-resume print:hidden" href="/" data-learning-resume data-page-id={id}
@@ -16,18 +20,15 @@ const step = learningStep(id);
   </svg>
 </a>}
 
-{!resume && step && <details class="learning-guide" data-learning-guide data-pagefind-ignore
+{!resume && instructions && <details class="learning-guide" open data-learning-guide data-pagefind-ignore
   data-lesson-id={id} data-lesson-label={label}>
-  <summary data-learning-summary>本章目标</summary>
+  <summary>当前任务</summary>
   <dl>
-    <div><dt>先做</dt><dd data-learning-first>{step.first}</dd></div>
-    <div><dt>完成条件</dt><dd data-learning-stop>{step.stop}</dd></div>
+    {instructions.map(({ label, text, href }) => <div>
+      <dt>{href ? <a href={href}>{label}</a> : label}</dt>
+      <dd>{text.split(/(`[^`]+`)/).map((part, index) => index % 2 ? <code>{part.slice(1, -1)}</code> : part)}</dd>
+    </div>)}
   </dl>
-  <div class="learning-actions">
-    <a class="learning-start" href={learningUrl(id)} data-learning-start>开始</a>
-    <button type="button" data-learning-done hidden>完成</button>
-  </div>
-  <p class="learning-storage" role="status" data-learning-storage hidden></p>
 </details>}
 {!resume && step && id.startsWith('labs/') && <span id="learning-step-start"></span>}
 
@@ -37,80 +38,39 @@ const step = learningStep(id);
   const panel = document.querySelector<HTMLDetailsElement>('[data-learning-guide]');
   const resume = document.querySelector<HTMLAnchorElement>('[data-learning-resume]');
   let storage: Storage | null = null;
-  let focus: ReturnType<typeof parseLearningFocus> = null;
-  try {
-    storage = window.localStorage;
-    focus = parseLearningFocus(storage.getItem(learningFocusKey));
-  } catch { storage = null; }
+  try { storage = window.localStorage; } catch { /* Local reading is still available. */ }
 
-  function render() {
-    if (resume) {
-      resume.hidden = !focus || focus.done || focus.id === resume.dataset.pageId;
+  function renderResume() {
+    if (!resume) return;
+    try {
+      const focus = parseLearningFocus(storage?.getItem(learningFocusKey));
+      resume.hidden = !focus || focus.id === resume.dataset.pageId;
       if (focus) {
         resume.href = learningUrl(focus.id, focus.anchor);
-        resume.title = `继续阅读：${focus.label}`;
+        resume.title = `继续阅读 ${focus.label}`;
         resume.setAttribute('aria-label', resume.title);
       }
-    }
-    if (!panel) return;
-    const active = focus?.id === panel.dataset.lessonId;
-    const finished = active && focus?.done;
-    const start = panel.querySelector<HTMLAnchorElement>('[data-learning-start]')!;
-    const done = panel.querySelector<HTMLButtonElement>('[data-learning-done]')!;
-    const summary = panel.querySelector<HTMLElement>('[data-learning-summary]')!;
-    start.href = learningUrl(panel.dataset.lessonId!, active ? focus?.anchor : undefined);
-    start.textContent = finished ? '回看' : '开始';
-    summary.textContent = finished ? '本章已完成' : active ? '当前任务' : '本章目标';
-    done.hidden = !active || Boolean(finished);
+    } catch { resume.hidden = true; }
   }
 
-  function persist() {
-    const saved = saveLearningFocus(storage, focus);
-    const notice = panel?.querySelector<HTMLElement>('[data-learning-storage]');
-    if (notice) {
-      notice.hidden = saved;
-      if (!saved) notice.textContent = '浏览器无法保存进度，本页仍可继续。';
-    }
-    return saved;
-  }
-
-  if (panel) {
-    panel.querySelector('[data-learning-start]')!.addEventListener('click', () => {
-      if (focus?.id !== panel.dataset.lessonId) {
-        focus = { id: panel.dataset.lessonId!, label: panel.dataset.lessonLabel!, done: false };
-        persist();
-      }
-      render();
-    });
-    panel.querySelector('[data-learning-done]')!.addEventListener('click', () => {
-      if (!focus || focus.id !== panel.dataset.lessonId) return;
-      focus = { ...focus, done: true };
-      const saved = persist();
-      render();
-      panel.open = !saved;
-      panel.querySelector<HTMLElement>('[data-learning-summary]')!.focus({ preventScroll: true });
-    });
-    window.addEventListener('pagehide', () => {
-      if (!focus || focus.done || focus.id !== panel.dataset.lessonId) return;
+  const id = panel?.dataset.lessonId;
+  const label = panel?.dataset.lessonLabel;
+  if (storage && id && label) {
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'hidden') return;
       const headings = [...document.querySelectorAll<HTMLElement>('.sl-markdown-content :is(h2, h3)[id]')];
       const reached = headings.filter((heading) => heading.getClientRects().length
         && heading.getBoundingClientRect().top <= window.innerHeight * .35).at(-1);
-      if (reached) saveLearningFocus(storage, { ...focus, anchor: reached.id });
+      saveLearningFocus(storage, { id, label, anchor: reached?.id });
     });
   }
-  window.addEventListener('storage', (event) => {
-    if (event.key !== learningFocusKey && event.key !== null) return;
-    focus = event.key === null ? null : parseLearningFocus(event.newValue);
-    render();
-  });
-  window.addEventListener('pageshow', () => {
-    if (!storage) return;
-    try {
-      focus = parseLearningFocus(storage.getItem(learningFocusKey));
-      render();
-    } catch { storage = null; }
-  });
-  render();
+  if (resume) {
+    window.addEventListener('storage', (event) => {
+      if (event.key === learningFocusKey || event.key === null) renderResume();
+    });
+    window.addEventListener('pageshow', renderResume);
+    renderResume();
+  }
 </script>
 
 <style>
@@ -121,16 +81,10 @@ const step = learningStep(id);
   .learning-guide > summary { color: var(--sl-color-gray-3); font-size: .8rem; cursor: pointer; }
   .learning-guide > summary:focus-visible { outline: 2px solid var(--sl-color-text-accent); outline-offset: .25rem; }
   .learning-guide[open] > summary { color: var(--sl-color-accent-high); }
-  .learning-guide [hidden] { display: none !important; }
-  .learning-guide p { margin: 0; }
-  .learning-guide dl { display: grid; gap: .35rem; margin: .65rem 0 .8rem; font-size: .9rem; line-height: 1.65; }
-  .learning-guide dl > div { display: grid; grid-template-columns: 4.8rem minmax(0, 1fr); gap: .35rem; }
-  .learning-guide dt { color: var(--sl-color-gray-3); }
-  .learning-guide dd { margin: 0; }
-  .learning-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .learning-actions :is(a, button) { display: inline-flex; padding: .4rem .7rem; border: 1px solid var(--yuuki-border); border-radius: .4rem; background: transparent; color: var(--sl-color-text); font: 500 .85rem/1.5 var(--sl-font); text-decoration: none; cursor: pointer; }
-  .learning-actions .learning-start { background: var(--sl-color-accent-low); color: var(--sl-color-accent-high); border-color: var(--sl-color-accent-low); }
-  .learning-actions :is(a, button):hover { border-color: var(--sl-color-accent); }
-  .learning-storage { margin-top: .65rem !important; color: var(--sl-color-gray-3); font-size: .75rem; line-height: 1.6; }
-  @media (max-width: 30rem) { .learning-guide dl > div { grid-template-columns: 1fr; gap: 0; } }
+  .learning-guide dl { display: grid; gap: .3rem; margin: .5rem 0 .15rem; font-size: .875rem; line-height: 1.65; }
+  .learning-guide dl > div { display: grid; grid-template-columns: 2.35rem minmax(0, 1fr); gap: .35rem; }
+  .learning-guide dt { color: var(--sl-color-gray-3); white-space: nowrap; }
+  .learning-guide dt a { color: var(--sl-color-text-accent); text-underline-offset: .15em; }
+  .learning-guide dd { margin: 0; overflow-wrap: anywhere; }
+  .learning-guide code { font-size: .9em; }
 </style>

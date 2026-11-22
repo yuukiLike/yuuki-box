@@ -21,15 +21,20 @@ test('every chapter and interactive lab has a concrete first action and stopping
   }
 });
 
-test('a selected task survives detours and keeps its completed state and return section', () => {
+test('the last visited chapter keeps its return section', () => {
   const values = new Map();
   const storage = { setItem: (key, value) => values.set(key, value) };
-  const focus = { id: 'codex-cloud/01-for-safe', label: 'for-safe', done: false, anchor: '③-复制这条任务' };
+  const focus = { id: 'codex-cloud/01-for-safe', label: 'for-safe', anchor: '③-复制这条任务' };
   assert.ok(saveLearningFocus(storage, focus));
   assert.deepEqual(parseLearningFocus(values.get(learningFocusKey)), focus);
-  assert.ok(saveLearningFocus(storage, { ...focus, done: true }));
-  assert.equal(parseLearningFocus(values.get(learningFocusKey)).done, true);
   assert.equal(learningUrl(focus.id, focus.anchor), '/codex-cloud/01-for-safe/#%E2%91%A2-%E5%A4%8D%E5%88%B6%E8%BF%99%E6%9D%A1%E4%BB%BB%E5%8A%A1');
+  assert.equal(learningUrl(focus.id), '/codex-cloud/01-for-safe/#learning-step-start');
+});
+
+test('legacy in-progress tasks keep their return section', () => {
+  const focus = { id: 'ai-from-scaling/00-codex-mcp', label: 'MCP', anchor: '对照源码' };
+  assert.deepEqual(parseLearningFocus(JSON.stringify({ ...focus, done: false })), focus);
+  assert.equal(parseLearningFocus(JSON.stringify({ ...focus, done: true })), null);
 });
 
 test('corrupt, foreign and invalid saved tasks cannot become resume links', () => {
@@ -44,11 +49,10 @@ test('corrupt, foreign and invalid saved tasks cannot become resume links', () =
   assert.equal(learningStep('__proto__'), undefined);
 });
 
-test('unavailable storage does not prevent starting or completing a task in the page', () => {
-  const focus = { id: 'ai-from-scaling/00-codex-mcp', label: 'MCP', done: false };
+test('unavailable storage leaves the task instructions usable', () => {
+  const focus = { id: 'ai-from-scaling/00-codex-mcp', label: 'MCP' };
   const blocked = { setItem() { throw new Error('Storage unavailable'); } };
   assert.equal(saveLearningFocus(null, focus), false);
   assert.equal(saveLearningFocus(blocked, focus), false);
-  assert.equal(saveLearningFocus(blocked, { ...focus, done: true }), false);
   assert.equal(learningStep(focus.id).first.length > 0, true);
 });

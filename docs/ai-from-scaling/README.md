@@ -9,7 +9,7 @@
 
 ## MCP 练习路线
 
-MCP 不需要先训练模型。从[最简 demo](00-minimal-mcp.md)开始，按[MCP 案例顺序](../mcp-projects/README.md)继续。
+先运行[最简 demo](00-minimal-mcp.md)，再用[记录服务](00-codex-mcp.md)完成跨会话保存与取回。已有工具调用经验，可以直接从记录服务开始。[MCP 案例顺序](../mcp-projects/README.md)
 
 ## 四小时跨专题路线
 

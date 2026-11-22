@@ -1,12 +1,12 @@
-// 每次只启动一个小目标；完成它不等于读完或掌握整章。
+// 每页展示一个具体操作和可观察的验收条件。
 /** @type {Record<string, [string, string, string?]>} */
 export const learningSteps = {
   'rag/01-freshness': ['打开合并后的 RAG 章节。', '已找到资料更新与时效核对。'],
   'rag': ['查询导出保留政策，核对回答后更新资料并重查。', '回答的期限、版本与出处一致，更新后采用新规则。', '1. 检索本地资料'],
   'guide': ['运行 MCP 最简 demo，核对保存与取回流程。', '工具清单、保存结果与重启读取结果均可核对。', 'MCP 案例'],
   'ai-from-scaling': ['从 MCP 练习路线打开最简 demo。', '已找到运行命令与验证结果。', 'MCP 练习路线'],
-  'ai-from-scaling/00-codex-mcp': ['在仓库中安装并注册 MCP 服务。', 'Codex 可发现服务并完成保存、取回记录。', '接入 Codex'],
-  'ai-from-scaling/00-minimal-mcp': ['在仓库根目录运行 `pnpm mcp:minimal:install` 与 `pnpm mcp:minimal:demo`。', '输出包含工具清单、保存成功及重启后取回的原文。', '运行与结果'],
+  'ai-from-scaling/00-codex-mcp': ['在 Codex 保存一条练习记录，再开新会话取回。', '保存返回 `saved=true`，取回返回 `found=true`，原文和下一步一致。', '保存与取回'],
+  'ai-from-scaling/00-minimal-mcp': ['运行 `pnpm mcp:minimal:demo`，对照重启前后的文件路径。', '两次路径一致，重启后返回 `found=true` 并显示原文。', '运行与结果'],
   'ai-from-scaling/01-understand-models': ['阅读预测示例，定位输入与预测目标。', '可解释下一 token 预测的输入与输出。'],
   'ai-from-scaling/02-train-a-model': ['运行训练前的字符模型。', '已保存训练前输出，参数保持初始配置。'],
   'ai-from-scaling/03-build-a-harness': ['沿示例任务定位模型请求与工具结果。', '可追踪一次模型请求、工具执行与结果回传。'],
@@ -105,7 +105,7 @@ export const learningSteps = {
   'learning/apple-reading-sync': ['检查登录与跨设备同步流程。', '匿名阅读能力与登录后的同步范围明确。', '使用者视角 · 如何跨设备同步'],
   'learning/harness-scenario-lab': ['选择 W2 或 G2 场景，只改变一个因素。', '已记录可复现现象和同一指标的前后结果。', '实验步骤'],
   'learning/rendering-performance': ['区分模型回复等待与界面卡顿。', '待测的响应行为与问题对应。', '1. 界面响应指标'],
-  'mcp-projects': ['从最简 demo 开始，或打开上次尚未完成的案例。', '找到下一步的运行命令和预期结果。', '按难度排序'],
+  'mcp-projects': ['运行最简 demo，已有工具调用经验可直接接入记录服务。', '找到当前案例的 `pnpm` 命令与预期结果。', '按难度排序'],
   'mcp-projects/codex-cache-statusline': ['构建并登记缓存服务，在 `/statusline` 选择输入缓存命中率。', '页脚无用量时显示 `Cache —`，收到用量后显示百分比。', '在 Codex 登记服务'],
   'plan/first-mac-loop': ['核对首轮开发的交付范围。', '输入、工具执行与结果的闭环明确。'],
   'research/zed-raycast-warp': ['核对当前结论与决策边界。', '判断依据及其失效条件明确。'],
@@ -124,7 +124,7 @@ export const learningSteps = {
 };
 
 export const learningFocusKey = 'yuuki-learning-focus';
-/** @typedef {{ id: string, label: string, done: boolean, anchor?: string }} LearningFocus */
+/** @typedef {{ id: string, label: string, anchor?: string }} LearningFocus */
 
 export function learningStep(id) {
   const value = Object.hasOwn(learningSteps, id) ? learningSteps[id] : undefined;
@@ -140,18 +140,21 @@ export function parseLearningFocus(raw) {
   try {
     const value = JSON.parse(raw);
     if (!value || !learningStep(value.id) || typeof value.label !== 'string'
-      || !value.label.trim() || value.label.length > 180 || typeof value.done !== 'boolean') return null;
+      || !value.label.trim() || value.label.length > 180) return null;
+    // 旧版只为进行中的任务保留续读入口。
+    if (value.done !== undefined && value.done !== false) return null;
     if (value.anchor !== undefined && (typeof value.anchor !== 'string' || !value.anchor
       || value.anchor.length > 256 || /[\u0000-\u001f\u007f]/.test(value.anchor))) return null;
-    return { id: value.id, label: value.label, done: value.done, anchor: value.anchor };
+    return { id: value.id, label: value.label, anchor: value.anchor };
   } catch { return null; }
 }
 
 export function saveLearningFocus(storage, value) {
   try {
-    if (!parseLearningFocus(JSON.stringify(value))) return false;
     if (!storage) return false;
-    storage.setItem(learningFocusKey, JSON.stringify(value));
+    const raw = JSON.stringify(value);
+    if (!parseLearningFocus(raw)) return false;
+    storage.setItem(learningFocusKey, raw);
     return true;
   } catch { return false; }
 }

@@ -106,9 +106,9 @@ MCP 定义发现与调用消息；宿主实现允许清单、审批和记录。`
 <details>
 <summary>两类边界需要分别检查</summary>
 
-允许清单约束宿主调用；server 的文件与网络访问另由账户、沙箱或隔离环境约束。
+允许清单约束 Host 能调用哪些工具。Server 进程的文件、凭据和网络访问由账户权限与运行环境约束。
 
-固定版本后，升级仍需审查。`readOnlyHint` 仅是提示，不能证明权限或建立只读沙箱。[工具规范中的安全考虑](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#security-considerations)
+`description` 和 `readOnlyHint` 都由服务提供。只在对话里询问工具用途，助手可能依据这些声明作答。核对本地 Server 时，先看配置实际启动的程序、版本与依赖，再检查启动代码、工具回调和进程权限。升级后也按新的实际入口核对。[工具规范中的安全考虑](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#security-considerations)
 
 </details>
 

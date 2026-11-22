@@ -1,76 +1,117 @@
 # MCP 服务：保存与取回记录
 
-用「接着做」MCP <mark class="key">保存记录，换会话取回</mark>。
+用「接着做」MCP 在一个会话保存记录，再在新会话取回。两个会话通过磁盘上的同一份 Markdown 接续。
+
+## 保存与取回
+
+在 Codex 输入 `/mcp` 检查 `yuuki-continue`。首次使用先[接入 Codex](#接入-codex)。
+
+**保存一条练习记录**
+
+```text
+请调用 yuuki-continue 的 save_checkpoint，为 mcp-learning 保存接续记录。
+我已理解 Codex 提供 MCP 客户端。
+下一步读 examples/mcp/codex-records/src/server.ts，找到保存记录的代码。
+能解释参数怎样变成 Markdown 就停。
+```
+
+工具返回 `saved=true` 时，打开回执里的 `path` 核对内容。默认路径是 `~/.yuuki/continue/mcp-learning.md`。同一项目再次保存会覆盖原记录。已有同名记录时，换一个练习项目名，并在取回时使用同一个名字。
+
+**在新会话取回**
+
+```text
+请调用 yuuki-continue 的 resume，取回 mcp-learning 的接续记录。
+展示返回的 Markdown 原文后就停。
+```
+
+核对 `found=true` 和原文中的「下一步」。`resume` 回调只读取记录。已经能换会话取回同一份原文，就可以直接[进入下一个案例](../mcp-projects/codex-cache-statusline.md)。
 
 ## 接入 Codex
 
-准备 Node.js ≥22.22、pnpm 11.14 和 Codex CLI。在仓库根目录安装依赖、编译服务：
+需要 Node.js ≥22.22、pnpm 11.14 和 Codex CLI。在仓库根目录安装依赖、编译服务。
 
 ```bash
 pnpm mcp:codex-records:install
 pnpm mcp:codex-records:build
 ```
 
-接着注册服务：
+在同一目录注册服务。
 
 ```bash
 codex mcp add yuuki-continue -- \
   "$(command -v node)" \
   "$PWD/examples/mcp/codex-records/dist/server.js"
-
-codex mcp get yuuki-continue
 ```
 
-`$PWD` 表示当前目录。重开 Codex，在 `/mcp` 确认连接。
-
-## 保存与取回
-
-在 Codex 中说：
-
-```text
-用 yuuki-continue 给 mcp-learning 保存接续记录：
-已理解 Codex 提供 MCP 客户端。
-下一步读 examples/mcp/codex-records/src/server.ts，找到保存记录的代码。
-能解释参数怎样变成 Markdown 就停。
-```
-
-核对 `save_checkpoint` 的调用结果，以及 `~/.yuuki/continue/mcp-learning.md` 的内容。
-
-换一个 Codex 会话：
-
-```text
-用 yuuki-continue 取回 mcp-learning 的接续记录，先展示原文。
-```
-
-`resume` 应返回原文，不执行其中的下一步。同项目再次保存会替换整份记录。
+`codex mcp get yuuki-continue` 可核对写入的启动配置。重开 Codex CLI 后，在 `/mcp` 确认服务可用，再[保存与取回](#保存与取回)。[Codex CLI 接入说明](https://learn.chatgpt.com/docs/extend/mcp?surface=cli#configure-with-the-cli)
 
 <div class="heading-alias" id="先看-mcp-全景" aria-hidden="true"></div>
 
 ## MCP 架构
 
-<mark class="key">本章只提供 Server</mark>，不再模拟整条调用链。Codex 是 Host，内置 MCP Client。模型提出调用，Codex 检查，Client 经 stdio 发请求，Server 读写文件并返回结果。
+Codex 是 Host，自带 MCP Client。本例提供 Server。一次本地调用经过四步。
 
-通用架构图和其他宿主的接入方式见[MCP 角色与平台](../ai-communication/04-mcp.md#先分清你hostclientserver)。
+1. `codex mcp add` 保存 Node 路径和脚本路径。Host 加载配置后，Client 启动服务进程，通过 stdin 和 stdout 通信。
+2. Client 通过 `tools/list` 获取工具定义。Host 按自己的工具策略把可用的名称、说明和参数规则提供给模型。
+3. 模型提出工具名和实参。Host 接受调用后，由 Client 发送 `tools/call`。
+4. Server 校验参数并执行回调，再由 Host 把结果交给模型。
+
+配置写入、会话加载配置、服务连通是三个时点。Host 可以在会话启动后后台连接，也可以提供重载入口。Pi 会话内的做法见下方选读。[MCP 角色与平台](../ai-communication/04-mcp.md#先分清你hostclientserver) · [Claude Code 工具可用性](https://code.claude.com/docs/en/mcp#tool-availability)
 
 ## 对照源码
 
-在 [server.ts](../../examples/mcp/codex-records/src/server.ts) 中定位：
+打开源码，沿 `server.registerTool('save_checkpoint', 工具定义, 回调)` 看三个位置。
 
-- `registerTool()`、`inputSchema`：注册工具、声明参数。
-- `writeFile()`、`rename()`、`readFile()`：保存或取回记录。
-- `serveStdio()`：通过标准输入、输出连接 Codex。
+| 位置 | 作用 |
+| --- | --- |
+| 工具名和 `description` | 模型据此判断何时调用，例如保存进度时选 `save_checkpoint`。 |
+| `inputSchema` | 告知模型该传 `project` 和 `next` 等参数，SDK 在运行时校验输入。 |
+| 回调 | `save_checkpoint` 调用 `writeFile()` 和 `rename()` 写入记录，`resume` 调用 `readFile()` 读取原文。 |
 
-改源码后重新运行 `pnpm mcp:codex-records:build` 并重开会话。Codex 启动的是 `dist/server.js`。
+工具说明描述用途，实际动作由回调和进程权限决定。`resume` 的回调读取 Markdown，独立的统计层还会写入 SQLite。[查看 server.ts](../../examples/mcp/codex-records/src/server.ts) · [检查工具说明和实际行为](../agent-engineering/02-mcp-policy.md#权限边界与错误记录)
+
+`serveStdio()` 是服务入口。修改源码后运行 `pnpm mcp:codex-records:build`，再重开会话以运行新的 `dist/server.js`。
 
 <div class="heading-alias" id="本课完成" aria-hidden="true"></div>
 
-下一篇：[Codex 缓存状态栏](../mcp-projects/codex-cache-statusline.md) · [案例顺序](../mcp-projects/README.md)
-
 <details>
-<summary>接入文档与源码</summary>
+<summary>在已经打开的 Pi 会话里接入</summary>
 
-- [Codex 客户端配置](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)
-- [工具参数与存储目录](../../examples/mcp/codex-records/README.md)
-- [客户端实现与通信排查](00-minimal-mcp.md#选读)
+在仓库根目录完成上面的安装和编译。从该目录启动的 Pi 会话里输入下面这一行。`!` 让 Pi 把这行交给 shell 执行。
+
+```text
+!pi mcp add yuuki-continue -- "$(command -v node)" "$PWD/examples/mcp/codex-records/dist/server.js"
+```
+
+在当前会话先输入 `/reload` 加载新配置，再输入 `/mcp` 检查 `yuuki-continue`。使用上面的取回提示验证。同一台机器上，两个 Host 使用同一个存储目录和同一个 `project`，就能读到同一份记录。[Pi MCP 文档](https://docs.pi.dev/latest/mcp#quick-setup) · [Pi 的 `!` 用法](https://docs.pi.dev/latest/usage#run-a-terminal-command)
 
 </details>
+
+<details id="stdio-test">
+<summary>测试怎样验证启动、连接和退出</summary>
+
+```bash
+pnpm mcp:codex-records:check
+```
+
+`check` 检查 TypeScript 类型、编译并用 Node 自带的 `node --test` 运行 `tests/*.test.mjs`，其中包括 `usage.test.mjs`。测试回调的 `t` 是 Node 为该用例传入的 `TestContext`。两个辅助函数共用这一个 `t`，用 `t.after(...)` 登记各自的清理。[Node.js TestContext 文档](https://nodejs.org/api/test.html#class-testcontext)
+
+在「只启动进程不算连接」这条用例里，测试代码扮演 Host。
+
+1. `fixture(t)` 通过 `mkdtemp` 在系统临时目录下创建一个带随机后缀的空目录，并登记用例结束后删除。
+2. `connect(t, directory, { initialize: false })` 启动真正的 `dist/server.js`，用环境变量传入临时目录，并登记关闭进程。stdin 保持打开，测试跳过 MCP 初始化，也没有调用工具。
+3. 等待 150 毫秒后检查服务尚未返回退出码、统计文件尚未创建。`host.close()` 关闭 stdin，等待服务正常退出。
+
+计数由示例的 `UsageTransport` 实现。它将**首次成功的协议响应**记为一次连接，通常初始化或服务发现成功就已计数。生成一次 `tools/call` 的响应才进入调用统计，查看统计本身除外。`resume` 正常返回 `found=false` 时，工具调用仍然成功。[测试代码](../../examples/mcp/codex-records/tests/usage.test.mjs) · [计数细则](../../examples/mcp/codex-records/README.md#查看调用计数)
+
+</details>
+
+<details>
+<summary>参数、存储目录与客户端源码</summary>
+
+- [工具参数与存储目录](../../examples/mcp/codex-records/README.md#保存什么保存在哪里)
+- [最简客户端与通信排查](00-minimal-mcp.md#选读)
+
+</details>
+
+[案例顺序](../mcp-projects/README.md) · [下一篇：Codex 缓存状态栏](../mcp-projects/codex-cache-statusline.md)

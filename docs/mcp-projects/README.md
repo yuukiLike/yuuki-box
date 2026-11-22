@@ -4,11 +4,11 @@
 
 ## 按难度排序
 
-在仓库根目录运行 `pnpm mcp:<案例>:<操作>`。案例名对应 `examples/mcp/<案例>/`，首次安装和接入步骤见各课。已接入的服务可按各课的路径更新启动参数。
+在仓库根目录运行 `pnpm mcp:<案例>:<操作>`。案例名对应 `examples/mcp/<案例>/`，首次安装和接入步骤见各课。熟悉工具调用后，可从记录服务开始。
 
 1. [最简 demo](../ai-from-scaling/00-minimal-mcp.md) · 验证工具调用与重启后取回记录。<br>
    `pnpm mcp:minimal:demo`
-2. [MCP 记录服务](../ai-from-scaling/00-codex-mcp.md) · 编译服务，接入 Codex 后跨会话保存与取回记录。<br>
+2. [MCP 记录服务](../ai-from-scaling/00-codex-mcp.md) · 在 Codex 跨会话存取记录，可用 Pi 取回同一份原文。<br>
    `pnpm mcp:codex-records:build`
 3. [Codex 缓存状态栏](codex-cache-statusline.md) · 编译服务，在 Codex CLI 0.171.0 的实验页脚查看输入缓存命中率。<br>
    `pnpm mcp:codex-cache-statusline:build`

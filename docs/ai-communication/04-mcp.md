@@ -4,8 +4,6 @@
 
 复用[最简 demo](../ai-from-scaling/00-minimal-mcp.md)：`tools/list` 查已连接服务的工具，`tools/call` 按名称和参数调用。服务启动命令已在 `client.ts` 指定。[工具规范](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)
 
-<mark class="key">看输出 → 找代码 → 对照结果。</mark>
-
 ## 1. 运行：观察两种不同的请求
 
 依赖安装见[最简 demo](../ai-from-scaling/00-minimal-mcp.md)，随后运行：
@@ -16,8 +14,6 @@ pnpm mcp:minimal:demo
 
 输出应有 `tools/list` 和保存、读取两次 `tools/call`。离线脚本填参数，重启后读取同一文件。
 
-完成：分清发现与执行。
-
 <div class="heading-alias" id="先分清你hostclientserver" aria-hidden="true"></div>
 
 ## 用户、Host、Client、Server
@@ -25,7 +21,7 @@ pnpm mcp:minimal:demo
 | 角色 | 职责 | 实例与位置 |
 | --- | --- | --- |
 | 用户 | 提出目标、选择应用、连接账号，按应用策略确认操作 | 操作界面，查看调用与结果 |
-| **Host：宿主应用** | 管理对话、模型、工具准入与 Client | Codex、Zed、Warp、Raycast |
+| **Host：宿主应用** | 管理对话、模型、工具准入与 Client | Codex、Claude Code、Pi、Zed |
 | **Client：连接组件** | 与一个 Server 发现、请求和接收结果 | 通常由 Host 内置 |
 | **Server：能力提供程序** | 提供工具、资源、提示模板，访问实际系统 | 已安装或自行开发的 MCP 服务 |
 | 模型（LLM） | 根据上下文提出工具调用，收到结果后继续回答 | Host 通过模型接口联系它；图中紫色连接表示模型 API，绿色连接表示 MCP |
@@ -33,6 +29,8 @@ pnpm mcp:minimal:demo
 Host 可有多个 Client，每个 Client 连一个 Server；远程 Server 可服务多个平台，本机程序也可提供服务。[MCP 官方架构说明](https://modelcontextprotocol.io/docs/learn/architecture)
 
 日常说 Codex 是“MCP 客户端”，指它能接 MCP；按内部职责，它是 Host。
+
+接入本地服务时，先保存启动配置，再由 Host 加载并建立连接。[用 Codex 和 Pi 连接同一个服务](../ai-from-scaling/00-codex-mcp.md#mcp-架构)
 
 <details class="qa">
 <summary>Codex、Zed、Warp、Raycast 怎样接入？</summary>
@@ -90,8 +88,6 @@ Warp 终端里的 Codex CLI 使用 Codex 配置，Warp Agent 使用 Warp 配置�
 
 两次服务共用目录，结束后清理；第二次查询服务后，因已知 `resume` 参数而跳过工具清单。
 
-完成：指出跨进程请求与实际文件操作。
-
 ## 3. 对照：方法名和工具名各指什么
 
 对照 [demo.ts](../../examples/mcp/minimal/src/demo.ts) 的 `resume` 调用。下面省略由 SDK 补充的 `_meta` 版本、身份与能力字段：
@@ -106,8 +102,6 @@ Warp 终端里的 Codex CLI 使用 Codex 配置，Warp Agent 使用 Warp 配置�
 - `id`：把请求与响应配对；这里的 `7` 是示意值。
 
 `resume`、`project`、`found`、`note` 是业务字段；协议方法仍为 `tools/call`。客户端校验 `structuredContent` 再显示，`[MCP]`、`[结果]` 仅为日志标签。
-
-完成：串起工具名、参数、执行函数和结果。
 
 <div class="heading-alias" id="到这里完成" aria-hidden="true"></div>
 
@@ -124,7 +118,7 @@ Warp 终端里的 Codex CLI 使用 Codex 配置，Warp Agent 使用 Warp 配置�
 
 [![接上模型后的分工：模型提出调用，应用检查并发出 MCP 请求，工具程序执行后返回结果](../../site/public/diagrams/ai-communication/04-mcp.svg)](../../site/public/diagrams/ai-communication/04-mcp.svg)
 
-模型提出调用，应用检查连接、参数与权限，再回传结果；本课用固定代码演示。
+模型提出工具名和参数。Host 按自己的权限策略决定是否调用，再把结果交回模型。以 OpenAI Responses API 的自定义函数为例，模型提出的调用是 `function_call`，应用返回执行结果用 `function_call_output`。应用接入 MCP 时，调用 Server 走的是图中的 MCP 连接。[OpenAI 函数调用指南](https://developers.openai.com/api/docs/guides/function-calling)
 
 </details>
 

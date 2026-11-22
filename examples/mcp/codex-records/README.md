@@ -1,74 +1,20 @@
-# 给 Codex 使用的「接着做」MCP
+# 「接着做」MCP 服务
 
-这个版本只提供 MCP 服务端。你在 Codex 里说话，Codex 用内置的 MCP 客户端调用工具。记录存取和工具注册在 [`src/server.ts`](src/server.ts)，调用统计在 [`src/usage.ts`](src/usage.ts)，不需要编写客户端或演示脚本。
+Codex、Pi 等 Host 提供 MCP Client。Host 启动本例的 `dist/server.js`，Server 的工具回调存取 Markdown。
 
-教程：[MCP 服务：保存与取回记录](../../../docs/ai-from-scaling/00-codex-mcp.md)。
+安装、编译、连接与跨会话验证见教程。[MCP 服务：保存与取回记录](../../../docs/ai-from-scaling/00-codex-mcp.md)
 
-```text
-你在 Codex 里说话
-  → Codex 发起 MCP 工具调用
-  → 本项目的 server.ts 读写 Markdown
-  → Codex 收到结果并回答
-```
+## 源码与检查
 
-## 先接入，再用一次
+- 工具注册、Markdown 读写和 `serveStdio()` 入口。[src/server.ts](src/server.ts)
+- 请求 ID 配对、调用计时和 SQLite 持久化。[src/usage.ts](src/usage.ts)
+- 直接启动子进程，用临时目录验证连接、调用和退出。[tests/usage.test.mjs](tests/usage.test.mjs)
 
-需要 Node.js 22.22 或更高版本、pnpm 11.14，以及已经可以正常使用的 Codex CLI。本文终端命令都在仓库根目录执行：
+在仓库根目录检查类型、编译并运行测试。
 
 ```bash
-pnpm mcp:codex-records:install
-pnpm mcp:codex-records:build
-
-codex mcp add yuuki-continue -- \
-  "$(command -v node)" \
-  "$PWD/examples/mcp/codex-records/dist/server.js"
-
-codex mcp get yuuki-continue
+pnpm mcp:codex-records:check
 ```
-
-<details>
-<summary>命令说明</summary>
-
-| 命令 | 用途 |
-| --- | --- |
-| `pnpm mcp:codex-records:install` | 安装依赖 |
-| `pnpm mcp:codex-records:build` | 编译服务 |
-
-安装已启用 `--frozen-lockfile`：按锁文件安装；需更新时，报错停止。[官方说明](https://pnpm.io/cli/install#--frozen-lockfile)
-
-</details>
-
-Codex 会按注册配置启动服务。
-
-重新打开一个 Codex 会话，用 `/mcp` 确认 `yuuki-continue` 已连接，然后直接说：
-
-```text
-用 yuuki-continue 给 yuuki-box 保存接续记录：
-今天已经理解 MCP 客户端由 Codex 提供。
-下一步读 src/server.ts，找到 save_checkpoint 写文件的位置。
-能解释工具参数怎样变成 Markdown 后就停。
-```
-
-这次调用的内容来自你的对话。应当能看到 `save_checkpoint` 工具调用和保存结果，文件位于 `~/.yuuki/continue/yuuki-box.md`；只有口头说“保存了”不算完成。
-
-换一个 Codex 会话，再说：
-
-```text
-用 yuuki-continue 取回 yuuki-box 的接续记录，先展示原文。
-```
-
-看到 `resume` 调用返回上次记录，就可以停。接入方法见 [OpenAI 官方 MCP 文档](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)。
-
-## 接着看一份源码
-
-打开 [`src/server.ts`](src/server.ts)，按顺序找：
-
-1. `inputSchema`：Codex 调用工具时需要传什么。
-2. `save_checkpoint` 回调里的 `writeFile()` 和 `rename()`：记录实际怎样保存。
-3. `resume` 回调里的 `readFile()`：下次怎样取回。
-4. 文件末尾的 `serveStdio()`：让 Codex 通过标准输入、标准输出连接服务。
-
-`typecheck` 检查类型，`build` 将 TS 源码编译到 `dist/`，入口仍为 `dist/server.js`；`start` 是直接启动服务的备用命令。`check` 检查类型、编译并运行使用临时目录的真实 stdio 测试。协议解析和工具执行仍交给 SDK；统计只观察传输入口的请求与响应。
 
 ## 保存什么、保存在哪里
 
@@ -78,33 +24,27 @@ Codex 会按注册配置启动服务。
 | `resume` | `project` | 返回原文；不存在时返回 `found: false` |
 | `get_usage_stats` | 无 | 返回连接次数、工具调用次数、成功/失败、耗时和 Host 软件分组 |
 
-默认目录是 `~/.yuuki/continue/`，沿用原示例的记录格式。同项目再次保存会替换整份旧记录；项目名只接受 1–64 个小写字母、数字或连字符，以字母或数字开头。多个会话同时保存时，以最后完成替换的记录为准。读取超过 16 KiB 的文件会报告错误。
+默认目录是 `~/.yuuki/continue/`。同项目再次保存会替换整份旧记录。项目名接受 1–64 个小写字母、数字或连字符，以字母或数字开头。多个会话同时保存时，以最后完成替换的记录为准。读取超过 16 KiB 的文件会报告错误。
 
 需要独立目录时，在注册命令的 `--` 前加入 `--env YUUKI_CONTINUE_DIR=/你的绝对路径`。文件写入失败会作为工具错误返回，不会报告保存成功。
 
-服务本身不联网；取回的记录会交给当前 Codex 会话，只保存你愿意放进该会话的内容。`stopWhen` 只记录停点，不停止 Agent；`resume` 只读取记录，不执行下一步。
+取回的记录会交给调用方会话。`stopWhen` 是文档里的停点说明，Agent 的执行仍由 Host 和用户控制。
 
 ## 查看调用计数
 
-更新后运行 `pnpm mcp:codex-records:build`，重新连接 `yuuki-continue` 或重新打开 Codex 会话，再说：
+在已接入服务的会话中调用 `get_usage_stats`。
 
 ```text
 用 yuuki-continue 查看调用统计。
 ```
 
-统计从启用新版服务开始，旧调用没有历史数据可补算。SQLite 文件是 `~/.yuuki/continue/.usage.sqlite`，随 `YUUKI_CONTINUE_DIR` 一起移动；使用 Node 自带的 SQLite，不需要额外数据库服务。多个 MCP 进程共享同一目录时，通过事务累加；退出和重启不会清空记录。
+统计从启用统计的版本开始。Node 自带的 SQLite 将数据保存在记录目录下的 `.usage.sqlite`。多个 MCP 进程共享该目录时，通过事务累加，重启后可以继续读取。
 
-- **连接次数**：一个 stdio 服务进程首次返回成功的协议响应时记一次，后续请求不重复记。仅启动进程不算；重连或另一个会话新建进程会再计一次。
-- **调用次数**：统计已经生成响应的 `tools/call`，包括输入校验失败、未知工具和工具自身的错误。正常返回 `found: false` 算成功。工具发现和 `get_usage_stats` 本身不计入调用次数；新连接只查看统计，仍会产生连接计数。
-- **成功/失败及耗时**：记录服务端收到请求到生成响应的时间，返回总计、各工具、各 Host 的次数、平均/最大耗时及最近调用时间。没有生成响应就被强杀或取消的调用不计入。
-- **Host 分组**：按客户端声明的名称和版本汇总；未提供时返回 `null`。它代表软件标签，不是独立用户或设备数。
+- **连接次数**按 stdio 服务进程统计。在首次跟踪到 `initialize`、`server/discover`、`tools/list` 或 `tools/call` 的 JSON-RPC `result` 时记一次。进程启动和失败的握手不产生连接计数。
+- **调用次数**统计连接后已生成响应的 `tools/call`，包括输入校验失败、未知工具和工具自身的错误。`result.isError: true` 或 JSON-RPC `error` 计为失败。`found: false` 是正常的未找到。工具发现和 `get_usage_stats` 不增加调用数。
+- **耗时**从收到请求计到生成响应，按工具、Host 和总体汇总。提前终止而未生成响应的调用不会进入统计。
+- **Host 分组**按客户端声明的软件名称和版本汇总，缺失时显示 `null`。
 
 只持久化连接标识、Host 名称/版本、工具名、计数、耗时和时间，不保存工具参数、项目名、Markdown 内容或错误正文。统计写入失败时，原有存取结果保留，响应文本和 stderr 会提示统计缺失；不会自动重置损坏的统计文件。查看不可读的统计会明确返回工具错误。
 
-验证命令：
-
-```bash
-pnpm mcp:codex-records:check
-```
-
-移除连接用 `codex mcp remove yuuki-continue`，已经保存的 Markdown 文件仍然保留。原来的 [最简 demo](../minimal/) 演示保持独立。
+`codex mcp remove yuuki-continue` 移除 Codex 的服务配置。存储目录由服务单独管理。
