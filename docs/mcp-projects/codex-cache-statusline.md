@@ -11,7 +11,7 @@ pnpm mcp:codex-cache-statusline:install
 pnpm mcp:codex-cache-statusline:build
 codex mcp add cache-stats -- \
   "$(command -v node)" \
-  "$PWD/examples/codex-cache-statusline/dist/src/cache-stats-stdio.js"
+  "$PWD/examples/mcp/codex-cache-statusline/dist/src/cache-stats-stdio.js"
 codex mcp get cache-stats
 ```
 
@@ -34,7 +34,7 @@ codex --enable tui_extensions_statusline
 <details>
 <summary>协议与故障排查</summary>
 
-- Codex 通过 `tools/list` 发现入口，再通过 `resources/read` 传入线程快照；[服务端](../../examples/codex-cache-statusline/src/cache-stats-stdio.ts)从 `thread.usage.total` 取两项用量，返回 JSON 字符串。刷新不调用模型。
+- Codex 通过 `tools/list` 发现入口，再通过 `resources/read` 传入线程快照；[服务端](../../examples/mcp/codex-cache-statusline/src/cache-stats-stdio.ts)从 `thread.usage.total` 取两项用量，返回 JSON 字符串。刷新不调用模型。
 - 快照还可含工作目录、线程名等元数据，只注册可信服务。本例不保存快照、不读取会话记录，也不联网。
 - 看不到提供方时检查功能开关、启动路径及 Codex 配置目录。渲染失败可按 `F2` 看警告；修复后重新选择提供方。
 
@@ -44,13 +44,13 @@ codex --enable tui_extensions_statusline
 
 ## 本地工具验证
 
-`pnpm mcp:codex-cache-statusline:check` 运行[协议测试](../../examples/codex-cache-statusline/tests/cache-statusline.test.ts)，用模拟线程用量检查资源响应，不需要 Codex 会话。
+`pnpm mcp:codex-cache-statusline:check` 运行[协议测试](../../examples/mcp/codex-cache-statusline/tests/cache-statusline.test.ts)，用模拟线程用量检查资源响应，不需要 Codex 会话。
 
 <details>
 <summary>用 MCP Inspector 单独检查计算结果</summary>
 
 ```sh
-npx @modelcontextprotocol/inspector node examples/codex-cache-statusline/dist/src/cache-stats-stdio.js
+npx @modelcontextprotocol/inspector node examples/mcp/codex-cache-statusline/dist/src/cache-stats-stdio.js
 ```
 
 在 Tools 中调用 `get_cache_stats`：`inputTokens: 1000`、`cachedInputTokens: 950` 应返回 `{"hitRate":0.95}`。总输入为零时返回 `{"hitRate":null}`。这些数字来自手动输入，不是实时会话用量。

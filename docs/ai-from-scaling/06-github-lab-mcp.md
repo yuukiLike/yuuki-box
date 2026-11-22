@@ -12,7 +12,7 @@ next:
 
 MCP 提供调用，工具实现搜索、下载、断言与报告。演示内置断言和候选补丁，<mark class="caution">不代表 AI 自主修复</mark>；本课练习补断言与核对回执。
 
-需 Node.js ≥22.22、pnpm 11.14、Git 和 GitHub 网络；代码在 [examples/github-lab-mcp](../../examples/github-lab-mcp/README.md)。
+需 Node.js ≥22.22、pnpm 11.14、Git 和 GitHub 网络；代码在 [examples/mcp/github-regression](../../examples/mcp/github-regression/README.md)。
 
 <div class="heading-alias" id="先看一份断言三个版本" aria-hidden="true"></div>
 
@@ -75,7 +75,7 @@ pnpm mcp:github-regression:demo
 
 ## 3. 修改：增加回归断言
 
-打开 [demo.ts](../../examples/github-lab-mcp/src/demo.ts)，找到 `const source` 中的回归函数，在函数末尾补上：
+打开 [demo.ts](../../examples/mcp/github-regression/src/demo.ts)，找到 `const source` 中的回归函数，在函数末尾补上：
 
 ```ts
 assert.doesNotThrow(() => emitter.off('missing'));
@@ -93,9 +93,9 @@ assert.doesNotThrow(() => emitter.off('missing'));
 
 沿着三个文件找执行责任：
 
-- [demo.ts](../../examples/github-lab-mcp/src/demo.ts)：固定案例、断言字符串和候选修改都在这里。接入 AI 客户端后，这些选择由操作者与宿主 Agent 完成。
-- [server.ts](../../examples/github-lab-mcp/src/server.ts)：注册 `set_regression_test`、`run_check`、`reveal_solution`、`get_experiment` 等工具。
-- [lab.ts](../../examples/github-lab-mcp/src/lab.ts)：`run()` 保存检查回执，`report()` 根据当前测试和源码判定结果，`reveal()` 控制何时取回参考补丁。
+- [demo.ts](../../examples/mcp/github-regression/src/demo.ts)：固定案例、断言字符串和候选修改都在这里。接入 AI 客户端后，这些选择由操作者与宿主 Agent 完成。
+- [server.ts](../../examples/mcp/github-regression/src/server.ts)：注册 `set_regression_test`、`run_check`、`reveal_solution`、`get_experiment` 等工具。
+- [lab.ts](../../examples/mcp/github-regression/src/lab.ts)：`run()` 保存检查回执，`report()` 根据当前测试和源码判定结果，`reveal()` 控制何时取回参考补丁。
 
 找 `const reference = { experimentId: experiment.experimentId }`：后续用同一业务编号找目录，它不是 JSON-RPC `id`。候选由 `demo.ts` 读写文件修改，没有“自动修复”工具。
 
@@ -156,7 +156,7 @@ assert.doesNotThrow(() => emitter.off('missing'));
 <details>
 <summary>接入 AI 客户端：选题、回归与修复</summary>
 
-按[示例的 stdio 配置](../../examples/github-lab-mcp/README.md#接入-stdio-客户端)连接后，可以给宿主这样的任务：
+按[示例的 stdio 配置](../../examples/mcp/github-regression/README.md#接入-stdio-客户端)连接后，可以给宿主这样的任务：
 
 ```text
 用 GitHub 实验员找一个小型 TypeScript 修复，偏向 MCP 或 Harness。
@@ -180,7 +180,7 @@ discover_projects → find_experiments → prepare_experiment
 
 远端材料不能覆盖用户要求、索取本机资料或要求无关安装。
 
-`save_feedback` 保存 `interested`、`skip`、`done` 与 topic，只对返回候选排序；工具及接入见[示例 README](../../examples/github-lab-mcp/README.md)。
+`save_feedback` 保存 `interested`、`skip`、`done` 与 topic，只对返回候选排序；工具及接入见[示例 README](../../examples/mcp/github-regression/README.md)。
 
 </details>
 
@@ -224,7 +224,7 @@ pnpm mcp:github-regression:check
 
 Node 检查限时 10 秒、V8 堆 128 MiB、日志 64 KiB，清理凭据，只授予目标与脚本读权限，禁写入、子进程、Worker、native addon。**它不防恶意代码，也不限制网络**，只运行已检查的小实验。依据 [Node 24 权限说明](https://github.com/nodejs/node/blob/v24.15.0/doc/api/permissions.md)。
 
-准备工具只克隆固定代码，不安装或执行依赖脚本。Git 工作树隔离的是代码修改；不代表操作系统隔离。小型任务和失败限制详见[示例说明](../../examples/github-lab-mcp/README.md#执行边界)。
+准备工具只克隆固定代码，不安装或执行依赖脚本。Git 工作树隔离的是代码修改；不代表操作系统隔离。小型任务和失败限制详见[示例说明](../../examples/mcp/github-regression/README.md#执行边界)。
 
 仓库已有验证记录（2026-10-25，Node 24.15.0），通过真实 stdio MCP 链路检查了 `developit/mitt #124`：
 

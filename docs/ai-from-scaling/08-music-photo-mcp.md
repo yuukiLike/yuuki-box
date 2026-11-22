@@ -12,7 +12,7 @@ next: false
 
 ## 打开剧场
 
-按[示例 README](../../examples/music-space-mcp/README.md)安装后，在根目录执行：
+按[示例 README](../../examples/mcp/piano-and-stage/README.md)安装后，在根目录执行：
 
 ```bash
 pnpm mcp:piano-and-stage:demo
@@ -56,7 +56,7 @@ pnpm mcp:piano-and-stage:preview
 
 ## 给主屏换内容，再给片段配灯光
 
-`import_music` 接收 MIDI 或音频，`create_photo_scene` 把 `imagePath` 变为主屏内容；可选透明 `layers` 与灰度 `depthPath` 互斥。背景不透明，最多四个有实际 alpha 的图层；素材与生成提示见 [assets/README.md](../../examples/music-space-mcp/assets/README.md)。实体部件由代码创建，GLB 内嵌屏幕贴图。
+`import_music` 接收 MIDI 或音频，`create_photo_scene` 把 `imagePath` 变为主屏内容；可选透明 `layers` 与灰度 `depthPath` 互斥。背景不透明，最多四个有实际 alpha 的图层；素材与生成提示见 [assets/README.md](../../examples/mcp/piano-and-stage/assets/README.md)。实体部件由代码创建，GLB 内嵌屏幕贴图。
 
 普通音频仅提供音量包络，不识别精确音符或副歌。`cues` 保存关键帧：
 
@@ -76,7 +76,7 @@ pnpm mcp:piano-and-stage:preview
 - `export_clip`：0.5–20 秒、24/30fps 的 H.264/AAC MP4。
 - `export_model`：实体部件、当前布局与内嵌贴图的 GLB，供 Blender 编辑。
 
-回执含本机路径与当前服务下载地址。`scene.json` 自动保存，导出另存固定快照；服务退出后用同数据目录启动 `preview` 可恢复访问，跨机须带上音乐与图片。[目录说明](../../examples/music-space-mcp/README.md#保存分享与恢复)
+回执含本机路径与当前服务下载地址。`scene.json` 自动保存，导出另存固定快照；服务退出后用同数据目录启动 `preview` 可恢复访问，跨机须带上音乐与图片。[目录说明](../../examples/mcp/piano-and-stage/README.md#保存分享与恢复)
 
 <details class="qa" id="为什么导出不用录屏">
 <summary>为什么逐帧导出？</summary>
@@ -92,6 +92,6 @@ pnpm mcp:piano-and-stage:preview
 → Zod 参数校验 → 场景版本与保存 → 模型更新 → 预览或导出
 ```
 
-入口：[工具注册](../../examples/music-space-mcp/src/tools.ts)、[场景保存](../../examples/music-space-mcp/src/store.ts)、[舞台部件](../../examples/music-space-mcp/web/stage.ts)、[时间轴](../../examples/music-space-mcp/src/timeline.ts)、[逐帧导出](../../examples/music-space-mcp/src/render.ts)。再只改一次屏幕高度，固定时刻渲染比较；技术检查通过后，画面与听感仍由人验收。
+入口：[工具注册](../../examples/mcp/piano-and-stage/src/tools.ts)、[场景保存](../../examples/mcp/piano-and-stage/src/store.ts)、[舞台部件](../../examples/mcp/piano-and-stage/web/stage.ts)、[时间轴](../../examples/mcp/piano-and-stage/src/timeline.ts)、[逐帧导出](../../examples/mcp/piano-and-stage/src/render.ts)。再只改一次屏幕高度，固定时刻渲染比较；技术检查通过后，画面与听感仍由人验收。
 
 返回[音乐 1](07-music-space-mcp.md)或[MCP 案例](../mcp-projects/README.md)。

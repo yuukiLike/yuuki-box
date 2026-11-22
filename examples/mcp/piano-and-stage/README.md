@@ -1,6 +1,6 @@
 # 音乐 MCP 工作台
 
-[MCP 案例](../../docs/mcp-projects/README.md) · [客户端与工具调用](../../docs/ai-from-scaling/00-minimal-mcp.md)
+[MCP 案例](../../../docs/mcp-projects/README.md) · [客户端与工具调用](../../../docs/ai-from-scaling/00-minimal-mcp.md)
 
 工作台提供两个场景：
 
@@ -28,8 +28,8 @@ pnpm mcp:piano-and-stage:preview
 
 ## 教程
 
-- [音乐 1：钢琴排练台](../../docs/ai-from-scaling/07-music-space-mcp.md)：`inspect_scene → set_transport → update_scene → render_preview`。
-- [音乐 2：舞台预演台](../../docs/ai-from-scaling/08-music-photo-mcp.md)：`inspect_scene → update_scene → render_preview → export_model`。
+- [音乐 1：钢琴排练台](../../../docs/ai-from-scaling/07-music-space-mcp.md)：`inspect_scene → set_transport → update_scene → render_preview`。
+- [音乐 2：舞台预演台](../../../docs/ai-from-scaling/08-music-photo-mcp.md)：`inspect_scene → update_scene → render_preview → export_model`。
 
 页面的 HTTP 操作经官方 `Client`、`InMemoryTransport` 调用真实 MCP；外部宿主经 stdio，两者共用单个 `MusicStore`。页面执行真正的 `tools/list`，记录 `tools/call`、来源和结构化结果。最近 40 次调用写入 `tool-calls.json`，不存图片 base64；自然语言选工具由 AI 宿主承担。
 
@@ -38,7 +38,7 @@ pnpm mcp:piano-and-stage:preview
 ```bash
 pnpm mcp:piano-and-stage:build
 MCP_NODE=$(command -v node)
-MCP_SERVER="$PWD/examples/music-space-mcp/dist/src/stdio.js"
+MCP_SERVER="$PWD/examples/mcp/piano-and-stage/dist/src/stdio.js"
 claude mcp add --transport stdio yuuki-music-space -- "$MCP_NODE" "$MCP_SERVER"
 ```
 

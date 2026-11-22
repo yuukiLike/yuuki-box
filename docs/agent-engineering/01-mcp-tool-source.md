@@ -47,7 +47,7 @@ protocol ToolSource: Sendable {
 
 **操作：** 准备本地 filesystem 测试 server，再实现适配器。首版只提供 `list_directory`、`read_file`，读取临时目录并返回文本；仓库尚无该服务。
 
-对照[极简客户端](../../examples/minimal-mcp/src/client.ts)适配连接、发现、调用与关闭。`discover()` 对应 `tools/list`，`call()` 对应 `tools/call`；SDK 用 `server/discover` 查询版本与能力。
+对照[极简客户端](../../examples/mcp/minimal/src/client.ts)适配连接、发现、调用与关闭。`discover()` 对应 `tools/list`，`call()` 对应 `tools/call`；SDK 用 `server/discover` 查询版本与能力。
 
 展示工具时加来源，如 `mcp.filesystem.read_file`，按[允许清单](02-mcp-policy.md)筛选。发送请求前，还原为服务 `filesystem` 与原名 `read_file`；前缀只是宿主约定。
 

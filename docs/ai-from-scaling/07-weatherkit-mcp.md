@@ -2,7 +2,7 @@
 
 接入 WeatherKit，按条件筛出门时段，保留时间、单位与依据。
 
-实现：[examples/weatherkit-mcp](../../examples/weatherkit-mcp/README.md)。需 Node.js ≥22.22、pnpm 11.14；离线无需密钥，真实查询需 Apple 开发者会员与网络。
+实现：[examples/mcp/local-weather](../../examples/mcp/local-weather/README.md)。需 Node.js ≥22.22、pnpm 11.14；离线无需密钥，真实查询需 Apple 开发者会员与网络。
 
 样本与规则约 20 分钟，Apple 配置约 20–30 分钟。工具发现与调用见[最简 demo](00-minimal-mcp.md)，Codex 接入见[记录服务](00-codex-mcp.md)。
 
@@ -43,7 +43,7 @@ pnpm mcp:local-weather:offline
 
 <mark class="caution">人工样本不能用于实际出行</mark>。`demo.ts` 经内存 MCP 调用替换 HTTP 响应，无模型参与，真实入口不支持替换。
 
-打开 [demo.ts](../../examples/weatherkit-mcp/src/demo.ts)，找到对 `find_outdoor_windows` 的调用。它传入的是：
+打开 [demo.ts](../../examples/mcp/local-weather/src/demo.ts)，找到对 `find_outdoor_windows` 的调用。它传入的是：
 
 ```json
 {
@@ -71,7 +71,7 @@ maxRainChancePercent: 90,
 
 再设 `maxWindKph: 0`，保持两小时。样本风速 12 km/h，因此返回空时段：有预报，但没有匹配。
 
-打开 [forecast.ts](../../examples/weatherkit-mcp/src/forecast.ts)，找 `findWindows()`：
+打开 [forecast.ts](../../examples/mcp/local-weather/src/forecast.ts)，找 `findWindows()`：
 
 1. 只考虑当前时间之后、未来 72 小时范围内的整小时。
 2. 用地点时区检查当地日期和活动时间段。
@@ -79,7 +79,7 @@ maxRainChancePercent: 90,
 4. 比较时间戳，确认每两个小时真的相邻。
 5. 返回最多五个最早、互不重叠的时段，并保留逐小时依据。
 
-**边界练习：** 在 [fixtures/weather.ts](../../examples/weatherkit-mcp/fixtures/weather.ts) 删一小时，或将 `daylight` 改为 `undefined`；缺口不能拼连续时段，未知不能当白天。先运行 demo，正式测试前恢复样本。
+**边界练习：** 在 [fixtures/weather.ts](../../examples/mcp/local-weather/fixtures/weather.ts) 删一小时，或将 `daylight` 改为 `undefined`；缺口不能拼连续时段，未知不能当白天。先运行 demo，正式测试前恢复样本。
 
 **MCP 负责调用，业务规则决定筛选结果。**
 
@@ -107,7 +107,7 @@ Apple 开发者会员含 WeatherKit，各应用与服务共享每月 50 万次 A
 
 ### 3.3 填写本地配置
 
-进入 `examples/weatherkit-mcp`，首次执行：
+进入 `examples/mcp/local-weather`，首次执行：
 
 ```bash
 cp -n .env.example .env
@@ -121,7 +121,7 @@ APPLE_TEAM_ID=你的10位TeamID
 APPLE_KEY_ID=你的10位KeyID
 APPLE_SERVICE_ID=com.yourname.weather-mcp
 APPLE_PRIVATE_KEY_PATH=/绝对路径/AuthKey_你的KeyID.p8
-WEATHERKIT_LOCATIONS_FILE=/绝对路径/yuuki-box/examples/weatherkit-mcp/locations.json
+WEATHERKIT_LOCATIONS_FILE=/绝对路径/yuuki-box/examples/mcp/local-weather/locations.json
 ```
 
 替换占位符，使用绝对路径，空格加双引号；对 `.env` 与私钥执行 `chmod 600`。
@@ -170,11 +170,11 @@ pnpm mcp:local-weather:live 上海
 
 | 文件 | 职责 |
 | --- | --- |
-| [server.ts](../../examples/weatherkit-mcp/src/server.ts) | 注册三个工具；MCP 参数校验成功后执行回调，失败转成 `isError` |
-| [config.ts](../../examples/weatherkit-mcp/src/config.ts) | 读取本机配置，使用 `jose` 导入 `.p8` 并签发 JWT |
-| [weatherkit.ts](../../examples/weatherkit-mcp/src/weatherkit.ts) | 携带 Bearer 令牌调用 Apple，校验外部 JSON，处理缓存和失败 |
-| [forecast.ts](../../examples/weatherkit-mcp/src/forecast.ts) | 统一结果单位和当地日期，计算连续时段 |
-| [stdio.ts](../../examples/weatherkit-mcp/src/stdio.ts) | 将服务接到客户端启动的进程标准输入/输出 |
+| [server.ts](../../examples/mcp/local-weather/src/server.ts) | 注册三个工具；MCP 参数校验成功后执行回调，失败转成 `isError` |
+| [config.ts](../../examples/mcp/local-weather/src/config.ts) | 读取本机配置，使用 `jose` 导入 `.p8` 并签发 JWT |
+| [weatherkit.ts](../../examples/mcp/local-weather/src/weatherkit.ts) | 携带 Bearer 令牌调用 Apple，校验外部 JSON，处理缓存和失败 |
+| [forecast.ts](../../examples/mcp/local-weather/src/forecast.ts) | 统一结果单位和当地日期，计算连续时段 |
+| [stdio.ts](../../examples/mcp/local-weather/src/stdio.ts) | 将服务接到客户端启动的进程标准输入/输出 |
 
 <details class="qa">
 <summary>Apple 认证和天气缓存怎样工作？</summary>
@@ -193,7 +193,7 @@ JWT 用 `ES256`，头部含 `kid`、`TeamID.ServiceID`，载荷含 `iss/sub/iat/
 
 ## 5. 客户端接入
 
-按[示例 README 的 Codex 或 Claude Desktop 配置](../../examples/weatherkit-mcp/README.md#接入客户端)启动 `dist/src/stdio.js`：Node 绝对路径、`--env-file`，保留已有配置。
+按[示例 README 的 Codex 或 Claude Desktop 配置](../../examples/mcp/local-weather/README.md#接入客户端)启动 `dist/src/stdio.js`：Node 绝对路径、`--env-file`，保留已有配置。
 
 先用一个明确任务：
 

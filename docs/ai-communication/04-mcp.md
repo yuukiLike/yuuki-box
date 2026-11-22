@@ -84,9 +84,9 @@ Warp 终端里的 Codex CLI 使用 Codex 配置，Warp Agent 使用 Warp 配置�
 
 **代码核对：** 对照三处调用：
 
-1. [demo.ts](../../examples/minimal-mcp/src/demo.ts) 的 `listTools()` 对应图中的查询清单。
-2. [client.ts](../../examples/minimal-mcp/src/client.ts) 的 `client.callTool({ name, arguments: args })` 对应发送调用。
-3. [server.ts](../../examples/minimal-mcp/src/server.ts) 的 `writeFile()` / `readFile()` 对应真正的文件操作。
+1. [demo.ts](../../examples/mcp/minimal/src/demo.ts) 的 `listTools()` 对应图中的查询清单。
+2. [client.ts](../../examples/mcp/minimal/src/client.ts) 的 `client.callTool({ name, arguments: args })` 对应发送调用。
+3. [server.ts](../../examples/mcp/minimal/src/server.ts) 的 `writeFile()` / `readFile()` 对应真正的文件操作。
 
 两次服务共用目录，结束后清理；第二次查询服务后，因已知 `resume` 参数而跳过工具清单。
 
@@ -94,7 +94,7 @@ Warp 终端里的 Codex CLI 使用 Codex 配置，Warp Agent 使用 Warp 配置�
 
 ## 3. 对照：方法名和工具名各指什么
 
-对照 [demo.ts](../../examples/minimal-mcp/src/demo.ts) 的 `resume` 调用。下面省略由 SDK 补充的 `_meta` 版本、身份与能力字段：
+对照 [demo.ts](../../examples/mcp/minimal/src/demo.ts) 的 `resume` 调用。下面省略由 SDK 补充的 `_meta` 版本、身份与能力字段：
 
 ```json
 {"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"resume","arguments":{"project":"yuuki-box"}}}
@@ -143,7 +143,7 @@ tools/call                  调用工具
 
 2025-11-25 使用 `initialize → notifications/initialized`；`auto` 在符合条件时可回退。先核对实际协议版本，再读规范。[旧版生命周期](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle)
 
-连接代码在 [client.ts](../../examples/minimal-mcp/src/client.ts)，输入和输出检查在 [contracts.ts](../../examples/minimal-mcp/src/contracts.ts)。
+连接代码在 [client.ts](../../examples/mcp/minimal/src/client.ts)，输入和输出检查在 [contracts.ts](../../examples/mcp/minimal/src/contracts.ts)。
 
 `isError` 是工具错误，JSON-RPC `error` 是协议错误；`run_check` 还可成功返回“断言失败”。<mark class="caution">调用完成不等于业务通过。</mark>[错误约定](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#error-handling)
 

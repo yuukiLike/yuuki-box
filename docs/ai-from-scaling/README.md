@@ -49,7 +49,7 @@ node --version
 
 使用 Node.js ≥22.22 和 pnpm 11.14。MCP 需安装固定版本 SDK。小模型与 Harness 无需 npm 依赖，也无需下载模型或使用 GPU。
 
-参考实现：[Codex MCP](../../examples/codex-continue-mcp/src/server.ts)、[最简 demo](../../examples/minimal-mcp/src/demo.ts)、[小模型](labs/tiny-model.mjs)、[Harness](labs/harness.mjs)。
+参考实现：[Codex MCP](../../examples/mcp/codex-records/src/server.ts)、[最简 demo](../../examples/mcp/minimal/src/demo.ts)、[小模型](labs/tiny-model.mjs)、[Harness](labs/harness.mjs)。
 
 <mark class="caution">真实模型调用会产生用量</mark>，需 DeepSeek API key；其余实验可离线，Codex 篇沿用已有模型配置。
 

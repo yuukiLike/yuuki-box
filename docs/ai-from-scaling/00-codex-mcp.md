@@ -16,7 +16,7 @@ pnpm mcp:codex-records:build
 ```bash
 codex mcp add yuuki-continue -- \
   "$(command -v node)" \
-  "$PWD/examples/codex-continue-mcp/dist/server.js"
+  "$PWD/examples/mcp/codex-records/dist/server.js"
 
 codex mcp get yuuki-continue
 ```
@@ -30,7 +30,7 @@ codex mcp get yuuki-continue
 ```text
 用 yuuki-continue 给 mcp-learning 保存接续记录：
 已理解 Codex 提供 MCP 客户端。
-下一步读 examples/codex-continue-mcp/src/server.ts，找到保存记录的代码。
+下一步读 examples/mcp/codex-records/src/server.ts，找到保存记录的代码。
 能解释参数怎样变成 Markdown 就停。
 ```
 
@@ -54,7 +54,7 @@ codex mcp get yuuki-continue
 
 ## 对照源码
 
-在 [server.ts](../../examples/codex-continue-mcp/src/server.ts) 中定位：
+在 [server.ts](../../examples/mcp/codex-records/src/server.ts) 中定位：
 
 - `registerTool()`、`inputSchema`：注册工具、声明参数。
 - `writeFile()`、`rename()`、`readFile()`：保存或取回记录。
@@ -70,7 +70,7 @@ codex mcp get yuuki-continue
 <summary>接入文档与源码</summary>
 
 - [Codex 客户端配置](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)
-- [工具参数与存储目录](../../examples/codex-continue-mcp/README.md)
+- [工具参数与存储目录](../../examples/mcp/codex-records/README.md)
 - [客户端实现与通信排查](00-minimal-mcp.md#选读)
 
 </details>

@@ -12,7 +12,7 @@ prev: false
 
 ## 打开第一场实验
 
-需 Node.js ≥22.22、pnpm、Chrome/Chromium、FFmpeg；配置见[示例 README](../../examples/music-space-mcp/README.md)。根目录执行：
+需 Node.js ≥22.22、pnpm、Chrome/Chromium、FFmpeg；配置见[示例 README](../../examples/mcp/piano-and-stage/README.md)。根目录执行：
 
 ```bash
 pnpm mcp:piano-and-stage:install
@@ -75,7 +75,7 @@ pnpm mcp:piano-and-stage:preview
 
 页面经本地 Node 桥接层、官方 `Client` 与 `InMemoryTransport` 调用真实 MCP；外部宿主经 stdio，两者共用 `MusicStore`。右上角执行 `tools/list`，下方记录真实 `tools/call`、来源与结构化结果，不保存图片 base64。
 
-代码入口：[契约](../../examples/music-space-mcp/src/contracts.ts)、[工具注册](../../examples/music-space-mcp/src/tools.ts)、[客户端桥接](../../examples/music-space-mcp/src/http.ts)、[MIDI 解析](../../examples/music-space-mcp/src/media.ts)、[琴键映射](../../examples/music-space-mcp/web/piano.ts)、[时间轴](../../examples/music-space-mcp/src/timeline.ts)、[播放与组装](../../examples/music-space-mcp/web/main.ts)。
+代码入口：[契约](../../examples/mcp/piano-and-stage/src/contracts.ts)、[工具注册](../../examples/mcp/piano-and-stage/src/tools.ts)、[客户端桥接](../../examples/mcp/piano-and-stage/src/http.ts)、[MIDI 解析](../../examples/mcp/piano-and-stage/src/media.ts)、[琴键映射](../../examples/mcp/piano-and-stage/web/piano.ts)、[时间轴](../../examples/mcp/piano-and-stage/src/timeline.ts)、[播放与组装](../../examples/mcp/piano-and-stage/web/main.ts)。
 
 ## 保存、重新打开与导出
 
@@ -85,4 +85,4 @@ pnpm mcp:piano-and-stage:preview
 
 普通 MP3/WAV 不提供准确音符与声部，`create_score_scene` 会拒绝；可用于[音乐 2](08-music-photo-mcp.md)。渲染使用 [Three.js WebGPURenderer](https://threejs.org/docs/pages/WebGPURenderer.html)，WebGPU 不可用时回落 WebGL2；确定性捕获固定走 WebGL2。
 
-接入 Codex 见[MCP 入门](00-codex-mcp.md)，音乐服务的启动参数见[客户端配置](../../examples/music-space-mcp/README.md#接入-ai-客户端)，自然语言选工具由宿主承担。返回[MCP 案例](../mcp-projects/README.md)。
+接入 Codex 见[MCP 入门](00-codex-mcp.md)，音乐服务的启动参数见[客户端配置](../../examples/mcp/piano-and-stage/README.md#接入-ai-客户端)，自然语言选工具由宿主承担。返回[MCP 案例](../mcp-projects/README.md)。

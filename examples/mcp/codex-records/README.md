@@ -2,7 +2,7 @@
 
 这个版本只提供 MCP 服务端。你在 Codex 里说话，Codex 用内置的 MCP 客户端调用工具。记录存取和工具注册在 [`src/server.ts`](src/server.ts)，调用统计在 [`src/usage.ts`](src/usage.ts)，不需要编写客户端或演示脚本。
 
-教程：[MCP 服务：保存与取回记录](../../docs/ai-from-scaling/00-codex-mcp.md)。
+教程：[MCP 服务：保存与取回记录](../../../docs/ai-from-scaling/00-codex-mcp.md)。
 
 ```text
 你在 Codex 里说话
@@ -21,7 +21,7 @@ pnpm mcp:codex-records:build
 
 codex mcp add yuuki-continue -- \
   "$(command -v node)" \
-  "$PWD/examples/codex-continue-mcp/dist/server.js"
+  "$PWD/examples/mcp/codex-records/dist/server.js"
 
 codex mcp get yuuki-continue
 ```
@@ -107,4 +107,4 @@ Codex 会按注册配置启动服务。
 pnpm mcp:codex-records:check
 ```
 
-移除连接用 `codex mcp remove yuuki-continue`，已经保存的 Markdown 文件仍然保留。原来的 [`minimal-mcp`](../minimal-mcp/) 演示保持独立。
+移除连接用 `codex mcp remove yuuki-continue`，已经保存的 Markdown 文件仍然保留。原来的 [最简 demo](../minimal/) 演示保持独立。

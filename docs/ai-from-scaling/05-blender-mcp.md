@@ -40,7 +40,7 @@ pnpm mcp:blender-tray:demo
 
 `tools/list` 只列工具，`tools/call` 才执行；`closed=true` 是网格检查结果，<mark class="caution">不能代替切片或打印验收</mark>。
 
-打开本次 `preview.png` 和 `model.blend`；产物在 `examples/blender-mcp/.artifacts/`，每次目录与 `modelId` 不同。
+打开本次 `preview.png` 和 `model.blend`；产物在 `examples/mcp/blender-tray/.artifacts/`，每次目录与 `modelId` 不同。
 
 下图为此前预览；本次以终端文件为准。
 
@@ -50,7 +50,7 @@ pnpm mcp:blender-tray:demo
 
 ## 2. 看图：3 mm 的底和侧壁从哪里来
 
-打开 [demo.ts](../../examples/blender-mcp/src/demo.ts)，找到 `parts` 中的两个长方体。`size` 是 XYZ 尺寸，`position` 是中心位置，单位都是毫米。
+打开 [demo.ts](../../examples/mcp/blender-tray/src/demo.ts)，找到 `parts` 中的两个长方体。`size` 是 XYZ 尺寸，`position` 是中心位置，单位都是毫米。
 
 ```ts
 parts: [
@@ -92,9 +92,9 @@ parts: [
 
 按一次创建请求的方向，找三个位置：
 
-1. [server.ts](../../examples/blender-mcp/src/server.ts)：`registerTool('create_model', ...)` 接收并处理工具调用。
-2. [blender.ts](../../examples/blender-mcp/src/blender.ts)：`runBlender()` 用 `execFile()` 启动后台 Blender，通过 JSON 文件交付参数。
-3. [worker.py](../../examples/blender-mcp/worker.py)：`create_model()` 用 `bpy` 创建实体，并用 `DIFFERENCE` 做减法。
+1. [server.ts](../../examples/mcp/blender-tray/src/server.ts)：`registerTool('create_model', ...)` 接收并处理工具调用。
+2. [blender.ts](../../examples/mcp/blender-tray/src/blender.ts)：`runBlender()` 用 `execFile()` 启动后台 Blender，通过 JSON 文件交付参数。
+3. [worker.py](../../examples/mcp/blender-tray/worker.py)：`create_model()` 用 `bpy` 创建实体，并用 `DIFFERENCE` 做减法。
 
 `inspect_model` 和 `export_stl` 会重新打开 `model.blend`；在 `demo.ts` 找 `{ modelId: model.modelId }`：客户端传回编号，服务端用 `join(root, modelId)` 找目录，Blender 读文件。
 
@@ -126,7 +126,7 @@ parts: [
 <details>
 <summary>输入校验、进程限制与自动检查</summary>
 
-[contracts.ts](../../examples/blender-mcp/src/contracts.ts) 用 Zod 声明输入、输出并推导 TS 类型。[client.ts](../../examples/blender-mcp/src/client.ts) 检查工具错误与返回值。[stdio.ts](../../examples/blender-mcp/src/stdio.ts) 是协议启动入口。严格 TS 配置沿用第一个示例。
+[contracts.ts](../../examples/mcp/blender-tray/src/contracts.ts) 用 Zod 声明输入、输出并推导 TS 类型。[client.ts](../../examples/mcp/blender-tray/src/client.ts) 检查工具错误与返回值。[stdio.ts](../../examples/mcp/blender-tray/src/stdio.ts) 是协议启动入口。严格 TS 配置沿用第一个示例。
 
 调用只提交形状数据；Blender 后台限时 90 秒，客户端等待 100 秒，取消传给子进程；创建失败清理新目录并报错。
 
@@ -148,7 +148,7 @@ pnpm mcp:blender-tray:check
 ```bash
 pnpm mcp:blender-tray:build
 MCP_NODE=$(command -v node)
-MCP_SERVER="$PWD/examples/blender-mcp/dist/src/stdio.js"
+MCP_SERVER="$PWD/examples/mcp/blender-tray/dist/src/stdio.js"
 claude mcp add --transport stdio yuuki-blender -- "$MCP_NODE" "$MCP_SERVER"
 claude mcp get yuuki-blender
 ```

@@ -4,7 +4,7 @@
 
 ## 按难度排序
 
-在仓库根目录执行命令，首次安装和接入步骤见各课。
+在仓库根目录运行 `pnpm mcp:<案例>:<操作>`。案例名对应 `examples/mcp/<案例>/`，首次安装和接入步骤见各课。已接入的服务可按各课的路径更新启动参数。
 
 1. [最简 demo](../ai-from-scaling/00-minimal-mcp.md) · 验证工具调用与重启后取回记录。<br>
    `pnpm mcp:minimal:demo`

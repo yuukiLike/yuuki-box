@@ -1,6 +1,6 @@
 # WeatherKit MCP：把天气用在每天的安排里
 
-配套课程：[Apple 天气 MCP：从查询天气到安排出门](../../docs/ai-from-scaling/07-weatherkit-mcp.md)。
+配套课程：[Apple 天气 MCP：从查询天气到安排出门](../../../docs/ai-from-scaling/07-weatherkit-mcp.md)。
 
 这是本地 stdio MCP 服务，使用 Apple WeatherKit REST API。三个工具分别列出常用地点、查询当前与未来天气、按明确条件筛选连续出门时段。天气数据由 Apple 提供，筛选规则由本项目实现。
 
@@ -18,7 +18,7 @@ pnpm mcp:local-weather:offline
 
 ## 配置真实 WeatherKit
 
-Apple 开发者会员包含 WeatherKit 权限；需要在开发者后台注册 Services ID，创建启用了 WeatherKit 的 Key，并下载 `.p8` 私钥。逐步操作及官方链接见[课程第三步](../../docs/ai-from-scaling/07-weatherkit-mcp.md#3-准备你的-apple-配置)。
+Apple 开发者会员包含 WeatherKit 权限；需要在开发者后台注册 Services ID，创建启用了 WeatherKit 的 Key，并下载 `.p8` 私钥。逐步操作及官方链接见[课程第三步](../../../docs/ai-from-scaling/07-weatherkit-mcp.md#3-准备你的-apple-配置)。
 
 首次配置，在本示例目录执行：
 
@@ -34,7 +34,7 @@ APPLE_TEAM_ID=你的10位TeamID
 APPLE_KEY_ID=你的10位KeyID
 APPLE_SERVICE_ID=com.yourname.weather-mcp
 APPLE_PRIVATE_KEY_PATH=/绝对路径/AuthKey_你的KeyID.p8
-WEATHERKIT_LOCATIONS_FILE=/绝对路径/yuuki-box/examples/weatherkit-mcp/locations.json
+WEATHERKIT_LOCATIONS_FILE=/绝对路径/yuuki-box/examples/mcp/local-weather/locations.json
 ```
 
 路径有空格时用双引号包住整个值。`.p8` 保留在本机私人目录，环境变量里只填写路径。不要把私钥内容交给模型或提交到仓库。`.env`、`locations.json` 和本目录下的 `.p8` 已被 Git 忽略。
@@ -59,15 +59,15 @@ Codex 的 `config.toml` 可以新增以下表；替换所有路径，保留已�
 ```toml
 [mcp_servers.weatherkit]
 command = "/absolute/path/to/node"
-args = ["--env-file=/ABSOLUTE/PATH/yuuki-box/examples/weatherkit-mcp/.env", "/ABSOLUTE/PATH/yuuki-box/examples/weatherkit-mcp/dist/src/stdio.js"]
+args = ["--env-file=/ABSOLUTE/PATH/yuuki-box/examples/mcp/local-weather/.env", "/ABSOLUTE/PATH/yuuki-box/examples/mcp/local-weather/dist/src/stdio.js"]
 ```
 
 也可以用 CLI 注册：
 
 ```bash
 codex mcp add weatherkit -- /absolute/path/to/node \
-  --env-file=/ABSOLUTE/PATH/yuuki-box/examples/weatherkit-mcp/.env \
-  /ABSOLUTE/PATH/yuuki-box/examples/weatherkit-mcp/dist/src/stdio.js
+  --env-file=/ABSOLUTE/PATH/yuuki-box/examples/mcp/local-weather/.env \
+  /ABSOLUTE/PATH/yuuki-box/examples/mcp/local-weather/dist/src/stdio.js
 ```
 
 依据：[OpenAI 官方 MCP 配置](https://developers.openai.com/codex/mcp)。本示例不会自行修改你的客户端配置。
@@ -80,8 +80,8 @@ Claude Desktop 的 `mcpServers` 配置对应如下：
     "weatherkit": {
       "command": "/absolute/path/to/node",
       "args": [
-        "--env-file=/ABSOLUTE/PATH/yuuki-box/examples/weatherkit-mcp/.env",
-        "/ABSOLUTE/PATH/yuuki-box/examples/weatherkit-mcp/dist/src/stdio.js"
+        "--env-file=/ABSOLUTE/PATH/yuuki-box/examples/mcp/local-weather/.env",
+        "/ABSOLUTE/PATH/yuuki-box/examples/mcp/local-weather/dist/src/stdio.js"
       ]
     }
   }

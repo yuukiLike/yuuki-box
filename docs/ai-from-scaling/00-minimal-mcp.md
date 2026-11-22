@@ -67,9 +67,9 @@ test
 <details>
 <summary>源码与调试</summary>
 
-1. [demo.ts](../../examples/minimal-mcp/src/demo.ts) 安排调用，固定工具名和参数。
-2. [client.ts](../../examples/minimal-mcp/src/client.ts) 通过 `listTools()` 和 `callTool()` 收发 MCP 消息。
-3. [server.ts](../../examples/minimal-mcp/src/server.ts) 注册工具，在回调中实际读写文件。
+1. [demo.ts](../../examples/mcp/minimal/src/demo.ts) 安排调用，固定工具名和参数。
+2. [client.ts](../../examples/mcp/minimal/src/client.ts) 通过 `listTools()` 和 `callTool()` 收发 MCP 消息。
+3. [server.ts](../../examples/mcp/minimal/src/server.ts) 注册工具，在回调中实际读写文件。
 
 检查非法参数：
 
@@ -77,7 +77,7 @@ test
 pnpm mcp:minimal:demo --invalid
 ```
 
-SDK 按[输入规则](../../examples/minimal-mcp/src/contracts.ts)拒绝项目名 `../outside`；演示应以非零状态退出。
+SDK 按[输入规则](../../examples/mcp/minimal/src/contracts.ts)拒绝项目名 `../outside`；演示应以非零状态退出。
 
 <div class="heading-alias" id="typescript-stack" aria-hidden="true"></div>
 
