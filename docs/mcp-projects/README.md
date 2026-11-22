@@ -4,12 +4,20 @@
 
 ## 按难度排序
 
-1. [最简 demo](../ai-from-scaling/00-minimal-mcp.md)：不接模型，验证工具调用与重启后取回记录。
-2. [MCP 记录服务](../ai-from-scaling/00-codex-mcp.md)：接入 Codex，在不同会话中保存与取回记录。
-3. [Codex 缓存状态栏](codex-cache-statusline.md)：在 Codex CLI 0.171.0 的实验页脚查看输入缓存命中率。
-4. [本地天气 MCP](../ai-from-scaling/07-weatherkit-mcp.md)：先用离线样本筛选出门时段，实时查询需配置 WeatherKit。
-5. [Blender MCP](../ai-from-scaling/05-blender-mcp.md)：调用 Blender 生成模型并导出 STL，需安装 Blender。
-6. [GitHub MCP](../ai-from-scaling/06-github-lab-mcp.md)：用同一断言验证修复，需 Git 和 GitHub 网络。
+在仓库根目录执行命令，首次安装和接入步骤见各课。
+
+1. [最简 demo](../ai-from-scaling/00-minimal-mcp.md) · 验证工具调用与重启后取回记录。<br>
+   `pnpm mcp:minimal:demo`
+2. [MCP 记录服务](../ai-from-scaling/00-codex-mcp.md) · 编译服务，接入 Codex 后跨会话保存与取回记录。<br>
+   `pnpm mcp:codex-records:build`
+3. [Codex 缓存状态栏](codex-cache-statusline.md) · 编译服务，在 Codex CLI 0.171.0 的实验页脚查看输入缓存命中率。<br>
+   `pnpm mcp:codex-cache-statusline:build`
+4. [本地天气 MCP](../ai-from-scaling/07-weatherkit-mcp.md) · 用离线样本筛选出门时段，实时查询需配置 WeatherKit。<br>
+   `pnpm mcp:local-weather:offline`
+5. [Blender MCP](../ai-from-scaling/05-blender-mcp.md) · 调用本机 Blender 生成托盘并导出 STL。<br>
+   `pnpm mcp:blender-tray:demo`
+6. [GitHub MCP](../ai-from-scaling/06-github-lab-mcp.md) · 用同一条回归断言验证修复，需 Git 和 GitHub 网络。<br>
+   `pnpm mcp:github-regression:demo`
 
 ## 进阶与选修
 
@@ -27,6 +35,8 @@
 
 - [钢琴排练台](../ai-from-scaling/07-music-space-mcp.md)：定位小节、独听声部。
 - [舞台预演台](../ai-from-scaling/08-music-photo-mcp.md)：调整三维场景并导出预演图。
+
+两课共用 `pnpm mcp:piano-and-stage:demo` 生成场景，再用 `pnpm mcp:piano-and-stage:preview` 打开交互预览。
 
 </details>
 

@@ -6,7 +6,7 @@
 
 固定事件回放保留在独立 Lab/回放区域，便于观察界面负载；它与真实 Agent 任务分开。详细基础见 [AI 与语音架构](../docs/architecture/ai-and-speech-foundation.md) 和 [Agent runtime](shared/runtime/README.md)。
 
-[MCP 案例顺序](../docs/mcp-projects/README.md)。各项目分别安装依赖，在仓库根目录用 `pnpm run` 查看安装、构建与检查命令。
+[MCP 案例与启动命令](../docs/mcp-projects/README.md)。各项目分别安装依赖，在仓库根目录用 `pnpm run` 按案例查看安装、运行、构建与检查命令。
 
 [Apple 天气 MCP](weatherkit-mcp/README.md) 使用已授权的 WeatherKit 配置查询常用地点、整理当前与未来天气、按阈值筛选连续出门时段；配套课程包含离线练习、Apple 后台配置与真实接入验收。
 

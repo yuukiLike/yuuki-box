@@ -7,8 +7,8 @@
 需要 Node.js ≥22.22、pnpm 11.14 和支持实验功能的 Codex CLI。本例在 `0.171.0` 验证。在仓库根目录运行：
 
 ```sh
-pnpm install:codex-cache-statusline
-pnpm build:codex-cache-statusline
+pnpm mcp:codex-cache-statusline:install
+pnpm mcp:codex-cache-statusline:build
 codex mcp add cache-stats -- \
   "$(command -v node)" \
   "$PWD/examples/codex-cache-statusline/dist/src/cache-stats-stdio.js"
@@ -44,7 +44,7 @@ codex --enable tui_extensions_statusline
 
 ## 本地工具验证
 
-`pnpm check:codex-cache-statusline` 运行[协议测试](../../examples/codex-cache-statusline/tests/cache-statusline.test.ts)，用模拟线程用量检查资源响应，不需要 Codex 会话。
+`pnpm mcp:codex-cache-statusline:check` 运行[协议测试](../../examples/codex-cache-statusline/tests/cache-statusline.test.ts)，用模拟线程用量检查资源响应，不需要 Codex 会话。
 
 <details>
 <summary>用 MCP Inspector 单独检查计算结果</summary>

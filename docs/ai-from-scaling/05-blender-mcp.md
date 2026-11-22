@@ -19,8 +19,8 @@
 在仓库根目录执行：
 
 ```bash
-pnpm install:blender-mcp
-pnpm demo:blender-mcp
+pnpm mcp:blender-tray:install
+pnpm mcp:blender-tray:demo
 ```
 
 预期输出省略连接日志，以 `<modelId>` 和 `<模型目录>` 代替本次生成的值：
@@ -82,7 +82,7 @@ parts: [
 ],
 ```
 
-重跑 `pnpm demo:blender-mcp`；预期 `100 × 50 × 12`、闭合 `true`，打开新路径与前次对照。
+重跑 `pnpm mcp:blender-tray:demo`；预期 `100 × 50 × 12`、闭合 `true`，打开新路径与前次对照。
 
 **先预测：** 只改外盒，侧壁为 `(100 - 74) / 2 = 13 mm`；两处一起改才保持 3 mm。
 
@@ -131,7 +131,7 @@ parts: [
 调用只提交形状数据；Blender 后台限时 90 秒，客户端等待 100 秒，取消传给子进程；创建失败清理新目录并报错。
 
 ```bash
-pnpm check:blender-mcp
+pnpm mcp:blender-tray:check
 ```
 
 需本机 Blender；检查含类型、编译和真实建模测试，核对 STL 尺寸、闭合边、挖空体积，并破坏一个面验证拒绝导出。
@@ -146,7 +146,7 @@ pnpm check:blender-mcp
 如果已安装 Claude Code，在仓库根目录执行：
 
 ```bash
-pnpm build:blender-mcp
+pnpm mcp:blender-tray:build
 MCP_NODE=$(command -v node)
 MCP_SERVER="$PWD/examples/blender-mcp/dist/src/stdio.js"
 claude mcp add --transport stdio yuuki-blender -- "$MCP_NODE" "$MCP_SERVER"

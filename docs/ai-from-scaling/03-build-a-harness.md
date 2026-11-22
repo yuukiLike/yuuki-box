@@ -15,7 +15,7 @@
 先跑离线模式：
 
 ```bash
-pnpm demo:harness
+pnpm agent:tool-calling-harness:offline
 ```
 
 计划为 20 人、餐费每人 35 元、场地 80 元、预算 800 元。终端打印模型请求、工具提议、结果与回答：总额 780、余额 20；默认拒绝保存。
@@ -189,7 +189,7 @@ JS
 
 ```bash
 AI_HARNESS_DIR=$(mktemp -d)
-pnpm demo:harness --write-to "$AI_HARNESS_DIR/summary.md"
+pnpm agent:tool-calling-harness:offline --write-to "$AI_HARNESS_DIR/summary.md"
 ```
 
 先核对内容与路径，输入 `n` 确认未创建；重跑输入 `y`，再查看：

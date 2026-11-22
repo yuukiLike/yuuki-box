@@ -15,9 +15,9 @@ prev: false
 需 Node.js ≥22.22、pnpm、Chrome/Chromium、FFmpeg；配置见[示例 README](../../examples/music-space-mcp/README.md)。根目录执行：
 
 ```bash
-pnpm install:music-space-mcp
-pnpm demo:music-space-mcp
-pnpm demo:music-space-mcp:preview
+pnpm mcp:piano-and-stage:install
+pnpm mcp:piano-and-stage:demo
+pnpm mcp:piano-and-stage:preview
 ```
 
 打开打印的地址，选择“MIDI 钢琴排练台”：

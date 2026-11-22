@@ -30,13 +30,14 @@ MCP 不需要先训练模型。从[最简 demo](00-minimal-mcp.md)开始，按[M
 
 ## 实验产物
 
-| 产物 | 观察什么 |
-| --- | --- |
-| MCP 记录服务 | 工具发现、调用与文件持久化 |
-| 字符语言模型 | 用上下文分数表预测，按 loss 更新参数，再生成短句 |
-| 工具调用 Harness | 读活动计划、算预算、审批保存，处理限额、取消与结果 |
+- MCP 记录服务。观察工具发现、调用与文件持久化，运行命令见 [MCP 案例](../mcp-projects/README.md)。
+- [字符语言模型](02-train-a-model.md) · 用上下文分数表预测，按 loss 更新参数，再生成短句。<br>
+  `pnpm model:train-character-model`
+- [工具调用 Harness](03-build-a-harness.md) · 读活动计划、算预算、审批保存，处理限额、取消与结果。<br>
+  `pnpm agent:tool-calling-harness:offline`
 
-Harness 先用脚本检查循环，再接 DeepSeek。字符小模型只练习续写；工具调用使用现成模型。
+完成离线工具循环后，按[真实模型课](04-experiments.md)配置 API key。<br>
+`pnpm agent:tool-calling-harness:live`
 
 ## 开始前准备
 
@@ -46,7 +47,7 @@ Harness 先用脚本检查循环，再接 DeepSeek。字符小模型只练习续
 node --version
 ```
 
-使用 Node.js ≥22.22。MCP 需 pnpm 安装固定版本 SDK；小模型与 Harness 无需 npm 依赖，均无需下载模型或 GPU。
+使用 Node.js ≥22.22 和 pnpm 11.14。MCP 需安装固定版本 SDK。小模型与 Harness 无需 npm 依赖，也无需下载模型或使用 GPU。
 
 参考实现：[Codex MCP](../../examples/codex-continue-mcp/src/server.ts)、[最简 demo](../../examples/minimal-mcp/src/demo.ts)、[小模型](labs/tiny-model.mjs)、[Harness](labs/harness.mjs)。
 

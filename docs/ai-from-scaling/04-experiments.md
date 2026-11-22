@@ -15,7 +15,7 @@ read -r -s 'DEEPSEEK_API_KEY?输入 DeepSeek API key: '
 print
 export DEEPSEEK_API_KEY
 export DEEPSEEK_MODEL='deepseek-flash'
-pnpm demo:harness --live
+pnpm agent:tool-calling-harness:live
 ```
 
 `DEEPSEEK_MODEL` 须支持工具调用；本例用 `deepseek-flash`、关闭 thinking、非流式、最多输出 512 tokens。字段以 [DeepSeek Chat Completions API](https://api-docs.deepseek.com/api/create-chat-completion/) 为准。
@@ -23,7 +23,7 @@ pnpm demo:harness --live
 真实模型的步骤可能不同。达到 4 轮上限后，先查记录，需要时再增加：
 
 ```bash
-pnpm demo:harness --live --max-rounds 6
+pnpm agent:tool-calling-harness:live --max-rounds 6
 ```
 
 请求限时 30 秒，网络、HTTP 或超时错误不自动重试；<mark class="caution">失败仍可能产生用量</mark>。结束后执行 `unset DEEPSEEK_API_KEY`。
@@ -39,9 +39,9 @@ pnpm demo:harness --live --max-rounds 6
 逐条执行离线故障场景：
 
 ```bash
-pnpm demo:harness --scenario bad-json
-pnpm demo:harness --scenario unknown-tool
-pnpm demo:harness --scenario loop
+pnpm agent:tool-calling-harness:offline --scenario bad-json
+pnpm agent:tool-calling-harness:offline --scenario unknown-tool
+pnpm agent:tool-calling-harness:offline --scenario loop
 ```
 
 | 场景 | 应当看到什么 | 核对哪项事实 |
@@ -60,7 +60,7 @@ pnpm demo:harness --scenario loop
 
 ```bash
 AI_CANCEL_DIR=$(mktemp -d)
-pnpm demo:harness --write-to "$AI_CANCEL_DIR/summary.md"
+pnpm agent:tool-calling-harness:offline --write-to "$AI_CANCEL_DIR/summary.md"
 ```
 
 审批出现时按 `Ctrl+C`；应以 `run.cancelled` 结束，目录无新文件。

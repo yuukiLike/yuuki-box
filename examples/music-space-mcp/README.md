@@ -14,10 +14,10 @@
 需 Node.js ≥22.22、pnpm 11.14、Chrome/Chromium、FFmpeg。`check` 会启动 HTTP、浏览器与 FFmpeg。仓库根目录执行：
 
 ```bash
-pnpm install:music-space-mcp
-pnpm check:music-space-mcp
-pnpm demo:music-space-mcp
-pnpm demo:music-space-mcp:preview
+pnpm mcp:piano-and-stage:install
+pnpm mcp:piano-and-stage:check
+pnpm mcp:piano-and-stage:demo
+pnpm mcp:piano-and-stage:preview
 ```
 
 打开 `preview` 地址、选场景、点“运行这一步”；固定参数不调用付费模型，“播放”启用声音。demo 截图保留任务完成态，交互场景恢复初始参数供比较。
@@ -36,7 +36,7 @@ pnpm demo:music-space-mcp:preview
 ## 接入 AI 客户端
 
 ```bash
-pnpm build:music-space-mcp
+pnpm mcp:piano-and-stage:build
 MCP_NODE=$(command -v node)
 MCP_SERVER="$PWD/examples/music-space-mcp/dist/src/stdio.js"
 claude mcp add --transport stdio yuuki-music-space -- "$MCP_NODE" "$MCP_SERVER"

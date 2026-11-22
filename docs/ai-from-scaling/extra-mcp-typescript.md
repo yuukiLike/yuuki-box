@@ -11,7 +11,7 @@ next: false
 
 - **依赖**：[package.json](../../examples/minimal-mcp/package.json) 声明依赖和脚本。安装启用 [`--frozen-lockfile`](https://pnpm.io/cli/install#--frozen-lockfile)：按锁文件安装；需更新时，报错停止。
 - **编译**：[tsconfig.json](../../examples/minimal-mcp/tsconfig.json) 启用严格类型检查，用 `tsc` 输出到 `dist/`。
-- **运行**：`pnpm demo:mini-mcp` 先编译，再由 Node.js 执行 `dist/src/demo.js`。
+- **运行**：`pnpm mcp:minimal:demo` 先编译，再由 Node.js 执行 `dist/src/demo.js`。
 
 源码导入 `./client.js` 时，TypeScript 按 `NodeNext` 找到 `client.ts`；运行时 Node.js 加载编译后的 `client.js`。
 
@@ -45,7 +45,7 @@ try {
 在仓库根目录检查类型并运行测试：
 
 ```bash
-pnpm check:mini-mcp
+pnpm mcp:minimal:check
 ```
 
 [server.test.ts](../../examples/minimal-mcp/tests/server.test.ts) 使用临时目录，通过真实 stdio 连接验证：

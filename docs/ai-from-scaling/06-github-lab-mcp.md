@@ -27,8 +27,8 @@ MCP 提供调用，工具实现搜索、下载、断言与报告。演示内置�
 在仓库根目录执行：
 
 ```bash
-pnpm install:github-lab-mcp
-pnpm demo:github-lab-mcp
+pnpm mcp:github-regression:install
+pnpm mcp:github-regression:demo
 ```
 
 **预期：** 下面节选关键日志，工具名列表、编号和路径作了缩写：
@@ -81,7 +81,7 @@ pnpm demo:github-lab-mcp
 assert.doesNotThrow(() => emitter.off('missing'));
 ```
 
-它检查“移除一个从未注册的事件，应当正常返回”。保存后重新运行 `pnpm demo:github-lab-mcp`。
+它检查“移除一个从未注册的事件，应当正常返回”。保存后重新运行 `pnpm mcp:github-regression:demo`。
 
 **预期：** 三版本结果不变，测试指纹与回执更新；原断言继续抓住基线，新断言补查候选与参考。
 
@@ -212,7 +212,7 @@ export default async function (target: string) {
 演示还查批量清理、其他事件、通配监听器、未注册回调及指定回调移除；只覆盖这些行为，不等于上游完整测试。
 
 ```bash
-pnpm check:github-lab-mcp
+pnpm mcp:github-regression:check
 ```
 
 检查含严格 TS、编译与离线测试，使用临时仓库和模拟 API；回执保存指纹、版本、耗时、退出码及 stdout/stderr，报告据此生成。

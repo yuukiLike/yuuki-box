@@ -7,8 +7,8 @@
 准备 Node.js ≥22.22、pnpm 11.14 和 Codex CLI。在仓库根目录安装依赖、编译服务：
 
 ```bash
-pnpm install:codex-continue-mcp
-pnpm build:codex-continue-mcp
+pnpm mcp:codex-records:install
+pnpm mcp:codex-records:build
 ```
 
 接着注册服务：
@@ -60,7 +60,7 @@ codex mcp get yuuki-continue
 - `writeFile()`、`rename()`、`readFile()`：保存或取回记录。
 - `serveStdio()`：通过标准输入、输出连接 Codex。
 
-改源码后重新运行 `build` 并重开会话：Codex 启动的是 `dist/server.js`。
+改源码后重新运行 `pnpm mcp:codex-records:build` 并重开会话。Codex 启动的是 `dist/server.js`。
 
 <div class="heading-alias" id="本课完成" aria-hidden="true"></div>
 

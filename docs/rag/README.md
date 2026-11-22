@@ -31,7 +31,7 @@ next: false
 在仓库根目录运行：
 
 ```bash
-pnpm demo:rag "导出文件可下载几天？"
+pnpm rag:policy-retrieval "导出文件可下载几天？"
 ```
 
 输出中的政策片段：
@@ -60,7 +60,7 @@ pnpm demo:rag "导出文件可下载几天？"
 换一个资料中没有的问题：
 
 ```bash
-pnpm demo:rag "退款多久到账？"
+pnpm rag:policy-retrieval "退款多久到账？"
 ```
 
 预期：
@@ -124,7 +124,7 @@ pnpm demo:rag "退款多久到账？"
 资料随提示进入本次上下文；<mark class="key">RAG 不修改模型参数</mark>。
 
 ```bash
-pnpm check:rag
+pnpm rag:policy-retrieval:check
 ```
 
 检查中文检索、资料不足、引用、片段限制与资料更新；模型回答需另行核对。

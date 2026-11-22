@@ -29,8 +29,8 @@ next:
 在仓库根目录安装依赖、运行演示（Node.js&nbsp;≥22.22、pnpm&nbsp;11.14）：
 
 ```bash
-pnpm install:mini-mcp
-pnpm demo:mini-mcp
+pnpm mcp:minimal:install
+pnpm mcp:minimal:demo
 ```
 
 输出如下（省略启动日志与部分记录）：
@@ -74,7 +74,7 @@ test
 检查非法参数：
 
 ```bash
-pnpm demo:mini-mcp --invalid
+pnpm mcp:minimal:demo --invalid
 ```
 
 SDK 按[输入规则](../../examples/minimal-mcp/src/contracts.ts)拒绝项目名 `../outside`；演示应以非零状态退出。

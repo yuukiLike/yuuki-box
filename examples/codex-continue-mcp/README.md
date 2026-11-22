@@ -2,7 +2,7 @@
 
 这个版本只提供 MCP 服务端。你在 Codex 里说话，Codex 用内置的 MCP 客户端调用工具。记录存取和工具注册在 [`src/server.ts`](src/server.ts)，调用统计在 [`src/usage.ts`](src/usage.ts)，不需要编写客户端或演示脚本。
 
-教程：[在 Codex 里用自己的 MCP](../../docs/ai-from-scaling/00-codex-mcp.md)。
+教程：[MCP 服务：保存与取回记录](../../docs/ai-from-scaling/00-codex-mcp.md)。
 
 ```text
 你在 Codex 里说话
@@ -16,8 +16,8 @@
 需要 Node.js 22.22 或更高版本、pnpm 11.14，以及已经可以正常使用的 Codex CLI。本文终端命令都在仓库根目录执行：
 
 ```bash
-pnpm install:codex-continue-mcp
-pnpm build:codex-continue-mcp
+pnpm mcp:codex-records:install
+pnpm mcp:codex-records:build
 
 codex mcp add yuuki-continue -- \
   "$(command -v node)" \
@@ -31,8 +31,8 @@ codex mcp get yuuki-continue
 
 | 命令 | 用途 |
 | --- | --- |
-| `pnpm install:codex-continue-mcp` | 安装依赖 |
-| `pnpm build:codex-continue-mcp` | 编译服务 |
+| `pnpm mcp:codex-records:install` | 安装依赖 |
+| `pnpm mcp:codex-records:build` | 编译服务 |
 
 安装已启用 `--frozen-lockfile`：按锁文件安装；需更新时，报错停止。[官方说明](https://pnpm.io/cli/install#--frozen-lockfile)
 
@@ -86,7 +86,7 @@ Codex 会按注册配置启动服务。
 
 ## 查看调用计数
 
-更新后运行 `pnpm build:codex-continue-mcp`，重新连接 `yuuki-continue` 或重新打开 Codex 会话，再说：
+更新后运行 `pnpm mcp:codex-records:build`，重新连接 `yuuki-continue` 或重新打开 Codex 会话，再说：
 
 ```text
 用 yuuki-continue 查看调用统计。
@@ -104,7 +104,7 @@ Codex 会按注册配置启动服务。
 验证命令：
 
 ```bash
-pnpm check:codex-continue-mcp
+pnpm mcp:codex-records:check
 ```
 
 移除连接用 `codex mcp remove yuuki-continue`，已经保存的 Markdown 文件仍然保留。原来的 [`minimal-mcp`](../minimal-mcp/) 演示保持独立。

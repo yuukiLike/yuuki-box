@@ -15,8 +15,8 @@ next: false
 按[示例 README](../../examples/music-space-mcp/README.md)安装后，在根目录执行：
 
 ```bash
-pnpm demo:music-space-mcp
-pnpm demo:music-space-mcp:preview
+pnpm mcp:piano-and-stage:demo
+pnpm mcp:piano-and-stage:preview
 ```
 
 打开打印的地址，选择“演出舞台预演台”：

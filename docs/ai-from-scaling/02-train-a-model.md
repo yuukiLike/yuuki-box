@@ -11,7 +11,7 @@
 执行：
 
 ```bash
-pnpm demo:tiny-model --epochs 0
+pnpm model:train-character-model --epochs 0
 ```
 
 词表 24 字，训练 27 句、验证 9 句。初始分数均为 0，字符概率为 `1/24`，训练与验证 loss 均约 `ln(24) = 3.1781`。
@@ -27,7 +27,7 @@ pnpm demo:tiny-model --epochs 0
 执行默认的 120 个 epoch（每轮遍历训练样本）：
 
 ```bash
-pnpm demo:tiny-model --context 1
+pnpm model:train-character-model --context 1
 ```
 
 每 30 个 epoch 输出训练与验证 loss。Node.js 24.18.0、固定配置下：
@@ -48,7 +48,7 @@ pnpm demo:tiny-model --context 1
 执行：
 
 ```bash
-pnpm demo:tiny-model --context 2
+pnpm model:train-character-model --context 2
 ```
 
 现在三种上下文对应不同分数行。固定配置下，“猫吃”后“鱼”约占 96.9%，“鸟吃”后“虫”约占 98.0%；先核对终端概率，再读生成文本。
@@ -63,7 +63,7 @@ pnpm demo:tiny-model --context 2
 <summary>固定上下文，比较训练轮数</summary>
 
 ```bash
-pnpm demo:tiny-model --context 2 --epochs 30
+pnpm model:train-character-model --context 2 --epochs 30
 ```
 
 与上面的默认 120 轮对照，比较训练 loss、验证 loss 和“猫吃”后“鱼”的概率。
@@ -78,8 +78,8 @@ pnpm demo:tiny-model --context 2 --epochs 30
 
 ```bash
 AI_LAB_DIR=$(mktemp -d)
-pnpm demo:tiny-model --context 2 --save "$AI_LAB_DIR/model.json"
-pnpm demo:tiny-model --load "$AI_LAB_DIR/model.json"
+pnpm model:train-character-model --context 2 --save "$AI_LAB_DIR/model.json"
+pnpm model:train-character-model --load "$AI_LAB_DIR/model.json"
 ```
 
 第二条训练并保存词表、上下文长度和分数表；第三条加载后只报告 loss、生成文本。已有文件拒绝覆盖。

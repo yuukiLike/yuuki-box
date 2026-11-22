@@ -53,5 +53,5 @@ await withClient(root, async client => {
   await writeFile(join(root, 'demo.json'), JSON.stringify(manifest, null, 2) + '\n');
   console.log(JSON.stringify(manifest, null, 2));
   console.log('两个实用场景已通过真实 MCP 生成多机位 PNG、GLB 与带声音的 MP4。');
-  console.log('交互预览：在仓库根目录运行 pnpm demo:music-space-mcp:preview');
+  console.log('交互预览：在仓库根目录运行 pnpm mcp:piano-and-stage:preview');
 });

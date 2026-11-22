@@ -11,7 +11,7 @@
 依赖安装见[最简 demo](../ai-from-scaling/00-minimal-mcp.md)，随后运行：
 
 ```bash
-pnpm demo:mini-mcp
+pnpm mcp:minimal:demo
 ```
 
 输出应有 `tools/list` 和保存、读取两次 `tools/call`。离线脚本填参数，重启后读取同一文件。

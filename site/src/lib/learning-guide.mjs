@@ -6,7 +6,7 @@ export const learningSteps = {
   'guide': ['运行 MCP 最简 demo，核对保存与取回流程。', '工具清单、保存结果与重启读取结果均可核对。', 'MCP 案例'],
   'ai-from-scaling': ['从 MCP 练习路线打开最简 demo。', '已找到运行命令与验证结果。', 'MCP 练习路线'],
   'ai-from-scaling/00-codex-mcp': ['在仓库中安装并注册 MCP 服务。', 'Codex 可发现服务并完成保存、取回记录。', '接入 Codex'],
-  'ai-from-scaling/00-minimal-mcp': ['在仓库根目录运行 `pnpm install:mini-mcp` 与 `pnpm demo:mini-mcp`。', '输出包含工具清单、保存成功及重启后取回的原文。', '运行与结果'],
+  'ai-from-scaling/00-minimal-mcp': ['在仓库根目录运行 `pnpm mcp:minimal:install` 与 `pnpm mcp:minimal:demo`。', '输出包含工具清单、保存成功及重启后取回的原文。', '运行与结果'],
   'ai-from-scaling/01-understand-models': ['阅读预测示例，定位输入与预测目标。', '可解释下一 token 预测的输入与输出。'],
   'ai-from-scaling/02-train-a-model': ['运行训练前的字符模型。', '已保存训练前输出，参数保持初始配置。'],
   'ai-from-scaling/03-build-a-harness': ['沿示例任务定位模型请求与工具结果。', '可追踪一次模型请求、工具执行与结果回传。'],
