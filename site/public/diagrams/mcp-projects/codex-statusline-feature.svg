@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="148" viewBox="0 0 480 148" role="img" aria-labelledby="title desc">
+  <title id="title">Codex 实验功能开关</title>
+  <desc id="desc">--enable 仅本次启动生效。features enable 写入 config.toml，后续启动读取。</desc>
+  <rect x=".5" y=".5" width="479" height="147" rx="16" fill="#fff" stroke="#d5dfec"/>
+  <path d="M20 69h440" stroke="#e3eaf3"/>
+  <rect x="20" y="15" width="202" height="39" rx="9" fill="#edf4ff"/>
+  <rect x="20" y="88" width="202" height="39" rx="9" fill="#edf7f3"/>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="20" font-weight="600">
+    <text x="32" y="41" fill="#245a9b">--enable</text>
+    <text x="32" y="114" fill="#286552">features enable</text>
+  </g>
+  <path d="M235 34h20m-6-6 6 6-6 6M235 107h20m-6-6 6 6-6 6" fill="none" stroke="#657c99" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" fill="#203348">
+    <text x="271" y="41" font-size="21" font-weight="650">仅本次启动生效</text>
+    <text x="271" y="101" font-size="20" font-weight="650">写入 <tspan font-family="ui-monospace, Menlo, Consolas, monospace" font-size="18">config.toml</tspan></text>
+    <text x="271" y="126" font-size="18" fill="#405670">后续启动读取</text>
+  </g>
+</svg>

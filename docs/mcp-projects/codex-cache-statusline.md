@@ -19,11 +19,15 @@ codex mcp get cache-stats
 
 ## Codex 原生状态栏
 
-开启实验功能并启动新会话：
+![实验功能开关。--enable 仅本次启动生效，features enable 写入 config.toml，后续启动读取。](../../site/public/diagrams/mcp-projects/codex-statusline-feature.svg)
+
+在交互终端临时开启。
 
 ```sh
 codex --enable tui_extensions_statusline
 ```
+
+要在后续启动时也启用，运行 `codex features enable tui_extensions_statusline`，之后直接运行 `codex`。[Codex CLI 参考](https://learn.chatgpt.com/docs/cli/reference)
 
 打开 `/statusline` → **Choose a status line provider** → **输入缓存命中率**，按 `Esc` 回到会话。提供方替换默认状态栏，不是追加一项。选择 **Default status line** 可恢复。
 
@@ -36,6 +40,8 @@ codex --enable tui_extensions_statusline
 
 - Codex 通过 `tools/list` 发现入口，再通过 `resources/read` 传入线程快照；[服务端](../../examples/mcp/codex-cache-statusline/src/cache-stats-stdio.ts)从 `thread.usage.total` 取两项用量，返回 JSON 字符串。刷新不调用模型。
 - 快照还可含工作目录、线程名等元数据，只注册可信服务。本例不保存快照、不读取会话记录，也不联网。
+- `/mcp` 显示 `unknown (1 tool)` 时，`unknown` 指当前会话的连接状态暂缺，`1 tool` 是工具清单的数量。[状态显示逻辑](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/tui/src/history_cell/mcp.rs#L668-L707)
+- `stdin is not a terminal` 表示标准输入没有接到终端。在交互式 shell 提示符直接运行启动命令。
 - 看不到提供方时检查功能开关、启动路径及 Codex 配置目录。渲染失败可按 `F2` 看警告；修复后重新选择提供方。
 
 `0.171.0` 源码：[状态栏模板](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/skills/src/assets/samples/create-statusline/SKILL.md) · [用量结构](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/tui/src/chatwidget/statusline_state/usage.rs)

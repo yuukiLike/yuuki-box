@@ -54,21 +54,24 @@ codex mcp add yuuki-continue -- \
 
 ## 接入 Pi
 
-按上文安装并编译后，在仓库根目录运行。
+按上文安装并编译后，用启动脚本的绝对路径注册。以下以 `~/codex/yuuki-box` 为例，按实际克隆位置替换仓库路径。
 
 ```bash
 pi mcp add yuuki-continue -- \
-  "$(command -v node)" "$PWD/examples/mcp/codex-records/dist/server.js"
+  "$(command -v node)" \
+  "$HOME/codex/yuuki-box/examples/mcp/codex-records/dist/server.js"
 ```
 
 <details class="command-notes" id="pi-mcp-add-command">
 <summary>命令解析</summary>
 
-`yuuki-continue` 是 Pi 中的服务名。`--` 结束注册选项，后面是 `$(command -v node)` 找到的 Node 路径和以当前目录 `$PWD` 开头的脚本路径。
+`--` 后依次是 `$(command -v node)` 找到的 Node 路径和启动脚本的绝对路径。Pi 将这两个路径保存到 `~/.pi/agent/mcp.json`，从其他项目打开 Pi 时也会使用这条注册。
 
 </details>
 
-从仓库根目录打开的 Pi 会话也可以在命令前加 `!` 执行。在会话中输入 `/reload`，再用 `/mcp` 检查 `yuuki-continue`。两个 Host 使用同一目录和 `project` 时，可以[取回同一条记录](#保存与取回)。[Pi 的 `!` 用法](https://docs.pi.dev/latest/usage#run-a-terminal-command)
+在 Pi 会话中也可以在命令前加 `!` 执行。注册后输入 `/reload`，再用 `/mcp` 确认 `yuuki-continue` 已连接。两个 Host 使用同一记录目录和 `project` 时，可以[取回同一条记录](#保存与取回)。[Pi 的 `!` 用法](https://docs.pi.dev/latest/usage#run-a-terminal-command)
+
+若 `/mcp` 显示 `MCP connection closed`，运行 `pi mcp list` 查看启动错误。若 Node 找不到 `dist/server.js`，核对编译产物的绝对路径，再重跑注册命令覆盖同名配置。[Pi MCP 排查说明](https://docs.pi.dev/latest/mcp#diagnose-connection-problems)
 
 <div class="heading-alias" id="先看-mcp-全景" aria-hidden="true"></div>
 
