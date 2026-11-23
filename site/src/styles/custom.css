@@ -325,6 +325,31 @@ h1#_top { font-weight: 650; line-height: 1.45; text-wrap: balance; }
   color: var(--disclosure-color);
 }
 .sl-markdown-content details > :last-child { margin-bottom: 0; }
+.sl-markdown-content details.command-notes {
+  width: fit-content;
+  max-width: 100%;
+  margin-block-start: .375rem;
+  padding: 0;
+  border: 0;
+  color: var(--sl-color-gray-2);
+  font-size: var(--sl-text-xs);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  scroll-margin-top: calc(var(--sl-nav-height) + .5rem);
+}
+.sl-markdown-content .command-notes > summary {
+  width: fit-content;
+  padding: .125rem .25rem;
+  font-size: inherit;
+  line-height: inherit;
+}
+.sl-markdown-content .command-notes > summary::before {
+  --sl-details-marker-size: .8rem;
+  margin-inline-end: .125rem;
+}
+.sl-markdown-content .command-notes[open] > summary { margin-bottom: .25rem; }
+.sl-markdown-content .command-notes > p { margin-top: 0; }
+.sl-markdown-content .command-notes code { padding-inline: .25em; }
 .pagination-links a { border-color: var(--yuuki-border); border-radius: .7rem; box-shadow: none; }
 .pagination-links a:hover { background: var(--yuuki-panel); border-color: var(--sl-color-accent); }
 footer .meta:empty { display: none; }

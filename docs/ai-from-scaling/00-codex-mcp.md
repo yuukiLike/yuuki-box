@@ -43,6 +43,13 @@ codex mcp add yuuki-continue -- \
   "$PWD/examples/mcp/codex-records/dist/server.js"
 ```
 
+<details class="command-notes" id="mcp-add-command">
+<summary>命令解析</summary>
+
+`yuuki-continue` 是服务名。`--` 结束注册选项，后面是启动命令和参数。`$(command -v node)` 找到 Node，脚本的绝对路径以当前目录 `$PWD` 开头。
+
+</details>
+
 `codex mcp get yuuki-continue` 可核对写入的启动配置。重开 Codex CLI 后，在 `/mcp` 确认服务可用，再[保存与取回](#保存与取回)。[Codex CLI 接入说明](https://learn.chatgpt.com/docs/extend/mcp?surface=cli#configure-with-the-cli)
 
 ## 接入 Pi
@@ -54,7 +61,7 @@ pi mcp add yuuki-continue -- \
   "$(command -v node)" "$PWD/examples/mcp/codex-records/dist/server.js"
 ```
 
-从仓库根目录打开的 Pi 会话也可以在命令前加 `!` 执行。在会话中输入 `/reload`，再用 `/mcp` 检查 `yuuki-continue`。两个 Host 使用同一目录和 `project` 时，可以[取回同一条记录](#保存与取回)。[Pi 的 `!` 用法](https://docs.pi.dev/latest/usage#run-a-terminal-command)
+从仓库根目录打开的 Pi 会话也可以在命令前加 `!` 执行。在会话中输入 `/reload`，再用 `/mcp` 检查 `yuuki-continue`。两个 Host 使用同一目录和 `project` 时，可以[取回同一条记录](#保存与取回)。[命令解析](#mcp-add-command) · [Pi 的 `!` 用法](https://docs.pi.dev/latest/usage#run-a-terminal-command)
 
 <div class="heading-alias" id="先看-mcp-全景" aria-hidden="true"></div>
 
