@@ -1,12 +1,11 @@
 ---
 import Search from '@astrojs/starlight/components/Search.astro';
 import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
-import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
 import MobileTableOfContents from '@astrojs/starlight/components/MobileTableOfContents.astro';
 import DisplayMode from './DisplayMode.astro';
+import ReadingSkinSelect from './ReadingSkinSelect.astro';
 import ReadingStatus from './ReadingStatus.astro';
 import LearningGuide from './LearningGuide.astro';
-import { navigationMetadata } from '../lib/navigation.mjs';
 import type { StarlightRouteData } from '@astrojs/starlight/route-data';
 
 const { entry, sidebar, siteTitleHref, toc } = Astro.locals.starlightRoute;
@@ -19,10 +18,9 @@ function isCurrent(item: StarlightRouteData['sidebar'][number]): boolean {
 const sections = sidebar.filter((item) => item.type === 'group');
 const sectionIndex = sections.findIndex(isCurrent);
 const section = sections[sectionIndex];
-const sectionMetadata = section ? navigationMetadata(section) : undefined;
 ---
 
-<div class:list={['content-tools', { 'with-page-menu': Boolean(toc) }]} data-topic={sectionMetadata?.color}>
+<div class:list={['content-tools', { 'with-page-menu': Boolean(toc) }]}>
   <div class="content-brand">
     <DisplayMode control="directory" />
     <a class="site-signature" href={siteTitleHref} aria-label="Yuuki 学习手记，返回文档目录" aria-current={isDirectory ? 'page' : undefined}>
@@ -37,7 +35,7 @@ const sectionMetadata = section ? navigationMetadata(section) : undefined;
   </div>
   <div class="content-path">
     {section &&
-      <a class="current-section" data-topic={sectionMetadata?.color} href={`${siteTitleHref}#directory-${sectionIndex + 1}`} title={section.label}>{section.label}</a>
+      <a class="current-section" href={`${siteTitleHref}#directory-${sectionIndex + 1}`} title={section.label}>{section.label}</a>
     }
   </div>
   <div class="content-actions">
@@ -49,7 +47,7 @@ const sectionMetadata = section ? navigationMetadata(section) : undefined;
   {toc && <div class="content-page-menu"><MobileTableOfContents /></div>}
   <div class="content-preferences">
     <SocialIcons />
-    <ThemeSelect />
+    <ReadingSkinSelect inToolbar />
   </div>
 </div>
 
@@ -123,7 +121,8 @@ const sectionMetadata = section ? navigationMetadata(section) : undefined;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .content-preferences { display: none; }
+  .content-preferences { display: flex; align-items: center; gap: 1rem; flex-shrink: 0; }
+  .content-preferences :global(a) { display: none; }
   .content-page-menu :global(nav) {
     position: relative;
     inset: auto;
@@ -160,7 +159,7 @@ const sectionMetadata = section ? navigationMetadata(section) : undefined;
       padding-inline: .75rem .5rem;
       font-size: .8125rem;
     }
-    .content-preferences { display: flex; align-items: center; gap: 1rem; font-size: .8rem; }
+    .content-preferences :global(a) { display: flex; }
   }
   @media (min-width: 72rem) {
     .content-tools, .with-page-menu {
@@ -176,7 +175,14 @@ const sectionMetadata = section ? navigationMetadata(section) : undefined;
   @media (max-width: 71.999rem) {
     .content-actions :global(.display-mode-toggle span) { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
   }
-  @media (max-width: 23.5rem) {
+  @media (max-width: 24rem) {
     .site-caption { display: none; }
+  }
+  @media (max-width: 27rem) {
+    .content-tools, .content-actions { gap: .15rem; }
+    .content-actions { flex-shrink: 0; }
+    .content-actions :global(.display-mode-toggle) { width: 2rem; padding-inline: 0; }
+    .content-actions :global(.reading-account summary) { padding-inline: 0; }
+    .content-page-menu :global(.toggle) { gap: .15rem; padding-inline: .3rem; }
   }
 </style>

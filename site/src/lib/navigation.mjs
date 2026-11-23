@@ -21,7 +21,7 @@ const topic = (text, slug) => {
 /** @param {string} [sidebarLabel] @returns {NavigationItem} */
 const page = (slug, label, tags, sidebarLabel) => ({ slug, label, tags, sidebarLabel });
 
-// 首页、侧栏与阅读页共用主题信息。标签链接在章节收起时仍能直达具体内容。
+// 首页、侧栏与阅读页共用导航。展开首页的专题后可用链接直达具体内容。
 /** @type {NavigationItem[]} */
 export const navigation = [
   { label: '文档目录', link: '/', color: 'sky', tags: [] },
@@ -397,8 +397,6 @@ export const navigation = [
   },
 ];
 
-export const tagText = (tag) => typeof tag === 'string' ? tag : tag.text;
-
 export function starlightSidebar(items = navigation, inheritedColor = 'sky') {
   return items.map(({ tags, description, sidebarLabel, color = inheritedColor, ...item }) => {
     // Starlight 会自动展开当前页的祖先分组，其余分组默认收起。
@@ -408,8 +406,11 @@ export function starlightSidebar(items = navigation, inheritedColor = 'sky') {
   });
 }
 
+/** @type {Map<string, NavigationItem>} */
 const pages = new Map();
+/** @type {Map<string, NavigationItem>} */
 const groups = new Map();
+/** @type {{ prefix: string, metadata: NavigationItem }[]} */
 const directories = [];
 const routeId = (path) => decodeURIComponent(path.split(/[?#]/)[0]).replace(/^\/+|\/+$/g, '');
 

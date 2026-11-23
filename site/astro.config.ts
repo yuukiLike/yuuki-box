@@ -28,6 +28,8 @@ export default defineConfig({
       customCss: ['./src/styles/custom.css'],
       components: {
         Header: './src/components/ContentHeader.astro',
+        ThemeProvider: './src/components/ReadingSkinProvider.astro',
+        ThemeSelect: './src/components/ReadingSkinSelect.astro',
         PageTitle: './src/components/PageTitle.astro',
         Footer: './src/components/ReadingFooter.astro',
         TwoColumnContent: './src/components/ReadingFrame.astro',

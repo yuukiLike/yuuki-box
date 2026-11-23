@@ -1,0 +1,63 @@
+<script is:inline>
+  // Apply the saved skin in the head before the page is painted.
+  (() => {
+    const key = 'starlight-theme';
+    const root = document.documentElement;
+    const selector = 'input[data-reading-skin-option]';
+
+    function parseSkin(value) {
+      return value === 'light' || value === 'dark' || value === 'warm' ? value : 'classic';
+    }
+
+    function loadSkin() {
+      try {
+        return parseSkin(localStorage.getItem(key));
+      } catch {
+        return 'classic';
+      }
+    }
+
+    let skin = loadSkin();
+
+    function applySkin() {
+      root.dataset.theme = skin === 'dark' ? 'dark' : 'light';
+      root.dataset.readingSkin = skin;
+    }
+
+    function updatePicker() {
+      const picker = document.querySelector('[data-reading-skin-control]');
+      if (!picker) return;
+      picker.querySelectorAll(selector).forEach((option) => {
+        option.checked = option.value === skin;
+      });
+      picker.hidden = false;
+    }
+
+    function restoreSkin() {
+      skin = loadSkin();
+      applySkin();
+      updatePicker();
+    }
+
+    applySkin();
+    document.addEventListener('DOMContentLoaded', updatePicker, { once: true });
+    document.addEventListener('change', (event) => {
+      const option = event.target;
+      if (!(option instanceof HTMLInputElement) || !option.matches(selector) || !option.checked) return;
+
+      skin = parseSkin(option.value);
+      applySkin();
+      try {
+        localStorage.setItem(key, skin);
+      } catch {
+        // The selection still applies on this page when storage is unavailable.
+      }
+    });
+    window.addEventListener('storage', (event) => {
+      if (event.key === key || event.key === null) restoreSkin();
+    });
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) restoreSkin();
+    });
+  })();
+</script>

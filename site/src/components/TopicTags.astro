@@ -1,19 +1,18 @@
 ---
-import { tagText } from '../lib/navigation.mjs';
+import type { TopicTag } from '../lib/navigation.mjs';
 
 interface Props {
-  tags: (string | { text: string; href: string })[];
-  color: string;
-  linked?: boolean;
+  tags: TopicTag[];
+  color?: string;
 }
 
-const { tags, color, linked = false } = Astro.props;
+const { tags, color } = Astro.props;
 ---
 
 {tags.length > 0 && <span class="topic-tags" data-topic={color}>
-  {tags.map((tag) => linked && typeof tag !== 'string' ? (
-    <a class="topic-tag" href={tag.href}>{tag.text}</a>
+  {tags.map((tag) => typeof tag === 'string' ? (
+    <span class="topic-tag">{tag}</span>
   ) : (
-    <span class="topic-tag">{tagText(tag)}</span>
+    <a class="topic-tag" href={tag.href}>{tag.text}</a>
   ))}
 </span>}

@@ -1,15 +1,14 @@
 ---
 interface Props {
-  footer?: boolean;
   control?: 'progress' | 'sync';
 }
 
-const { footer = false, control = 'progress' } = Astro.props;
+const { control = 'progress' } = Astro.props;
 const { entry } = Astro.locals.starlightRoute;
 const isReadingPage = !['', 'index', '404'].includes(entry.id) && Astro.response.status !== 404;
 ---
 
-{control === 'progress' && isReadingPage && <div class:list={['reading-status', { 'reading-status-footer': footer }]} data-reading-status hidden data-pagefind-ignore>
+{control === 'progress' && isReadingPage && <div class="reading-status" data-reading-status hidden data-pagefind-ignore>
   <span class="reading-progress" data-reading-progress role="progressbar" aria-label="正文浏览进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
     <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
       <circle class="reading-track" cx="10" cy="10" r="8" />
@@ -18,7 +17,7 @@ const isReadingPage = !['', 'index', '404'].includes(entry.id) && Astro.response
     </svg>
     <span data-reading-label>未阅读</span>
   </span>
-  {footer && <span class="reading-storage-note">浏览进度自动保存在当前浏览器</span>}
+  <span class="reading-storage-note">浏览进度自动保存在当前浏览器</span>
   <span class="reading-storage-error" data-reading-error role="status" hidden></span>
 </div>}
 
@@ -260,9 +259,8 @@ const isReadingPage = !['', 'index', '404'].includes(entry.id) && Astro.response
 </script>
 
 <style>
-  .reading-status { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .75rem; }
+  .reading-status { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .75rem; margin-block: 2rem 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--yuuki-border); }
   .reading-status[hidden], .reading-status [hidden] { display: none; }
-  .reading-status-footer { margin-block: 2rem 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--yuuki-border); }
   .reading-account { position: relative; flex-shrink: 0; margin: 0; font-size: .75rem; }
   .reading-account summary { display: flex; align-items: center; justify-content: center; gap: .35rem; min-width: 2rem; min-height: 2rem; padding: .3rem .5rem; border: 1px solid transparent; border-radius: .5rem; cursor: pointer; color: var(--sl-color-gray-2); white-space: nowrap; list-style: none; }
   .reading-account summary::-webkit-details-marker { display: none; }
@@ -295,15 +293,8 @@ const isReadingPage = !['', 'index', '404'].includes(entry.id) && Astro.response
   .reading-progress[data-reading-state='started'] { color: var(--topic-sky); }
   .reading-progress[data-reading-state='complete'] {
     color: var(--topic-emerald);
-    border-color: color-mix(in srgb, var(--topic-emerald-tint) 40%, transparent);
-    background: color-mix(in srgb, var(--topic-emerald-tint) 10%, var(--sl-color-bg));
-  }
-  .reading-status:not(.reading-status-footer) .reading-progress {
-    min-height: 1.5rem;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
+    border-color: color-mix(in srgb, var(--topic-emerald) 30%, var(--sl-color-bg));
+    background: color-mix(in srgb, var(--topic-emerald) 9%, var(--sl-color-bg));
   }
   .reading-track { opacity: .25; }
   .reading-ring { stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--reading-progress, 0)); transform: rotate(-90deg); transform-origin: center; }
