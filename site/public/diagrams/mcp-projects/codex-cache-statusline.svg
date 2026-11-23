@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="2170" viewBox="0 0 496 1736" role="img" aria-labelledby="title desc">
+  <title id="title">Codex 缓存状态栏的数据流与字段来源</title>
+  <desc id="desc">MCP 工具元数据声明资源 URI。TUI 保存选择，每次读取时组装线程快照，经 App Server 发给 MCP 的 resources/read。资源回调从请求的 _meta 取出快照并传给 renderFooter。Codex 把 Responses API 的总输入和缓存读取计数映射到 Hook，Hook 按线程写入采样 JSON。renderFooter 用 thread.id 读取对应文件，计算 CH，并按快照中的选择拼成 UI 树。回调封装结果，经 App Server 转回 TUI 校验、渲染和轮询。图末列出十项显示及其来源。</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #20344a; }
+    .code { font-family: ui-monospace, Menlo, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace; }
+    .heading { font-size: 18px; font-weight: 650; }
+    .body { font-size: 16px; }
+    .value { font-size: 17px; font-weight: 650; fill: #17487c; }
+    .field, .source { font-size: 15px; }
+    .field, .hint { fill: #43596f; }
+    .hint, .group { font-size: 15px; }
+    .group { font-weight: 650; }
+    .inverse { fill: #fff; }
+    .blue { fill: #17487c; }
+    .gold { fill: #744915; }
+    .green { fill: #1e634d; }
+    .tui { fill: #f0f5fc; stroke: #d7e0ec; }
+    .mcp { fill: #eaf6ef; stroke: #d1e7db; }
+    .hook { fill: #fdf5e7; stroke: #efe1c8; }
+    .rule { stroke: #d7e0ec; fill: none; }
+    .connector { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .request { stroke: #6184ae; }
+    .file { stroke: #b18448; }
+    .response { stroke: #4d816d; }
+  </style>
+
+  <rect x=".5" y=".5" width="495" height="1735" rx="18" fill="#fff" stroke="#d7e0ec"/>
+
+  <!-- Discovery reads the tool descriptor. -->
+  <rect x="16" y="16" width="456" height="104" rx="11" class="mcp"/>
+  <text x="30" y="41" class="heading green">cache-stats MCP</text>
+  <text x="458" y="41" text-anchor="end" class="hint green"><tspan class="code">tools/list</tspan> 响应</text>
+  <text x="30" y="64" class="code source">registerTool("get_cache_stats")</text>
+  <text x="30" y="85" class="code source">_meta["openai/ui"].entrypoints · statusline</text>
+  <text x="30" y="106" class="code source">resourceUri = ui://codex-cache-statusline/footer</text>
+  <path d="M244 120v18m-4-4 4 4 4-4" class="connector response"/>
+  <text x="258" y="136" class="hint green">经 App Server 返回工具清单</text>
+
+  <rect x="16" y="142" width="456" height="164" rx="11" class="tui"/>
+  <text x="30" y="166" class="heading blue">Codex TUI · 选择与快照</text>
+  <text x="30" y="188" class="code source">tui_extensions_statusline → /statusline</text>
+  <text x="30" y="209" class="code source">tui.status_line_provider ← server, tool</text>
+  <path d="M30 219h428" class="rule"/>
+  <text x="30" y="240" class="code source">tui.status_line → config.statusline_items</text>
+  <text x="30" y="260" class="code source">thread: id, model, usage, permissions, agent</text>
+  <text x="30" y="284" class="source">请求 <tspan class="code">_meta["com.openai/codex-statusline-state"]</tspan></text>
+
+  <!-- Codex reads the resource independently of the model-response hook. -->
+  <path d="M128 306v24m-4-4 4 4 4-4" class="connector request"/>
+  <text x="142" y="325" class="code hint blue">mcpServer/resource/read</text>
+
+  <rect x="16" y="334" width="224" height="109" rx="11" class="tui"/>
+  <text x="30" y="359" class="heading blue">Codex App Server</text>
+  <text x="30" y="380" class="code source">threadId, server</text>
+  <text x="30" y="400" class="source">选定线程的 MCP 客户端</text>
+  <text x="30" y="421" class="source">转发 <tspan class="code">uri</tspan> 与 <tspan class="code">_meta</tspan></text>
+
+  <rect x="248" y="334" width="224" height="109" rx="11" class="hook"/>
+  <text x="262" y="357" class="heading gold">Responses API</text>
+  <text x="458" y="357" text-anchor="end" class="code hint gold">usage</text>
+  <path d="M265 368v26m0-19h6m-6 19h6m6 5v33m0-19h6m-6 19h6" fill="none" stroke="#c8a774"/>
+  <text x="276" y="378" class="code source">input_tokens</text>
+  <text x="276" y="397" class="code source">input_tokens_details</text>
+  <text x="288" y="416" class="code source">cached_tokens</text>
+  <text x="288" y="435" class="code source">cache_write_tokens</text>
+
+  <path d="M128 443v19m-4-4 4 4 4-4" class="connector request"/>
+  <text x="142" y="459" class="code hint blue">resources/read</text>
+  <path d="M360 443v19m-4-4 4 4 4-4" class="connector file"/>
+  <text x="374" y="459" class="hint gold">Codex 映射</text>
+
+  <rect x="16" y="466" width="224" height="119" rx="11" class="mcp"/>
+  <text x="30" y="491" class="heading green">cache-stats MCP</text>
+  <text x="30" y="512" class="source">SDK 按资源 URI 路由</text>
+  <text x="30" y="532" class="source"><tspan class="code">registerResource</tspan> 回调</text>
+  <text x="30" y="553" class="code source">mcpReq._meta</text>
+  <text x="30" y="573" class="source"><tspan class="code">?.[snapshotKey]</tspan> → 快照</text>
+
+  <rect x="248" y="466" width="224" height="119" rx="11" class="hook"/>
+  <text x="262" y="491" class="heading gold">Hook · 仅采样</text>
+  <text x="458" y="491" text-anchor="end" class="code hint gold">stdin</text>
+  <text x="262" y="512" class="code source">PostModelRequest</text>
+  <text x="262" y="532" class="code source">thread_id, token_usage</text>
+  <text x="262" y="553" class="source">记录输入和缓存读写</text>
+  <text x="262" y="573" class="source">用量缺失或无效 → <tspan class="code">null</tspan></text>
+
+  <path d="M360 585v11m-4-4 4 4 4-4" class="connector file"/>
+  <text x="374" y="596" class="hint gold">写入</text>
+  <rect x="248" y="600" width="224" height="69" rx="11" class="hook"/>
+  <text x="262" y="622" class="heading gold">线程采样文件</text>
+  <text x="458" y="622" text-anchor="end" class="code hint gold">~/.codex/</text>
+  <text x="262" y="642" class="code source">cache-statusline/</text>
+  <text x="262" y="661" class="code source">&lt;thread_id&gt;.json</text>
+
+  <path d="M128 585v97m-4-4 4 4 4-4" class="connector request"/>
+  <text x="142" y="649" class="hint blue">快照 <tspan class="code">state</tspan></text>
+  <path d="M360 669v13m-4-4 4 4 4-4" class="connector file"/>
+  <text x="374" y="681" class="hint gold">读取</text>
+
+  <!-- Only the snapshot is passed to renderFooter. It reads the sample file by thread ID. -->
+  <rect x="16" y="686" width="456" height="181" rx="11" class="mcp"/>
+  <text x="30" y="710" class="heading green">cache-stats MCP</text>
+  <text x="458" y="710" text-anchor="end" class="code body green">renderFooter(state)</text>
+  <text x="30" y="731" class="source">校验快照 · <tspan class="code">thread.id</tspan> 匹配 <tspan class="code">&lt;thread_id&gt;.json</tspan></text>
+  <text x="30" y="751" class="source"><tspan class="code">config.statusline_items</tspan> → 选项与顺序</text>
+  <text x="30" y="771" class="source"><tspan class="code">thread</tspan> → 模型、上下文、累计量、权限、状态</text>
+  <text x="30" y="791" class="source"><tspan class="code">CH</tspan> ← 有效采样 · 采样或累计有缓存读写</text>
+  <text x="30" y="811" class="source">速度（已选且有值）→ <tspan class="code">CH</tspan> → 其余有值选项</text>
+  <path d="M30 822h428" class="rule"/>
+  <text x="30" y="841" class="source">回调封装 <tspan class="code">contents[0]</tspan> · 原 URI · <tspan class="code">application/json</tspan></text>
+  <text x="30" y="861" class="code source">text = JSON.stringify(footer)</text>
+
+  <path d="M244 867v18m-4-4 4 4 4-4" class="connector response"/>
+  <text x="258" y="884" class="hint green">经 App Server 转回</text>
+
+  <rect x="16" y="889" width="456" height="87" rx="11" class="tui"/>
+  <text x="30" y="913" class="heading blue">Codex TUI · 校验与渲染</text>
+  <text x="30" y="933" class="source">校验 URI、MIME 与 UI 树</text>
+  <text x="30" y="952" class="source">成功 → 渲染 · 等 1 秒再读</text>
+  <text x="30" y="971" class="source">错误或 1 秒超时 → 停读 · <tspan class="code">/statusline</tspan> 重选</text>
+  <path d="M472 944h12V259h-8m4-4-4 4 4 4" class="connector request"/>
+  <path d="M244 976v22m-4-4 4 4 4-4" class="connector request"/>
+
+  <g id="footer-fields" transform="translate(0 536)">
+    <rect x="16" y="466" width="464" height="718" rx="11" fill="#fff" stroke="#d7e0ec"/>
+    <path d="M27 466h442a11 11 0 0 1 11 11v25H16v-25a11 11 0 0 1 11-11Z" fill="#233b56"/>
+    <text x="30" y="490" class="body inverse">自定义状态栏</text>
+    <text x="236" y="490" class="body inverse">来源与计算</text>
+
+    <rect x="17" y="570" width="462" height="74" fill="#fdf5e7"/>
+    <rect x="17" y="744" width="462" height="29" fill="#f0f5fc"/>
+    <rect x="17" y="873" width="462" height="29" fill="#f0f5fc"/>
+    <path class="rule" d="M222 502v682 M17 570h462 M17 644h462 M17 744h462 M17 773h462 M17 823h462 M17 873h462 M17 902h462 M17 972h462 M17 1022h462 M17 1072h462 M17 1126h462"/>
+
+    <g>
+      <text x="30" y="531" class="code value blue">Ultrafast</text>
+      <text x="30" y="554" class="code field">fast-mode</text>
+      <text x="236" y="523" class="code hint">thread.model</text>
+      <text x="236" y="544" class="code source">service_tier_display_name</text>
+      <text x="236" y="563" class="hint">缺省时映射 <tspan class="code">service_tier</tspan></text>
+    </g>
+
+    <g>
+      <text x="30" y="601" class="code value gold">CH93.9%</text>
+      <text x="30" y="624" class="field gold">固定显示</text>
+      <text x="236" y="591" class="hint gold">Hook · 最近采样</text>
+      <text x="236" y="613" class="code source">cached_input_tokens</text>
+      <text x="236" y="633" class="code source">÷ input_tokens</text>
+    </g>
+
+    <g>
+      <text x="30" y="683" class="code value blue">GPT-6.2-Sol max</text>
+      <text x="30" y="707" class="code field">model-with-reasoning</text>
+      <text x="236" y="666" class="code hint">thread.model</text>
+      <text x="236" y="688" class="code source">display_name</text>
+      <text x="236" y="708" class="code source">+ reasoning_level</text>
+      <text x="236" y="730" class="hint">未选 <tspan class="code">fast-mode</tspan> 时附非默认档名</text>
+    </g>
+
+    <text x="30" y="764" class="group blue">上下文</text>
+    <text x="236" y="764" class="code group blue">thread.usage.context</text>
+    <g>
+      <text x="30" y="796" class="code value blue">Context 16% used</text>
+      <text x="30" y="814" class="code field">context-used</text>
+      <text x="236" y="803" class="code source">used_percentage</text>
+      <text x="30" y="846" class="code value blue">Context 84% left</text>
+      <text x="30" y="864" class="code field">context-remaining</text>
+      <text x="236" y="853" class="code source">100 − used_percentage</text>
+    </g>
+
+    <text x="30" y="893" class="group blue">累计 token</text>
+    <text x="236" y="893" class="code group blue">thread.usage.total</text>
+    <g>
+      <text x="30" y="932" class="code value blue">792.4K used</text>
+      <text x="30" y="953" class="code field">used-tokens</text>
+      <text x="236" y="923" class="code source">total_input_tokens</text>
+      <text x="236" y="943" class="code source">− cache_read_input_tokens</text>
+      <text x="236" y="963" class="code source">+ output_tokens</text>
+      <text x="30" y="995" class="code value blue">48.7M in</text>
+      <text x="30" y="1013" class="code field">total-input-tokens</text>
+      <text x="236" y="1002" class="code source">total_input_tokens</text>
+      <text x="30" y="1045" class="code value blue">218.8K out</text>
+      <text x="30" y="1063" class="code field">total-output-tokens</text>
+      <text x="236" y="1052" class="code source">output_tokens</text>
+    </g>
+
+    <g>
+      <text x="30" y="1096" class="code value blue">Default</text>
+      <text x="30" y="1116" class="code field">permissions</text>
+      <text x="236" y="1095" class="code hint">thread.permissions</text>
+      <text x="236" y="1116" class="code source">display_name</text>
+      <text x="30" y="1151" class="code value blue">Ready</text>
+      <text x="30" y="1172" class="code field">run-state</text>
+      <text x="236" y="1150" class="code source">thread.agent.state</text>
+      <text x="236" y="1172" class="hint">首字母大写</text>
+    </g>
+  </g>
+</svg>

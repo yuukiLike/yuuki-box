@@ -1,4 +1,8 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { Client } from '@modelcontextprotocol/client';
@@ -6,32 +10,60 @@ import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
 
 const footerUri = 'ui://codex-cache-statusline/footer';
 const snapshotKey = 'com.openai/codex-statusline-state';
+const threadId = '460dc661-d839-48ce-a8ba-8cc729524608';
+const otherThreadId = 'f01492e5-b78d-4d31-931d-b202b79c218a';
 
-async function withCacheClient(run: (client: Client) => Promise<void>) {
+async function withCacheClient(run: (client: Client, stateDir: string) => Promise<void>) {
+  const stateDir = await mkdtemp(join(tmpdir(), 'codex-cache-statusline-'));
   const client = new Client({ name: 'cache-statusline-test', version: '1.0.0' });
   const transport = new StdioClientTransport({
     command: process.execPath,
     args: [fileURLToPath(new URL('../src/cache-stats-stdio.js', import.meta.url))],
+    env: { CODEX_CACHE_STATUSLINE_STATE_DIR: stateDir },
   });
   try {
     await client.connect(transport);
-    await run(client);
+    await run(client, stateDir);
   } finally {
     await client.close();
+    await rm(stateDir, { recursive: true, force: true });
   }
 }
 
-function snapshot(input: unknown, cached: unknown) {
+function snapshot(input: number, cached: number, id = threadId) {
   const total = {
     total_input_tokens: input,
     cache_read_input_tokens: cached,
-    cache_write_input_tokens: 30,
+    cache_write_input_tokens: 0,
     output_tokens: 20,
   };
-  return { thread: { usage: { total } } };
+  return { thread: { id, usage: { total } } };
 }
 
-test('状态栏可被发现；按请求携带的会话累计用量生成文本', async () => {
+function recordModelRequest(stateDir: string, usage: unknown, id = threadId, kind = 'sampling') {
+  execFileSync(process.execPath, [fileURLToPath(new URL('../src/latest-model-usage.js', import.meta.url))], {
+    env: { CODEX_CACHE_STATUSLINE_STATE_DIR: stateDir },
+    input: JSON.stringify({ hook_event_name: 'PostModelRequest', kind, thread_id: id, token_usage: usage }),
+  });
+}
+
+function textNode(label: string, color = 'status-usage') {
+  return { type: 'text', props: { color }, children: [label] };
+}
+
+async function assertCacheLine(client: Client, state: unknown, label: string) {
+  const result = await client.readResource({
+    uri: footerUri,
+    ...(state === undefined ? {} : { _meta: { [snapshotKey]: state } }),
+  });
+  assert.deepEqual(result.contents, [{
+    uri: footerUri,
+    mimeType: 'application/json',
+    text: JSON.stringify(textNode(label)),
+  }]);
+}
+
+test('状态栏可被发现，缺少单次用量时显示占位符', async () => {
   await withCacheClient(async (client) => {
     const { tools } = await client.listTools();
     assert.deepEqual(tools.map(tool => tool.name), ['get_cache_stats']);
@@ -41,24 +73,87 @@ test('状态栏可被发现；按请求携带的会话累计用量生成文本',
     const { resources } = await client.listResources();
     assert.deepEqual(resources.map(({ uri }) => uri), [footerUri]);
 
-    for (const [state, label] of [
-      [snapshot(1000, 950), 'Cache 95.0%'],
-      [snapshot(100, 0), 'Cache 0.0%'],
-      [undefined, 'Cache —'],
-      [{ thread: { usage: { context: {} } } }, 'Cache —'],
-      [snapshot(0, 0), 'Cache —'],
-      [snapshot(100, undefined), 'Cache —'],
-      [snapshot(100, 101), 'Cache —'],
-      [snapshot(100, -1), 'Cache —'],
+    await assertCacheLine(client, undefined, 'CH —');
+    await assertCacheLine(client, snapshot(1000, 950), 'CH —');
+  });
+});
+
+test('CH 使用对应线程最近一次采样请求，按包括缓存写入的总输入计算', async () => {
+  await withCacheClient(async (client, stateDir) => {
+    recordModelRequest(stateDir, { input_tokens: 1000, cached_input_tokens: 0 });
+    await assertCacheLine(client, snapshot(1000, 0), 'CH —');
+
+    const cumulative = snapshot(100000, 75950);
+    recordModelRequest(stateDir, { input_tokens: 11375, cached_input_tokens: 10866, cache_write_input_tokens: 200 });
+    await assertCacheLine(client, cumulative, 'CH95.5%');
+
+    recordModelRequest(stateDir, { input_tokens: 1000, cached_input_tokens: 500 }, otherThreadId);
+    recordModelRequest(stateDir, { input_tokens: 1000, cached_input_tokens: 20 }, threadId, 'compaction');
+    await assertCacheLine(client, cumulative, 'CH95.5%');
+    await assertCacheLine(client, snapshot(1000, 500, otherThreadId), 'CH50.0%');
+
+    recordModelRequest(stateDir, { input_tokens: 1000, cached_input_tokens: 0 });
+    await assertCacheLine(client, cumulative, 'CH0.0%');
+
+    for (const usage of [null, { input_tokens: 0, cached_input_tokens: 0 }, {
+      input_tokens: 1000, cached_input_tokens: 950, cache_write_input_tokens: 100,
+    }]) {
+      recordModelRequest(stateDir, usage);
+      await assertCacheLine(client, cumulative, 'CH —');
+    }
+  });
+});
+
+test('状态栏优先显示当前速度和 CH，并按原生配色和已选顺序渲染字段', async () => {
+  await withCacheClient(async (client, stateDir) => {
+    const config = { statusline_items: [
+      'model-with-reasoning', 'context-used', 'context-remaining', 'used-tokens',
+      'total-input-tokens', 'total-output-tokens', 'permissions', 'fast-mode', 'run-state',
+    ] };
+    const { thread: { usage } } = snapshot(1000, 950);
+    const model = {
+      display_name: 'GPT-6.2-Sol',
+      reasoning_level: 'max',
+      service_tier: 'ultrafast',
+      service_tier_display_name: 'Ultrafast',
+    };
+    const thread = {
+      id: threadId,
+      model,
+      usage: { ...usage, context: { used_percentage: 28 } },
+      permissions: { display_name: 'Default' },
+      agent: { state: 'ready' },
+    };
+    recordModelRequest(stateDir, { input_tokens: 1000, cached_input_tokens: 950 });
+    for (const [state, children] of [
+      [{ config, thread }, [
+        textNode('Ultrafast', 'status-mode'),
+        textNode('CH95.0%'),
+        textNode('GPT-6.2-Sol max', 'status-model'),
+        textNode('Context 28% used'), textNode('Context 72% left'),
+        textNode('70 used'), textNode('1K in'), textNode('20 out'),
+        textNode('Default', 'status-mode'),
+        textNode('Ready', 'status-state'),
+      ]],
+      [{ config, thread: {
+        ...thread,
+        id: otherThreadId,
+        model: { ...model, service_tier: 'normal', service_tier_display_name: undefined },
+        usage: undefined,
+      } }, [
+        textNode('Standard', 'status-mode'), textNode('CH —'),
+        textNode('GPT-6.2-Sol max', 'status-model'),
+        textNode('Default', 'status-mode'), textNode('Ready', 'status-state'),
+      ]],
+      [{ config: { statusline_items: ['model-with-reasoning'] }, thread }, [
+        textNode('CH95.0%'), textNode('GPT-6.2-Sol max Ultrafast', 'status-model'),
+      ]],
     ] as const) {
-      const result = await client.readResource({
-        uri: footerUri,
-        ...(state === undefined ? {} : { _meta: { [snapshotKey]: state } }),
-      });
+      const result = await client.readResource({ uri: footerUri, _meta: { [snapshotKey]: state } });
       assert.deepEqual(result.contents, [{
         uri: footerUri,
         mimeType: 'application/json',
-        text: JSON.stringify(label),
+        text: JSON.stringify({ type: 'row', props: { gap: 2 }, children }),
       }]);
     }
   });

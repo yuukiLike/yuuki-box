@@ -106,7 +106,7 @@ export const learningSteps = {
   'learning/harness-scenario-lab': ['选择 W2 或 G2 场景，只改变一个因素。', '已记录可复现现象和同一指标的前后结果。', '实验步骤'],
   'learning/rendering-performance': ['区分模型回复等待与界面卡顿。', '待测的响应行为与问题对应。', '1. 界面响应指标'],
   'mcp-projects': ['运行最简 demo，已有工具调用经验可直接接入记录服务。', '找到当前案例的 `pnpm` 命令与预期结果。', '按难度排序'],
-  'mcp-projects/codex-cache-statusline': ['构建并登记缓存服务，在 `/statusline` 选择输入缓存命中率。', '页脚无用量时显示 `Cache —`，收到用量后显示百分比。', '在 Codex 登记服务'],
+  'mcp-projects/codex-cache-statusline': ['登记缓存服务和用量 Hook，在 `/statusline` 选择输入缓存命中率。', '页脚有有效缓存用量时，显示当前线程最近一次请求的 `CH`。', '在 Codex 登记服务'],
   'plan/first-mac-loop': ['核对首轮开发的交付范围。', '输入、工具执行与结果的闭环明确。'],
   'research/zed-raycast-warp': ['核对当前结论与决策边界。', '判断依据及其失效条件明确。'],
   'side-by-side': ['打开 Issue 自动化完整方案。', '任务流程与实现路线可在同一页查阅。'],

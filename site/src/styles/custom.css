@@ -245,6 +245,66 @@ h1#_top { font-weight: 650; line-height: 1.45; text-wrap: balance; }
 .content-panel + .content-panel { border-top: 0; padding-top: .5rem; }
 .sl-markdown-content { line-height: 1.85; }
 .sl-markdown-content > p { text-wrap: pretty; }
+.sl-markdown-content .statusline-preview figcaption {
+  margin-block-end: .4rem;
+  color: var(--yuuki-muted);
+  font-size: .8125rem;
+  line-height: 1.55;
+}
+.sl-markdown-content .statusline-preview-surface {
+  --statusline-model: #f9e2af;
+  --statusline-usage: #fab387;
+  --statusline-mode: #cba6f7;
+  margin: 0;
+  border: 1px solid #45475a;
+  border-radius: .55rem;
+  background: #1e1e2e;
+  color: #cdd6f4;
+}
+.sl-markdown-content .statusline-preview-row {
+  margin: 0;
+  padding: .5rem .7rem .6rem;
+}
+/* Codex's native footer softens the Mocha theme colors to 85% saturation. */
+.sl-markdown-content .statusline-preview-row[data-provider='native'] {
+  --statusline-model: #f6e2b7;
+  --statusline-usage: #f2b590;
+  --statusline-mode: #c8a9ee;
+}
+.sl-markdown-content .statusline-preview-row + .statusline-preview-row {
+  border-block-start: 1px solid #45475a;
+}
+.sl-markdown-content .statusline-preview-label {
+  display: block;
+  color: #bac2de;
+  font-size: .75rem;
+  line-height: 1.5;
+}
+.sl-markdown-content .statusline-preview samp {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem 1ch;
+  margin-block-start: .2rem;
+  font: .75rem/1.6 var(--sl-font-mono);
+}
+.sl-markdown-content .statusline-preview samp > span { white-space: nowrap; }
+.sl-markdown-content .statusline-preview-states { display: inline-flex; gap: 1ch; }
+.sl-markdown-content .statusline-preview [data-color='status-model'] { color: var(--statusline-model); }
+.sl-markdown-content .statusline-preview [data-color='status-usage'] { color: var(--statusline-usage); }
+.sl-markdown-content .statusline-preview :is([data-color='status-mode'], [data-color='status-state']) {
+  color: var(--statusline-mode);
+}
+.sl-markdown-content .statusline-preview [data-provider='native'] samp > span + span::before {
+  content: '·';
+  margin-inline-end: .75ch;
+  color: #9399b2;
+}
+.sl-markdown-content .statusline-preview-ch {
+  border-radius: .2rem;
+  padding-inline: .2em;
+  background: color-mix(in srgb, var(--statusline-usage) 16%, transparent);
+  font-weight: 650;
+}
 .heading-alias { scroll-margin-top: calc(var(--sl-nav-height) + 1rem); }
 /* Anchor targets should not add an empty line before a heading. */
 .sl-markdown-content :is(#learning-step-start, .heading-alias) { display: block; height: 0; margin: 0; }
@@ -294,11 +354,17 @@ h1#_top { font-weight: 650; line-height: 1.45; text-wrap: balance; }
 /* Keep questions and optional depth available without interrupting the reading path. */
 .sl-markdown-content details {
   --disclosure-color: var(--topic-sky);
+  --disclosure-surface: color-mix(in srgb, var(--disclosure-color) 7%, var(--sl-color-bg));
+  --disclosure-edge: color-mix(in srgb, var(--disclosure-color) 45%, var(--sl-color-bg));
+  --disclosure-padding: .65rem clamp(.625rem, 2vw, 1rem);
+  --sl-color-text-accent: var(--sl-color-accent-high);
   padding: .55rem 0;
   border: 0;
   border-bottom: 1px solid var(--sl-color-hairline);
   border-radius: 0;
   background: none;
+  font-size: .9375rem;
+  line-height: 1.75;
 }
 .sl-markdown-content details.qa {
   --disclosure-color: var(--topic-emerald);
@@ -321,11 +387,22 @@ h1#_top { font-weight: 650; line-height: 1.45; text-wrap: balance; }
   opacity: .7;
 }
 .sl-markdown-content details[open] > summary {
-  margin-bottom: .65rem;
+  margin-bottom: .45rem;
   color: var(--disclosure-color);
 }
+.sl-markdown-content details[open]::details-content {
+  padding: var(--disclosure-padding);
+  border-inline-start: 2px solid var(--disclosure-edge);
+  border-start-end-radius: .4rem;
+  border-end-end-radius: .4rem;
+  background: var(--disclosure-surface);
+  overflow-wrap: anywhere;
+}
+.sl-markdown-content details > summary + * { margin-top: 0; }
+.sl-markdown-content details > p + p { margin-top: .5rem; }
 .sl-markdown-content details > :last-child { margin-bottom: 0; }
 .sl-markdown-content details.command-notes {
+  --disclosure-padding: .35rem .625rem;
   width: fit-content;
   max-width: 100%;
   margin-block-start: .375rem;
@@ -348,8 +425,17 @@ h1#_top { font-weight: 650; line-height: 1.45; text-wrap: balance; }
   margin-inline-end: .125rem;
 }
 .sl-markdown-content .command-notes[open] > summary { margin-bottom: .25rem; }
-.sl-markdown-content .command-notes > p { margin-top: 0; }
 .sl-markdown-content .command-notes code { padding-inline: .25em; }
+@supports not selector(details::details-content) {
+  .sl-markdown-content details[open] {
+    padding: var(--disclosure-padding);
+    border-inline-start: 2px solid var(--disclosure-edge);
+    border-start-end-radius: .4rem;
+    border-end-end-radius: .4rem;
+    background: var(--disclosure-surface);
+    overflow-wrap: anywhere;
+  }
+}
 .pagination-links a { border-color: var(--yuuki-border); border-radius: .7rem; box-shadow: none; }
 .pagination-links a:hover { background: var(--yuuki-panel); border-color: var(--sl-color-accent); }
 footer .meta:empty { display: none; }
