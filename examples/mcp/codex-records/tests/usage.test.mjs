@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const entry = fileURLToPath(new URL('../dist/server.js', import.meta.url));
 
+// 创建临时的空目录
 async function fixture(t) {
   const directory = await mkdtemp(join(tmpdir(), 'yuuki-usage-test-'));
   t.after(() => rm(directory, { recursive: true, force: true }));
@@ -23,6 +24,7 @@ async function connect(t, directory, { client = { name: 'test-host', version: '1
     env: { ...process.env, YUUKI_CONTINUE_DIR: directory },
     stdio: ['pipe', 'pipe', 'pipe'],
   });
+
   const exited = once(child, 'exit');
   const pending = new Map();
   let stderr = '';
