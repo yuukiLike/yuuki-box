@@ -122,6 +122,18 @@ codex mcp login weather --scopes openid
 
 核对城市、时间、单位，再检查最终回答；工具成功与展示正确分别验收。
 
+### 接入 Pi
+
+按第二课启用动态客户端注册，填入部署后的 MCP URL，再发起登录。
+
+```bash
+pi mcp add weather --url 'https://YOUR_PROJECT_REF.supabase.co/functions/v1/weather-mcp' \
+  --oauth-client-registration dcr
+pi mcp login weather
+```
+
+Pi 从服务的元数据发现 `openid` scope。完成浏览器同意后，回到 Pi 检查 `/mcp`，用上面的提示验证天气与署名。真实部署的 OAuth 回调待联调。[Pi OAuth 文档](https://docs.pi.dev/latest/mcp#authenticate-with-oauth)
+
 <div class="heading-alias" id="6-验证几种会真的遇到的失败" aria-hidden="true"></div>
 
 ## 6. 验证失败分支

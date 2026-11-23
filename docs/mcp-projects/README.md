@@ -19,6 +19,15 @@
 6. [GitHub MCP](../ai-from-scaling/06-github-lab-mcp.md) · 用同一条回归断言验证修复，需 Git 和 GitHub 网络。<br>
    `pnpm mcp:github-regression:demo`
 
+## 接入 Pi
+
+各案例的客户端配置提供 `pi mcp add` 命令，使用 Pi 1.5.2 内置的 MCP 支持。先按案例安装并编译服务，再在仓库根目录执行登记命令。
+
+- `pi mcp add` 默认写入用户配置，同名服务会更新。需要在受信任的项目中单独配置时，可加 `--local`。
+- `pi mcp list` 连接并列出服务和工具。已打开的 Pi 会话先用 `/reload` 加载配置，再用 `/mcp` 检查连接。
+
+[Pi MCP 接入文档](https://docs.pi.dev/latest/mcp#quick-setup)
+
 ## 进阶与选修
 
 <div class="heading-alias" id="两套天气教程怎么选" aria-hidden="true"></div>

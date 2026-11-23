@@ -138,19 +138,31 @@ pnpm mcp:blender-tray:check
 
 </details>
 
-<details>
+<details id="接入日常客户端">
 <summary>接入日常客户端</summary>
 
 日常生成的模型默认保存到 `~/.yuuki/blender/`。设置 `YUUKI_BLENDER_DIR` 为其他绝对路径，可以改变输出位置。`BLENDER_BIN` 可以指定可执行文件；未指定时优先使用 macOS 的 `/Applications/Blender.app/Contents/MacOS/Blender`，该路径不存在时使用 PATH 中的 `blender`。
 
-如果已安装 Claude Code，在仓库根目录执行：
+在仓库根目录编译服务。
 
 ```bash
 pnpm mcp:blender-tray:build
+```
+
+**Claude Code**
+
+```bash
 MCP_NODE=$(command -v node)
 MCP_SERVER="$PWD/examples/mcp/blender-tray/dist/src/stdio.js"
 claude mcp add --transport stdio yuuki-blender -- "$MCP_NODE" "$MCP_SERVER"
 claude mcp get yuuki-blender
+```
+
+**Pi**
+
+```bash
+pi mcp add yuuki-blender -- \
+  "$(command -v node)" "$PWD/examples/mcp/blender-tray/dist/src/stdio.js"
 ```
 
 保留完整示例目录和 `worker.py`；连接后在 `/mcp` 查工具，再说：

@@ -195,6 +195,19 @@ JWT 用 `ES256`，头部含 `kid`、`TeamID.ServiceID`，载荷含 `iss/sub/iat/
 
 按[示例 README 的 Codex 或 Claude Desktop 配置](../../examples/mcp/local-weather/README.md#接入客户端)启动 `dist/src/stdio.js`：Node 绝对路径、`--env-file`，保留已有配置。
 
+### 接入 Pi
+
+填写 [.env 配置](#33-填写本地配置)后，在仓库根目录编译并登记。
+
+```bash
+pnpm mcp:local-weather:build
+pi mcp add weatherkit -- "$(command -v node)" \
+  "--env-file=$PWD/examples/mcp/local-weather/.env" \
+  "$PWD/examples/mcp/local-weather/dist/src/stdio.js"
+```
+
+先在 Pi 中调用 `list_locations` 核对地点，再尝试天气查询。
+
 先用一个明确任务：
 
 ```text

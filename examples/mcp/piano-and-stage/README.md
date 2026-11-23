@@ -35,6 +35,8 @@ pnpm mcp:piano-and-stage:preview
 
 ## 接入 AI 客户端
 
+Pi 的命令见[钢琴与舞台共用的接入步骤](../../../docs/ai-from-scaling/07-music-space-mcp.md#接入-pi)。
+
 ```bash
 pnpm mcp:piano-and-stage:build
 MCP_NODE=$(command -v node)

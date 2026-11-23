@@ -153,10 +153,18 @@ assert.doesNotThrow(() => emitter.off('missing'));
 
 </details>
 
-<details>
+<details id="接入-ai-客户端">
 <summary>接入 AI 客户端：选题、回归与修复</summary>
 
-按[示例的 stdio 配置](../../examples/mcp/github-regression/README.md#接入-stdio-客户端)连接后，可以给宿主这样的任务：
+在仓库根目录编译并登记到 Pi。
+
+```bash
+pnpm mcp:github-regression:build
+pi mcp add yuuki-github-lab -- \
+  "$(command -v node)" "$PWD/examples/mcp/github-regression/dist/src/stdio.js"
+```
+
+其他宿主见[示例的 stdio 配置](../../examples/mcp/github-regression/README.md#接入-stdio-客户端)。连接后，可以给宿主这样的任务。
 
 ```text
 用 GitHub 实验员找一个小型 TypeScript 修复，偏向 MCP 或 Harness。

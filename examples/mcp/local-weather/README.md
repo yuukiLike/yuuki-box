@@ -52,6 +52,8 @@ pnpm mcp:local-weather:live 上海
 
 ## 接入客户端
 
+Pi 的命令见[天气教程](../../../docs/ai-from-scaling/07-weatherkit-mcp.md#接入-pi)。
+
 先执行 `pnpm mcp:local-weather:build`。用 `command -v node` 确认 Node 的绝对路径。
 
 Codex 的 `config.toml` 可以新增以下表；替换所有路径，保留已有配置：

@@ -4,7 +4,7 @@
 
 ## 保存与取回
 
-在 Codex 输入 `/mcp` 检查 `yuuki-continue`。首次使用先[接入 Codex](#接入-codex)。
+在 Codex 或 Pi 输入 `/mcp` 检查 `yuuki-continue`。首次使用先[接入 Codex](#接入-codex)或[接入 Pi](#接入-pi)。
 
 **保存一条练习记录**
 
@@ -45,6 +45,17 @@ codex mcp add yuuki-continue -- \
 
 `codex mcp get yuuki-continue` 可核对写入的启动配置。重开 Codex CLI 后，在 `/mcp` 确认服务可用，再[保存与取回](#保存与取回)。[Codex CLI 接入说明](https://learn.chatgpt.com/docs/extend/mcp?surface=cli#configure-with-the-cli)
 
+## 接入 Pi
+
+按上文安装并编译后，在仓库根目录运行。
+
+```bash
+pi mcp add yuuki-continue -- \
+  "$(command -v node)" "$PWD/examples/mcp/codex-records/dist/server.js"
+```
+
+从仓库根目录打开的 Pi 会话也可以在命令前加 `!` 执行。在会话中输入 `/reload`，再用 `/mcp` 检查 `yuuki-continue`。两个 Host 使用同一目录和 `project` 时，可以[取回同一条记录](#保存与取回)。[Pi 的 `!` 用法](https://docs.pi.dev/latest/usage#run-a-terminal-command)
+
 <div class="heading-alias" id="先看-mcp-全景" aria-hidden="true"></div>
 
 ## MCP 架构
@@ -56,7 +67,7 @@ Codex 是 Host，自带 MCP Client。本例提供 Server。一次本地调用经
 3. 模型提出工具名和实参。Host 接受调用后，由 Client 发送 `tools/call`。
 4. Server 校验参数并执行回调，再由 Host 把结果交给模型。
 
-配置写入、会话加载配置、服务连通是三个时点。Host 可以在会话启动后后台连接，也可以提供重载入口。Pi 会话内的做法见下方选读。[MCP 角色与平台](../ai-communication/04-mcp.md#先分清你hostclientserver) · [Claude Code 工具可用性](https://code.claude.com/docs/en/mcp#tool-availability)
+配置写入、会话加载配置、服务连通是三个时点。Host 可以在会话启动后后台连接，也可以提供重载入口。[MCP 角色与平台](../ai-communication/04-mcp.md#先分清你hostclientserver) · [Claude Code 工具可用性](https://code.claude.com/docs/en/mcp#tool-availability)
 
 ## 对照源码
 
@@ -73,19 +84,6 @@ Codex 是 Host，自带 MCP Client。本例提供 Server。一次本地调用经
 `serveStdio()` 是服务入口。修改源码后运行 `pnpm mcp:codex-records:build`，再重开会话以运行新的 `dist/server.js`。
 
 <div class="heading-alias" id="本课完成" aria-hidden="true"></div>
-
-<details>
-<summary>在已经打开的 Pi 会话里接入</summary>
-
-在仓库根目录完成上面的安装和编译。从该目录启动的 Pi 会话里输入下面这一行。`!` 让 Pi 把这行交给 shell 执行。
-
-```text
-!pi mcp add yuuki-continue -- "$(command -v node)" "$PWD/examples/mcp/codex-records/dist/server.js"
-```
-
-在当前会话先输入 `/reload` 加载新配置，再输入 `/mcp` 检查 `yuuki-continue`。使用上面的取回提示验证。同一台机器上，两个 Host 使用同一个存储目录和同一个 `project`，就能读到同一份记录。[Pi MCP 文档](https://docs.pi.dev/latest/mcp#quick-setup) · [Pi 的 `!` 用法](https://docs.pi.dev/latest/usage#run-a-terminal-command)
-
-</details>
 
 <details id="stdio-test">
 <summary>测试怎样验证启动、连接和退出</summary>

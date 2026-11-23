@@ -45,6 +45,20 @@ test
 
 核对 `saved=true`、两次文件路径和重启后的 `found=true`。新进程能读到旧记录，因为 `save_checkpoint` 把记录写到了磁盘，`resume` 又读取同一份文件。方括号中的文字是演示的日志标签。安装后可离线运行。
 
+<details id="接入-pi">
+<summary>接入 Pi</summary>
+
+演示完成后，在仓库根目录注册已编译的服务。练习记录单独保存在 `~/.yuuki/minimal-continue/`。
+
+```bash
+pi mcp add yuuki-minimal --env "YUUKI_CONTINUE_DIR=$HOME/.yuuki/minimal-continue" -- \
+  "$(command -v node)" "$PWD/examples/mcp/minimal/dist/src/stdio.js"
+```
+
+用 [Pi 的服务列表](../mcp-projects/README.md#接入-pi)核对 `save_checkpoint` 和 `resume`。
+
+</details>
+
 [下一篇 · 在 Codex 中保存与取回记录](00-codex-mcp.md)
 
 <div class="heading-alias" id="教学流程与你的操作" aria-hidden="true"></div>

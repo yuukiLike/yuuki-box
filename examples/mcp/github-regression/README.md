@@ -38,6 +38,8 @@ pnpm mcp:github-regression:demo
 
 ## 接入 stdio 客户端
 
+Pi 的命令见[实验教程](../../../docs/ai-from-scaling/06-github-lab-mcp.md#接入-ai-客户端)。
+
 先执行 `pnpm mcp:github-regression:build`。客户端使用本机 Node 可执行文件启动 `examples/mcp/github-regression/dist/src/stdio.js`。例如在仓库根目录运行：
 
 ```bash

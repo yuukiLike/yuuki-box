@@ -85,4 +85,16 @@ pnpm mcp:piano-and-stage:preview
 
 普通 MP3/WAV 不提供准确音符与声部，`create_score_scene` 会拒绝；可用于[音乐 2](08-music-photo-mcp.md)。渲染使用 [Three.js WebGPURenderer](https://threejs.org/docs/pages/WebGPURenderer.html)，WebGPU 不可用时回落 WebGL2；确定性捕获固定走 WebGL2。
 
-接入 Codex 见[MCP 入门](00-codex-mcp.md)，音乐服务的启动参数见[客户端配置](../../examples/mcp/piano-and-stage/README.md#接入-ai-客户端)，自然语言选工具由宿主承担。返回[MCP 案例](../mcp-projects/README.md)。
+## 接入 Pi
+
+在仓库根目录编译并登记。钢琴排练台和舞台预演台共用这项服务。
+
+```bash
+pnpm mcp:piano-and-stage:build
+pi mcp add yuuki-music-space -- \
+  "$(command -v node)" "$PWD/examples/mcp/piano-and-stage/dist/src/stdio.js"
+```
+
+同一数据目录只开一个可写服务。想从 Pi 操作演示场景时，先停止使用同目录的预览服务。[其他客户端配置](../../examples/mcp/piano-and-stage/README.md#接入-ai-客户端)
+
+返回[MCP 案例](../mcp-projects/README.md)。

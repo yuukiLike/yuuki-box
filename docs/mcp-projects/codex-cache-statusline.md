@@ -46,6 +46,17 @@ codex --enable tui_extensions_statusline
 
 `pnpm mcp:codex-cache-statusline:check` 运行[协议测试](../../examples/mcp/codex-cache-statusline/tests/cache-statusline.test.ts)，用模拟线程用量检查资源响应，不需要 Codex 会话。
 
+### 在 Pi 登记缓存查询工具
+
+编译后在仓库根目录运行。
+
+```bash
+pi mcp add cache-stats -- \
+  "$(command -v node)" "$PWD/examples/mcp/codex-cache-statusline/dist/src/cache-stats-stdio.js"
+```
+
+在 Pi 中可调用 `get_cache_stats`。传入 `inputTokens: 1000`、`cachedInputTokens: 950`，核对 `hitRate: 0.95`。
+
 <details>
 <summary>用 MCP Inspector 单独检查计算结果</summary>
 
