@@ -34,7 +34,7 @@
   </div>
 </figure>
 
-**`CH93.9%`** 是最近一次采样的输入缓存命中率。
+**`CH93.9%`** 表示最近一次采样中，93.9% 的输入 token 从提示词缓存读取。采样指一次让模型生成内容的请求。[完整流程图](#完整流程图)
 
 <div class="heading-alias" id="复算累计用量" aria-hidden="true"></div>
 
@@ -57,9 +57,11 @@ codex mcp add cache-stats -- \
 codex mcp get cache-stats
 ```
 
-核对 `args` 中的脚本路径。同名登记会更新路径。[MCP 配置](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)
+`codex mcp add` 保存服务的启动命令。Codex 启动这个本地进程，用它的标准输入和输出交换 MCP 消息。核对 `args` 中的脚本路径。同名登记会更新路径。[MCP 配置](https://learn.chatgpt.com/docs/extend/mcp?surface=cli)
 
 ### 登记用量 Hook
+
+Hook 是 Codex 在指定事件到来时运行的脚本。本例用它记录每个线程最近一次采样的用量。
 
 合并到 Codex 的 `hooks.json`（默认 `~/.codex/hooks.json`），保留已有事件。填入 Node.js 和 `dist/src/latest-model-usage.js` 的绝对路径。
 
@@ -94,13 +96,15 @@ codex --enable tui_extensions_statusline
 
 ## 状态栏数据流
 
+终端界面（TUI）绘制页脚。Codex 的 App Server 给终端提供用量，并负责连接 MCP 服务。
+
 [![App Server 将用量推给 TUI。原生栏直接取对话状态并拼接文本。接入后，renderFooter 将请求快照与 Hook 的磁盘采样合并成 UI 树。两条路径都由 TUI 渲染页脚。](../../site/public/diagrams/mcp-projects/codex-statusline-comparison.svg)](../../site/public/diagrams/mcp-projects/codex-statusline-comparison.svg "查看原生与自定义状态栏对照图")
 
-顶部预览已选用量字段。累计量用于 `in`、`out`、`used`，最近一次用量与窗口大小用于 `Context`。[原生取值](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/tui/src/chatwidget/status_surfaces.rs#L674-L756) · [默认字段](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/tui/src/chatwidget.rs#L473-L476)
+顶部预览勾选了用量字段。原生栏取累计量显示 `in`、`out`、`used`，缓存读写计数留在用量数据里。`Context` 取最近一次用量与窗口大小。[原生取值](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/tui/src/chatwidget/status_surfaces.rs#L674-L756) · [默认字段](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/tui/src/chatwidget.rs#L473-L476)
 
 ### 资源地址与页脚绑定
 
-MCP 服务可以自定义符合 URI 语法的资源地址。Codex 连接 `cache-stats` 后，用 URI 找到要读的资源。工具描述把这个地址声明为状态栏入口。[MCP URI 规范](https://modelcontextprotocol.io/specification/2025-11-25/server/resources#common-uri-schemes) · [Codex 状态栏约定](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/skills/src/assets/samples/create-statusline/SKILL.md)
+资源是服务能按地址返回的数据。`cache-stats` 启动后用 `registerResource` 把符合 URI 语法的自定义地址和读取函数绑定起来。工具描述把这个地址声明为状态栏入口。[MCP URI 规范](https://modelcontextprotocol.io/specification/2025-11-25/server/resources#common-uri-schemes) · [Codex 状态栏约定](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/skills/src/assets/samples/create-statusline/SKILL.md)
 
 [![cache-stats 用 MCP SDK 的 registerResource 将 URI 绑定到读取回调，再在工具描述中用 statusline 指向同一个地址。Codex 通过 tools/list 找到这个入口，在 /statusline 选中后保存服务名和工具名。](../../site/public/diagrams/mcp-projects/codex-statusline-resource-binding.svg)](../../site/public/diagrams/mcp-projects/codex-statusline-resource-binding.svg "查看资源地址与页脚绑定图")
 
@@ -114,12 +118,14 @@ MCP 服务可以自定义符合 URI 语法的资源地址。Codex 连接 `cache-
 
 <div class="heading-alias" id="本例如何生成状态栏" aria-hidden="true"></div>
 
+### 完整流程图
+
+[打开完整 SVG（可放大）](../../site/public/diagrams/mcp-projects/codex-cache-statusline.svg)
+
 <details>
-<summary>查看接口结构与字段来源图</summary>
+<summary>在页内查看全图</summary>
 
-蓝色标接口归属，紫色标数据结构。点图看原图。
-
-[![TUI 通过 McpResourceReadParams 发送 StatuslineState。MCP 回调从请求元数据提取快照，renderFooter 用 thread.id 匹配采样 JSON。UI 树由 ReadResourceResult 的文本字段返回，再交给 TUI 校验和渲染。图末标出十项字段的来源。](../../site/public/diagrams/mcp-projects/codex-cache-statusline.svg)](../../site/public/diagrams/mcp-projects/codex-cache-statusline.svg "查看结构与字段来源 SVG 原图")
+[![同一对话的两种页脚对照。接入时 Codex 记录服务的启动命令，工具描述指向已注册资源。模型用量一路送给 TUI，一路由 Hook 按线程写入磁盘。原生栏直接取内存值。自定义服务将请求中的快照与最近采样合成排版 JSON，由 TUI 解析并绘制。图末解释十项字段及用量口径。](../../site/public/diagrams/mcp-projects/codex-cache-statusline.svg)](../../site/public/diagrams/mcp-projects/codex-cache-statusline.svg "打开状态栏完整流程 SVG")
 
 <small>[TUI 用量通知](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/tui/src/chatwidget/protocol.rs#L59-L63) · [读取与转发](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/tui/src/statusline_provider.rs#L185-L208) · [响应校验](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/tui/src/chatwidget/statusline_reader/resource.rs)</small>
 
