@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="610" viewBox="0 0 496 488" role="img" aria-labelledby="title desc">
+  <title id="title">Codex 原生与自定义状态栏的数据流对照</title>
+  <desc id="desc">App Server 通知 TUI 累计用量、最近一次用量和上下文窗口大小。TUI 还有会话状态与已选字段。原生状态栏逐项取值，将有值的字段用中点拼接。默认字段是模型与推理、工作目录和线程名。原生开启主题色时降低饱和度，并按终端背景调整对比度。接入 cache-stats 后，TUI 发送状态栏快照，renderFooter 合并快照与 Hook 保存的最近采样，加入 CH 并返回 UI 树，props.color 选择主题色。两条路径都由 TUI 渲染页脚。</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #263950; font-size: 15px; }
+    .code { font-family: ui-monospace, Menlo, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace; }
+    .heading { font-size: 18px; font-weight: 650; }
+    .blue { fill: #17487c; }
+    .green { fill: #1e634d; }
+    .gold { fill: #744915; }
+    .hint { fill: #43596f; font-size: 14px; }
+    .tui { fill: #f0f5fc; stroke: #d7e0ec; }
+    .mcp { fill: #eaf6ef; stroke: #d1e7db; }
+    .hook { fill: #fdf5e7; stroke: #efe1c8; }
+    .structure-badge { fill: #f1ecf8; stroke: #d6c8e6; }
+    .structure-label { fill: #503b69; font-size: 13px; font-weight: 600; text-anchor: middle; }
+    .arrow { fill: none; stroke: #6184ae; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .response { stroke: #4d816d; }
+  </style>
+
+  <rect x=".5" y=".5" width="495" height="487" rx="18" fill="#fff" stroke="#d7e0ec"/>
+
+  <rect x="16" y="16" width="456" height="150" rx="11" class="tui"/>
+  <text x="30" y="43" class="heading blue">共同数据 · Codex TUI</text>
+  <text x="30" y="68" class="code blue">thread/tokenUsage/updated</text>
+  <text x="458" y="68" class="hint" text-anchor="end">App Server 通知</text>
+  <rect x="30" y="78" width="130" height="21" rx="4" class="structure-badge"/>
+  <text x="95" y="93" class="code structure-label">TokenUsageInfo</text>
+  <text x="174" y="93">累计用量 · 最近一次用量 · 窗口大小</text>
+  <text x="30" y="122">会话状态 · 模型、推理、速度、权限、运行状态</text>
+  <text x="30" y="148"><tspan class="code">tui.status_line</tspan> → 所选字段与顺序</text>
+
+  <path d="M244 166v15H128v20m-4-4 4 4 4-4 M244 181h116v20m-4-4 4 4 4-4" class="arrow"/>
+
+  <rect x="16" y="205" width="224" height="185" rx="11" class="tui"/>
+  <text x="30" y="232" class="heading blue">原生状态栏</text>
+  <rect x="30" y="243" width="125" height="21" rx="4" class="structure-badge"/>
+  <text x="92.5" y="258" class="code structure-label">StatusLineItem</text>
+  <text x="168" y="258" class="hint">逐项取值</text>
+  <text x="30" y="284">用「·」拼接有值字段</text>
+  <text x="30" y="306" class="hint">默认字段</text>
+  <text x="30" y="328">模型与推理 · 目录 · 线程名</text>
+  <text x="30" y="351" class="hint">主题色开启时降低饱和度</text>
+  <text x="30" y="374" class="hint">按终端背景调对比度</text>
+
+  <rect x="248" y="205" width="224" height="185" rx="11" class="mcp"/>
+  <text x="262" y="232" class="heading green">接入 cache-stats</text>
+  <rect x="262" y="243" width="134" height="21" rx="4" class="structure-badge"/>
+  <text x="329" y="258" class="code structure-label">StatuslineState</text>
+  <text x="409" y="258" class="hint">快照</text>
+  <rect x="262" y="272" width="196" height="23" rx="4" class="hook"/>
+  <text x="272" y="288" class="gold">＋ Hook 的最近采样 JSON</text>
+  <text x="262" y="312"><tspan class="code">renderFooter</tspan> 合并两路</text>
+  <text x="262" y="334">加入 <tspan class="code">CH</tspan> · 组装 UI 树</text>
+  <text x="262" y="356" class="hint"><tspan class="code">props.color</tspan> 选择主题色</text>
+  <text x="262" y="377" class="hint">例如 <tspan class="code">status-usage</tspan></text>
+
+  <path d="M128 390v34m-4-4 4 4 4-4" class="arrow"/>
+  <text x="142" y="414" class="hint blue">原生文本</text>
+  <path d="M360 390v34m-4-4 4 4 4-4" class="arrow response"/>
+  <text x="374" y="414" class="hint green">UI 树 JSON</text>
+
+  <rect x="16" y="429" width="456" height="43" rx="11" class="tui"/>
+  <text x="244" y="457" text-anchor="middle" class="heading blue">Codex TUI 渲染页脚</text>
+</svg>

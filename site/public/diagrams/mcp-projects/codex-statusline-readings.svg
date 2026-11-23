@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="626" viewBox="0 0 496 501" role="img" aria-labelledby="title desc">
+  <title id="title">从会话用量读懂 Codex 状态栏</title>
+  <desc id="desc">最近一次采样读取了 79,616 个缓存 token，总输入 84,756 个，命中率保留一位小数得到 CH93.9%。整个线程累计输入 48,658,925 个 token，缓存读取 48,085,248 个，累计命中率 98.82%。输入减去缓存读取后为 573,677，加上 218,767 个输出得到 792,444 used。原生栏输出为 219K，cache-stats 为 218.8K。Context 显示上下文窗口占比，K 表示千，M 表示百万。提示词缓存复用输入前缀，每次请求重新生成输出。</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #263950; font-size: 16px; }
+    .code { font-family: ui-monospace, Menlo, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace; }
+    .heading { font-size: 18px; font-weight: 650; }
+    .value { font-size: 19px; font-weight: 650; }
+    .hint { fill: #43596f; font-size: 14px; }
+    .gold { fill: #744915; }
+    .blue { fill: #17487c; }
+    .rule { stroke: #d7e0ec; }
+  </style>
+
+  <rect x=".5" y=".5" width="495" height="500" rx="18" fill="#fff" stroke="#d7e0ec"/>
+
+  <rect x="16" y="16" width="456" height="105" rx="11" fill="#fdf5e7" stroke="#efe1c8"/>
+  <text x="30" y="43" class="heading gold">最近一次采样</text>
+  <text x="30" y="77" class="code value">79,616</text>
+  <text x="116" y="77" class="value">÷</text>
+  <text x="145" y="77" class="code value">84,756</text>
+  <text x="30" y="103" class="hint">缓存读取 token</text>
+  <text x="145" y="103" class="hint">总输入 token</text>
+  <path d="M236 72h74m-5-4 5 4-5 4" fill="none" stroke="#b18448" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="326" y="53" width="132" height="38" rx="7" fill="#f5e3c6"/>
+  <text x="392" y="78" text-anchor="middle" class="code value gold">CH93.9%</text>
+  <text x="392" y="109" text-anchor="middle" class="hint">保留一位小数</text>
+
+  <rect x="16" y="135" width="456" height="204" rx="11" fill="#f0f5fc" stroke="#d7e0ec"/>
+  <text x="30" y="162" class="heading blue">线程累计</text>
+  <text x="458" y="162" text-anchor="end" class="hint">总输入含缓存读写</text>
+  <text x="30" y="194" class="code value">48,658,925</text>
+  <text x="190" y="194" class="code value">48,085,248</text>
+  <text x="350" y="194" class="code value">218,767</text>
+  <text x="30" y="218" class="hint">总输入 · <tspan class="code">48.7M in</tspan></text>
+  <text x="190" y="218" class="hint">缓存读取</text>
+  <text x="350" y="218" class="hint">总输出</text>
+  <path d="M30 234h428" class="rule"/>
+  <text x="30" y="261">累计命中率</text>
+  <text x="151" y="261" class="hint">缓存读取 ÷ 总输入</text>
+  <text x="458" y="261" text-anchor="end" class="code value blue">98.82%</text>
+  <text x="30" y="289" class="code">used</text>
+  <text x="151" y="289" class="hint">总输入 − 缓存读取 + 输出</text>
+  <text x="458" y="289" text-anchor="end" class="code value blue">792,444</text>
+  <text x="30" y="317" class="code hint">573,677 + 218,767</text>
+  <text x="458" y="317" text-anchor="end" class="hint">原生 <tspan class="code">792K</tspan> · 接入 <tspan class="code">792.4K</tspan></text>
+
+  <rect x="16" y="353" width="456" height="132" rx="11" fill="#f4f7fa" stroke="#d7e0ec"/>
+  <text x="30" y="380" class="code">Context 16% used / 84% left</text>
+  <text x="458" y="380" text-anchor="end" class="hint">窗口占比</text>
+  <text x="30" y="408" class="hint">输出舍入 · 原生 <tspan class="code">219K out</tspan> · 接入 <tspan class="code">218.8K out</tspan></text>
+  <text x="30" y="436" class="hint"><tspan class="code">K</tspan> 表示千 · <tspan class="code">M</tspan> 表示百万 · 少于 1,000 显示原数</text>
+  <text x="30" y="464" class="hint">提示词缓存复用输入前缀 · 每次重新生成输出</text>
+</svg>

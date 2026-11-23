@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="575" viewBox="0 0 496 460" role="img" aria-labelledby="title desc">
+  <title id="title">按用途选择 Codex 用量入口</title>
+  <desc id="desc">改页脚可用 Codex 的 Create a custom status line 或修改 Python 模板 render。留采样历史用 PostModelRequest 将有效已完成的采样追加到 cache-usage.jsonl，按线程、请求和尝试序号去重后，分别加总缓存读取和总输入再相除。脚本用 codex exec --json 的 turn.completed.usage，恢复会话时读到累计快照。工作台订阅 thread/tokenUsage/updated，total 是累计量，last 是最近一次用量。</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #263950; font-size: 16px; }
+    .code { font-family: ui-monospace, Menlo, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace; }
+    .heading { font-size: 18px; font-weight: 650; }
+    .hint { fill: #43596f; font-size: 14px; }
+    .blue { fill: #17487c; }
+    .green { fill: #1e634d; }
+    .gold { fill: #744915; }
+    .tui { fill: #f0f5fc; stroke: #d7e0ec; }
+    .mcp { fill: #eaf6ef; stroke: #d1e7db; }
+    .hook { fill: #fdf5e7; stroke: #efe1c8; }
+  </style>
+
+  <rect x=".5" y=".5" width="495" height="459" rx="18" fill="#fff" stroke="#d7e0ec"/>
+
+  <rect x="16" y="16" width="456" height="88" rx="10" class="mcp"/>
+  <text x="30" y="44" class="heading green">改页脚</text>
+  <text x="30" y="71" class="code">/statusline → Create a custom status line</text>
+  <text x="30" y="94" class="hint">也可修改 Python 模板的 <tspan class="code">render()</tspan></text>
+
+  <rect x="16" y="118" width="456" height="107" rx="10" class="hook"/>
+  <text x="30" y="146" class="heading gold">留采样历史</text>
+  <text x="458" y="146" text-anchor="end" class="hint">每次请求尝试</text>
+  <text x="30" y="171" class="code">PostModelRequest → token_usage</text>
+  <text x="30" y="195" class="hint">已完成的有效采样 → 追加 <tspan class="code">cache-usage.jsonl</tspan></text>
+  <text x="30" y="216" class="hint">按线程、请求和尝试去重 → 分别加总后相除</text>
+
+  <rect x="16" y="239" width="456" height="95" rx="10" class="tui"/>
+  <text x="30" y="267" class="heading blue">跑一次脚本</text>
+  <text x="458" y="267" text-anchor="end" class="hint">恢复会话读到累计快照</text>
+  <text x="30" y="294" class="code">codex exec --json → turn.completed.usage</text>
+  <text x="30" y="318" class="code hint">cached_input_tokens ÷ input_tokens</text>
+
+  <rect x="16" y="348" width="456" height="96" rx="10" class="tui"/>
+  <text x="30" y="376" class="heading blue">工作台取用量</text>
+  <text x="30" y="403" class="code">thread/tokenUsage/updated</text>
+  <text x="30" y="429" class="hint"><tspan class="code">tokenUsage.total</tspan> 累计 · <tspan class="code">tokenUsage.last</tspan> 最近一次</text>
+</svg>
