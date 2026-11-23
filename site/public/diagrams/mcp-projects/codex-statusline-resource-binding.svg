@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="472" viewBox="0 0 408 344" role="img" aria-labelledby="title desc">
+  <title id="title">MCP 资源地址如何接入 Codex 状态栏</title>
+  <desc id="desc">cache-stats 注册资源地址与读取回调的对应关系，并在工具的元数据里把同一个地址声明为 statusline 入口。Codex 通过 tools/list 发现入口，从 /statusline 选中提供方后保存服务名和工具名。</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #263950; font-size: 18px; }
+    .code { font-family: ui-monospace, Menlo, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace; font-size: 16px; }
+    .label { font-size: 16px; }
+    .heading { font-size: 20px; font-weight: 650; }
+    .blue { fill: #17487c; }
+    .green { fill: #1e634d; }
+    .purple { fill: #503b69; }
+    .arrow { fill: none; stroke: #6184ae; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+
+  <rect x=".5" y=".5" width="407" height="343" rx="16" fill="#fff" stroke="#d7e0ec"/>
+
+  <rect x="16" y="16" width="376" height="192" rx="11" fill="#eaf6ef" stroke="#d1e7db"/>
+  <text x="30" y="43" class="heading green">cache-stats · MCP 服务</text>
+  <text x="30" y="68" class="label green">自定义资源地址</text>
+  <rect x="28" y="77" width="352" height="29" rx="5" fill="#f1ecf8" stroke="#d6c8e6"/>
+  <text x="204" y="97" text-anchor="middle" class="code purple">ui://codex-cache-statusline/footer</text>
+
+  <rect x="30" y="114" width="77" height="23" rx="5" fill="#f0f5fc" stroke="#d7e0ec"/>
+  <text x="68.5" y="131" text-anchor="middle" class="code blue">MCP SDK</text>
+  <text x="116" y="131" class="code green">registerResource</text>
+  <text x="369" y="131" text-anchor="end" class="label">绑定回调</text>
+
+  <path d="M30 147H378" fill="none" stroke="#c6ded2"/>
+  <text x="30" y="171" class="label green">工具描述</text>
+  <text x="111" y="171" class="code purple">_meta["openai/ui"]</text>
+  <text x="30" y="194" class="code green">statusline</text>
+  <text x="139" y="194" class="label">指向同一个 URI</text>
+
+  <path d="M204 208v34m-4-4 4 4 4-4" class="arrow"/>
+  <text x="219" y="232" class="label blue"><tspan class="code blue">tools/list</tspan> 响应</text>
+
+  <rect x="16" y="248" width="376" height="80" rx="11" fill="#f0f5fc" stroke="#d7e0ec"/>
+  <text x="30" y="277" class="heading blue">Codex TUI</text>
+  <text x="155" y="277" class="code blue">/statusline</text>
+  <text x="274" y="277" class="label">选择提供方</text>
+  <text x="30" y="308" class="label blue">保存</text>
+  <text x="78" y="308" class="code">cache-stats / get_cache_stats</text>
+</svg>

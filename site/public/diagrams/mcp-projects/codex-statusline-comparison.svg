@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="620" height="610" viewBox="0 0 496 488" role="img" aria-labelledby="title desc">
   <title id="title">Codex 原生与自定义状态栏的数据流对照</title>
-  <desc id="desc">App Server 通知 TUI 累计用量、最近一次用量和上下文窗口大小。TUI 还有会话状态与已选字段。原生状态栏逐项取值，将有值的字段用中点拼接。默认字段是模型与推理、工作目录和线程名。原生开启主题色时降低饱和度，并按终端背景调整对比度。接入 cache-stats 后，TUI 发送状态栏快照，renderFooter 合并快照与 Hook 保存的最近采样，加入 CH 并返回 UI 树，props.color 选择主题色。两条路径都由 TUI 渲染页脚。</desc>
+  <desc id="desc">App Server 通知 TUI 累计用量、最近一次用量和上下文窗口大小。TUI 还有当前对话状态与已选字段。原生状态栏逐项取值，将有值的字段用中点拼接。默认字段是模型与推理、工作目录和线程名。原生开启主题色时降低饱和度，并按终端背景调整对比度。接入 cache-stats 后，快照随 TUI 的读取请求发出。renderFooter 合并快照与 Hook 保存到磁盘的最近采样，加入 CH 并返回 UI 树，props.color 选择主题色。两条路径都由 TUI 渲染页脚。</desc>
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #263950; font-size: 15px; }
     .code { font-family: ui-monospace, Menlo, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace; }
@@ -27,7 +27,7 @@
   <rect x="30" y="78" width="130" height="21" rx="4" class="structure-badge"/>
   <text x="95" y="93" class="code structure-label">TokenUsageInfo</text>
   <text x="174" y="93">累计用量 · 最近一次用量 · 窗口大小</text>
-  <text x="30" y="122">会话状态 · 模型、推理、速度、权限、运行状态</text>
+  <text x="30" y="122">当前对话 · 模型、推理、速度、权限、运行状态</text>
   <text x="30" y="148"><tspan class="code">tui.status_line</tspan> → 所选字段与顺序</text>
 
   <path d="M244 166v15H128v20m-4-4 4 4 4-4 M244 181h116v20m-4-4 4 4 4-4" class="arrow"/>
@@ -45,11 +45,11 @@
 
   <rect x="248" y="205" width="224" height="185" rx="11" class="mcp"/>
   <text x="262" y="232" class="heading green">接入 cache-stats</text>
-  <rect x="262" y="243" width="134" height="21" rx="4" class="structure-badge"/>
-  <text x="329" y="258" class="code structure-label">StatuslineState</text>
-  <text x="409" y="258" class="hint">快照</text>
+  <rect x="262" y="243" width="127" height="21" rx="4" class="structure-badge"/>
+  <text x="325.5" y="258" class="code structure-label">StatuslineState</text>
+  <text x="400" y="258" class="hint">随请求发</text>
   <rect x="262" y="272" width="196" height="23" rx="4" class="hook"/>
-  <text x="272" y="288" class="gold">＋ Hook 的最近采样 JSON</text>
+  <text x="272" y="288" class="gold">＋ Hook 采样文件</text>
   <text x="262" y="312"><tspan class="code">renderFooter</tspan> 合并两路</text>
   <text x="262" y="334">加入 <tspan class="code">CH</tspan> · 组装 UI 树</text>
   <text x="262" y="356" class="hint"><tspan class="code">props.color</tspan> 选择主题色</text>

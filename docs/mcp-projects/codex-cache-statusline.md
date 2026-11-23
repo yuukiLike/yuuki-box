@@ -1,7 +1,7 @@
 # Codex 缓存状态栏
 
 <figure class="statusline-preview">
-  <figcaption>Codex CLI 状态栏 · Catppuccin Mocha · 会话用量快照</figcaption>
+  <figcaption>Codex CLI 状态栏 · Catppuccin Mocha · 同一对话的用量示例</figcaption>
   <div class="statusline-preview-surface">
     <div class="statusline-preview-row" data-provider="native">
       <span class="statusline-preview-label">原生状态栏</span>
@@ -94,9 +94,21 @@ codex --enable tui_extensions_statusline
 
 ## 状态栏数据流
 
-[![App Server 将用量推给 TUI。原生栏直接取会话数据并拼接文本。接入后，renderFooter 将 TUI 快照与 Hook 的最近采样合并成 UI 树。两条路径都由 TUI 渲染页脚。](../../site/public/diagrams/mcp-projects/codex-statusline-comparison.svg)](../../site/public/diagrams/mcp-projects/codex-statusline-comparison.svg "查看原生与自定义状态栏对照图")
+[![App Server 将用量推给 TUI。原生栏直接取对话状态并拼接文本。接入后，renderFooter 将请求快照与 Hook 的磁盘采样合并成 UI 树。两条路径都由 TUI 渲染页脚。](../../site/public/diagrams/mcp-projects/codex-statusline-comparison.svg)](../../site/public/diagrams/mcp-projects/codex-statusline-comparison.svg "查看原生与自定义状态栏对照图")
 
 顶部预览已选用量字段。累计量用于 `in`、`out`、`used`，最近一次用量与窗口大小用于 `Context`。[原生取值](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/tui/src/chatwidget/status_surfaces.rs#L674-L756) · [默认字段](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/tui/src/chatwidget.rs#L473-L476)
+
+### 资源地址与页脚绑定
+
+MCP 服务可以自定义符合 URI 语法的资源地址。Codex 连接 `cache-stats` 后，用 URI 找到要读的资源。工具描述把这个地址声明为状态栏入口。[MCP URI 规范](https://modelcontextprotocol.io/specification/2025-11-25/server/resources#common-uri-schemes) · [Codex 状态栏约定](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/skills/src/assets/samples/create-statusline/SKILL.md)
+
+[![cache-stats 用 MCP SDK 的 registerResource 将 URI 绑定到读取回调，再在工具描述中用 statusline 指向同一个地址。Codex 通过 tools/list 找到这个入口，在 /statusline 选中后保存服务名和工具名。](../../site/public/diagrams/mcp-projects/codex-statusline-resource-binding.svg)](../../site/public/diagrams/mcp-projects/codex-statusline-resource-binding.svg "查看资源地址与页脚绑定图")
+
+### 会话与请求快照
+
+这里的 session 指当前对话，用 `thread.id` 标识。每次读取时，TUI 把当时的对话状态和栏目设置打包成一段 JSON，放进请求的 `_meta`。图中 `A` 代表线程 ID，`A.json` 是 Hook 写入磁盘的采样文件。[快照结构](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/tui/src/chatwidget/statusline_state.rs#L20-L72) · [Hook 源码](../../examples/mcp/codex-cache-statusline/src/latest-model-usage.ts)
+
+[![TUI 从当前对话 A 和栏目设置组装 StatuslineState，随读取请求发给 cache-stats。Hook 把线程 A 的最近采样写到 A.json。renderFooter 根据同一个线程 ID 合并请求数据和磁盘数据，返回排版 JSON，由 Codex TUI 画出页脚。](../../site/public/diagrams/mcp-projects/codex-statusline-session-snapshot.svg)](../../site/public/diagrams/mcp-projects/codex-statusline-session-snapshot.svg "查看会话、请求快照与采样文件图")
 
 <div class="heading-alias" id="codex-读取机制" aria-hidden="true"></div>
 
@@ -109,9 +121,9 @@ codex --enable tui_extensions_statusline
 
 [![TUI 通过 McpResourceReadParams 发送 StatuslineState。MCP 回调从请求元数据提取快照，renderFooter 用 thread.id 匹配采样 JSON。UI 树由 ReadResourceResult 的文本字段返回，再交给 TUI 校验和渲染。图末标出十项字段的来源。](../../site/public/diagrams/mcp-projects/codex-cache-statusline.svg)](../../site/public/diagrams/mcp-projects/codex-cache-statusline.svg "查看结构与字段来源 SVG 原图")
 
-<small>[TUI 用量通知](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/tui/src/chatwidget/protocol.rs#L59-L63) · [快照结构](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/tui/src/chatwidget/statusline_state.rs) · [读取与转发](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/tui/src/statusline_provider.rs#L185-L208) · [响应校验](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/tui/src/chatwidget/statusline_reader/resource.rs)</small>
+<small>[TUI 用量通知](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/tui/src/chatwidget/protocol.rs#L59-L63) · [读取与转发](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/tui/src/statusline_provider.rs#L185-L208) · [响应校验](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/tui/src/chatwidget/statusline_reader/resource.rs)</small>
 
-<small>[用量映射](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/codex-api/src/sse/responses.rs#L116-L148) · [Hook 源码](../../examples/mcp/codex-cache-statusline/src/latest-model-usage.ts) · [字段组装](../../examples/mcp/codex-cache-statusline/src/cache-stats-stdio.ts:52) · [资源回调](../../examples/mcp/codex-cache-statusline/src/cache-stats-stdio.ts:131)</small>
+<small>[用量映射](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/codex-api/src/sse/responses.rs#L116-L148) · [字段组装](../../examples/mcp/codex-cache-statusline/src/cache-stats-stdio.ts:52) · [资源回调](../../examples/mcp/codex-cache-statusline/src/cache-stats-stdio.ts:131)</small>
 
 <small>[原生配色](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/tui/src/bottom_pane/status_line_style.rs#L148-L165) · [UI 树配色](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/tui/src/ui_tree/theme.rs#L87-L104) · [Pi 页脚精度](https://github.com/earendil-works/pi/blob/v1.5.0/packages/coding-agent/src/modes/interactive/components/footer.ts)</small>
 

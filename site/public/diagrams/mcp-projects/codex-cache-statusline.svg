@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="620" height="2360" viewBox="0 0 496 1888" role="img" aria-labelledby="title desc">
   <title id="title">自定义状态栏的接口结构与字段来源</title>
-  <desc id="desc">蓝色标接口归属，紫色标数据结构。TUI 把 StatuslineState 放进 McpResourceReadParams 的请求元数据，App Server 将 URI 与元数据转给 MCP。资源回调提取快照，Hook 在另一条路径按线程原子替换最近一次采样。renderFooter 用快照的 thread.id 匹配采样文件，按选项生成 UI 树。资源回调把树放进 ReadResourceResult 的文本字段，App Server 转回 TUI 校验、渲染。图末列出十项字段的来源。</desc>
+  <desc id="desc">蓝色标接口归属，紫色标数据结构。工具描述的 _meta 声明状态栏资源地址。TUI 把临时组装的 StatuslineState 放进 McpResourceReadParams 的请求元数据，App Server 将 URI 与元数据转给 MCP。资源回调提取快照，Hook 在另一条路径按线程在磁盘上原子替换最近一次采样。renderFooter 用快照的 thread.id 匹配采样文件，按选项生成 UI 树。资源回调把树放进 ReadResourceResult 的文本字段，App Server 转回 TUI 校验、渲染。图末列出十项字段的来源。</desc>
   <style>
     text { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #20344a; }
     .code { font-family: ui-monospace, Menlo, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace; }
@@ -52,13 +52,13 @@
     <text x="30" y="64" class="code source">registerTool("get_cache_stats")</text>
     <use href="#mcp-sdk-badge" x="325" y="49"/>
   </g>
-  <text x="30" y="85" class="code source">_meta["openai/ui"].entrypoints · statusline</text>
+  <text x="30" y="85" class="source">工具 <tspan class="code">_meta["openai/ui"].entrypoints · statusline</tspan></text>
   <text x="30" y="106" class="code source">resourceUri = ui://codex-cache-statusline/footer</text>
   <path d="M244 120v18m-4-4 4 4 4-4" class="connector response"/>
   <text x="258" y="136" class="hint green">经 App Server 返回工具清单</text>
 
   <rect x="16" y="142" width="456" height="164" rx="11" class="tui"/>
-  <text x="30" y="166" class="heading blue">Codex TUI · 选择与快照</text>
+  <text x="30" y="166" class="heading blue">Codex TUI · 选择与请求快照</text>
   <rect x="322" y="151" width="136" height="20" rx="4" class="structure-badge"/>
   <text x="390" y="165" class="code structure-label">StatuslineState</text>
   <text x="30" y="188" class="code source">tui_extensions_statusline → /statusline</text>
@@ -113,7 +113,7 @@
   <rect x="30" y="520" width="198" height="20" rx="4" class="structure-badge"/>
   <text x="129" y="534" class="code structure-label">ReadResourceRequestParams</text>
   <text x="30" y="554" class="code source">uri · _meta</text>
-  <text x="30" y="575" class="source">SDK 按 URI 调用回调</text>
+  <text x="30" y="575" class="source">按已注册的 URI 调用回调</text>
 
   <rect x="248" y="466" width="224" height="119" rx="11" class="hook"/>
   <text x="262" y="491" class="heading gold">用量 Hook</text>
@@ -136,7 +136,7 @@
   <path d="M360 585v11m-4-4 4 4 4-4" class="connector file"/>
   <text x="374" y="596" class="hint gold">原子替换</text>
   <rect x="248" y="600" width="224" height="133" rx="11" class="hook"/>
-  <text x="262" y="622" class="heading gold">采样 JSON</text>
+  <text x="262" y="622" class="heading gold">磁盘采样文件</text>
   <text x="458" y="622" text-anchor="end" class="code hint gold">~/.codex/</text>
   <text x="262" y="642" class="code source">cache-statusline/</text>
   <text x="262" y="661" class="code source">&lt;thread_id&gt;.json</text>

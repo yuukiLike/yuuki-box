@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="719" viewBox="0 0 408 524" role="img" aria-labelledby="title desc">
+  <title id="title">Codex 会话、请求快照和 Hook 采样文件</title>
+  <desc id="desc">当前对话用线程 ID A 标识。TUI 每次读取时把当前对话状态和所选栏目打包成 StatuslineState，装入 mcpServer/resource/read 请求的 _meta。App Server 用 resources/read 转发给 cache-stats。Hook 另行把 A 的最近采样写成磁盘上的 A.json。renderFooter 用同一个 ID A 取采样数据，计算 CH 并返回排版 JSON，Codex TUI 将它渲染成页脚。</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #263950; font-size: 17px; }
+    .code { font-family: ui-monospace, Menlo, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace; font-size: 16px; }
+    .heading { font-size: 19px; font-weight: 650; }
+    .blue { fill: #17487c; }
+    .green { fill: #1e634d; }
+    .gold { fill: #744915; }
+    .purple { fill: #503b69; }
+    .tui { fill: #f0f5fc; stroke: #d7e0ec; }
+    .hook { fill: #fdf5e7; stroke: #efe1c8; }
+    .arrow { fill: none; stroke: #6184ae; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .disk-arrow { stroke: #9a7348; }
+    .reply-arrow { stroke: #4d816d; }
+  </style>
+
+  <rect x=".5" y=".5" width="407" height="523" rx="16" fill="#fff" stroke="#d7e0ec"/>
+
+  <rect x="16" y="16" width="181" height="68" rx="10" class="tui"/>
+  <text x="30" y="43" class="heading blue">对话 · session</text>
+  <text x="30" y="68" class="code">thread.id = A</text>
+
+  <rect x="211" y="16" width="181" height="68" rx="10" class="tui"/>
+  <text x="225" y="43" class="heading blue">TUI 栏目设置</text>
+  <text x="225" y="68">选择与顺序</text>
+
+  <path d="M106 84v12h98m98-12v12h-98v13m-4-4 4 4 4-4" class="arrow"/>
+
+  <rect x="16" y="114" width="376" height="113" rx="11" fill="#f1ecf8" stroke="#d6c8e6"/>
+  <text x="30" y="141" class="heading purple">本次读取的快照</text>
+  <text x="378" y="141" text-anchor="end" class="code purple">StatuslineState</text>
+  <text x="30" y="168" class="code purple">thread</text>
+  <text x="117" y="168">ID 为 A · 模型 · 用量</text>
+  <text x="30" y="191" class="code purple">config</text>
+  <text x="117" y="191">已选栏目和顺序</text>
+  <text x="30" y="214" class="purple">随读取请求放进 <tspan class="code purple">_meta</tspan></text>
+
+  <path d="M106 227v20m-4-4 4 4 4-4" class="arrow"/>
+  <text x="121" y="245" class="code blue">mcpServer/resource/read</text>
+  <rect x="16" y="252" width="181" height="69" rx="10" class="tui"/>
+  <text x="30" y="279" class="heading blue">App Server 转发</text>
+  <text x="30" y="305" class="code blue">resources/read</text>
+
+  <rect x="211" y="252" width="181" height="37" rx="10" class="hook"/>
+  <text x="301.5" y="276" text-anchor="middle" class="code gold">PostModelRequest</text>
+  <path d="M302 289v27m-4-4 4 4 4-4" class="arrow disk-arrow"/>
+  <text x="319" y="309" class="gold">写入</text>
+  <rect x="211" y="321" width="181" height="58" rx="10" class="hook"/>
+  <text x="225" y="345" class="code gold">A.json</text>
+  <text x="304" y="345" class="gold">磁盘文件</text>
+  <text x="225" y="367">最近采样用量</text>
+
+  <path d="M106 321v70m-4-4 4 4 4-4" class="arrow"/>
+  <path d="M302 379v12m-4-4 4 4 4-4" class="arrow disk-arrow"/>
+
+  <rect x="16" y="396" width="376" height="60" rx="10" fill="#eaf6ef" stroke="#d1e7db"/>
+  <text x="30" y="421" class="heading green">cache-stats</text>
+  <text x="166" y="421" class="code green">renderFooter</text>
+  <text x="30" y="444">按线程 ID 合并两路数据，算出 CH</text>
+
+  <path d="M204 456v16m-4-4 4 4 4-4" class="arrow reply-arrow"/>
+  <rect x="16" y="477" width="376" height="31" rx="9" class="tui"/>
+  <text x="30" y="498" class="heading blue">Codex TUI</text>
+  <text x="155" y="498">解析排版 JSON，渲染页脚</text>
+</svg>
