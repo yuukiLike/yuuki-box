@@ -12,8 +12,7 @@
    `pnpm mcp:codex-records:build`
 3. [Codex 缓存状态栏](codex-cache-statusline.md) · 编译服务，在 Codex CLI 0.171.0 的实验页脚查看输入缓存命中率。<br>
    `pnpm mcp:codex-cache-statusline:build`
-4. [本地天气 MCP](../ai-from-scaling/07-weatherkit-mcp.md) · 用离线样本筛选出门时段，实时查询需配置 WeatherKit。<br>
-   `pnpm mcp:local-weather:offline`
+4. [本地天气 MCP](../ai-from-scaling/07-weatherkit-mcp.md) · 查询 WeatherKit 真实预报，筛选出门时段。
 5. [Blender MCP](../ai-from-scaling/05-blender-mcp.md) · 调用本机 Blender 生成托盘并导出 STL。<br>
    `pnpm mcp:blender-tray:demo`
 6. [GitHub MCP](../ai-from-scaling/06-github-lab-mcp.md) · 用同一条回归断言验证修复，需 Git 和 GitHub 网络。<br>

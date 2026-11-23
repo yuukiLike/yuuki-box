@@ -13,7 +13,7 @@ export const learningSteps = {
   'ai-from-scaling/04-experiments': ['核对真实模型的接入条件。', '已有配置与缺失条件均已列明。'],
   'ai-from-scaling/05-blender-mcp': ['核对 Blender 运行条件并执行演示。', '已找到生成文件并核对其路径。', '1. 运行：找到真正生成的文件'],
   'ai-from-scaling/06-github-lab-mcp': ['执行示例并检查报告中的基线结果。', '已找到同一断言在修复前后的结果。', '1. 运行：先取得一份真实报告'],
-  'ai-from-scaling/07-weatherkit-mcp': ['运行离线天气样本，核对地点与出门时段。', '地点、时区、连续时长与 `mode=fixture` 均可核对。', '1. 离线样本验证'],
+  'ai-from-scaling/07-weatherkit-mcp': ['配置 WeatherKit，为一个地点查询真实天气。', '返回 `source.mode=live`、天气时间和 Apple Weather 来源。', '准备 Apple 配置'],
   'ai-from-scaling/07-music-space-mcp': ['运行示例并打开钢琴排练台。', '已定位一个小节并独听一条声部。'],
   'ai-from-scaling/08-music-photo-mcp': ['打开舞台预演台并查看整体机位。', '音箱位置调整与工具调用回执一致。'],
   'ai-from-scaling/extra-mcp-typescript': ['在 `contracts.ts` 找到 `next` 的 Zod 规则，再对照服务端的 `inputSchema`。', '能说明为什么只含空白的字符串符合类型，却被运行时拒绝。', 'Zod 与运行时校验'],

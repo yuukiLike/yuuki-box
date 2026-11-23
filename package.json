@@ -22,7 +22,6 @@
     "mcp:codex-cache-statusline:check": "pnpm --dir examples/mcp/codex-cache-statusline check",
 
     "mcp:local-weather:install": "pnpm --dir examples/mcp/local-weather install --frozen-lockfile",
-    "mcp:local-weather:offline": "pnpm --dir examples/mcp/local-weather demo",
     "mcp:local-weather:live": "pnpm --dir examples/mcp/local-weather live",
     "mcp:local-weather:build": "pnpm --dir examples/mcp/local-weather build",
     "mcp:local-weather:check": "pnpm --dir examples/mcp/local-weather check",

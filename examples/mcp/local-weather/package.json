@@ -9,7 +9,6 @@
     "start": "node --env-file-if-exists=.env --enable-source-maps dist/src/stdio.js",
     "typecheck": "tsc --noEmit",
     "build": "tsc",
-    "demo": "pnpm run build && node --enable-source-maps dist/src/demo.js",
     "live": "pnpm run build && node --env-file=.env --enable-source-maps dist/src/live.js",
     "test": "pnpm run build && node --enable-source-maps --test dist/tests/*.test.js",
     "check": "pnpm run typecheck && pnpm run test"
