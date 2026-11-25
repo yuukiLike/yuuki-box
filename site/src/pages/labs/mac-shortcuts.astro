@@ -1,0 +1,235 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import ReadingSkinProvider from '../../components/ReadingSkinProvider.astro';
+import '../../styles/custom.css';
+
+const title = 'Mac 快捷指令';
+const shortcut = '保存岗位截图';
+const template = '收进 JD 盒子.shortcut';
+const inbox = 'ForJob Inbox';
+const shareGuide = 'https://support.apple.com/zh-cn/guide/shortcuts-mac/apd163eb9f95/mac';
+const importGuide = 'https://support.apple.com/zh-cn/guide/shortcuts-mac/apd02bffbaac/mac';
+const publishGuide = 'https://support.apple.com/zh-cn/guide/shortcuts-mac/apdf01f8c054/mac';
+
+const steps = [
+  {
+    name: '接收图像', icon: 'seti:image', tone: 'sky', file: 'JD.jpg',
+    settings: [
+      ['详细信息', '勾选「在共享表单中显示」'],
+      ['接受的输入', '图像'],
+    ],
+  },
+  {
+    name: '转换图像', icon: 'document', tone: 'pink', file: 'JD.png',
+    settings: [
+      ['输入', '快捷指令输入'],
+      ['格式', 'PNG'],
+    ],
+  },
+  {
+    name: '保存文件', icon: 'seti:folder', tone: 'emerald', file: 'JD.png', folder: inbox,
+    settings: [
+      ['输入', '转换后的图像'],
+      ['询问保存位置', '关闭'],
+      ['保存位置', `选择 ${inbox}（先在访达新建）`],
+      ['如果文件存在则覆盖', '关闭'],
+    ],
+  },
+] as const;
+---
+
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-reading-skin="classic">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | Yuuki 学习手记</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <ReadingSkinProvider />
+  </head>
+  <body>
+    <main data-pagefind-body>
+      <header class="page-header">
+        <a class="back" href="/" aria-label="返回文档目录"><Icon name="left-arrow" size="1.1rem" /></a>
+        <h1>{title}</h1>
+      </header>
+
+      <section aria-labelledby="example-title">
+        <div class="example-header">
+          <h2 id="example-title">{shortcut}</h2>
+          <a class="create" href="shortcuts://create-shortcut" aria-label="在 Mac 上新建快捷指令">
+            新建快捷指令 <Icon name="external" size=".85rem" />
+          </a>
+        </div>
+
+        <ol class="workflow" role="list">
+          {steps.map((step, index) => (
+            <li>
+              <details class="step" name="shortcut-steps" data-tone={step.tone} open={index === 0}>
+                <summary>
+                  <span class="step-icon"><Icon name={step.icon} size="1.2rem" /></span>
+                  <strong>{step.name}</strong>
+                  <code class="step-result">{'folder' in step ? step.folder : step.file}</code>
+                  <Icon name="down-caret" class="chevron" size="1rem" />
+                </summary>
+                <div class="step-body">
+                  <dl class="settings">
+                    {step.settings.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+                  </dl>
+                  <figure class="sample" aria-label="示例输出">
+                    <Icon name={step.icon} size="1.8rem" />
+                    <code>{step.file}</code>
+                  </figure>
+                </div>
+              </details>
+            </li>
+          ))}
+        </ol>
+
+        <dl class="paths">
+          <div><dt>试运行</dt><dd>照片选图 → 共享 → 快捷指令 → <span class="shortcut-name">{shortcut}</span> → 完成</dd></div>
+          <div><dt>入库</dt><dd>{inbox} → for-job 收件箱导入器</dd></div>
+        </dl>
+        <a class="reference" href={shareGuide}>Apple 共享设置</a>
+      </section>
+
+      <details class="more">
+        <summary>一键导入</summary>
+        <dl class="paths">
+          <div><dt>for-job 模板</dt><dd><code>docs/public/shortcuts/{template}</code></dd></div>
+          <div><dt>本机导入</dt><dd>在访达双击模板，添加后选定收件箱</dd></div>
+          <div><dt>生成链接</dt><dd>共享 → 拷贝 iCloud 链接</dd></div>
+          <div><dt>一键入口</dt><dd>导入按钮 → iCloud 链接 → 获取快捷指令</dd></div>
+        </dl>
+        <div class="references"><a href={importGuide}>Apple 导入</a><a href={publishGuide}>Apple 分享</a></div>
+      </details>
+
+      <details class="more">
+        <summary>后续设想</summary>
+        <ul class="ideas">
+          <li>招聘链接 → 提取 URL → 我的收藏</li>
+          <li>面试邮件 → 确认时间 → 提醒事项</li>
+        </ul>
+      </details>
+    </main>
+  </body>
+</html>
+
+<style>
+  body {
+    margin: 0;
+    background: var(--sl-color-black);
+    color: var(--sl-color-white);
+    font-family: var(--sl-font);
+  }
+  main { max-width: 40rem; margin-inline: auto; padding: clamp(1.5rem, 6vw, 4rem) 1rem 3rem; }
+  .page-header, .example-header { display: flex; align-items: center; gap: .65rem; }
+  .page-header { margin-bottom: 1.5rem; }
+  .example-header { flex-wrap: wrap; justify-content: space-between; margin-bottom: .65rem; }
+  h1, h2 { margin: 0; line-height: 1.3; font-weight: 650; }
+  h1 { font-size: clamp(1.5rem, 3vw, 1.9rem); }
+  h2 { font-size: 1.05rem; }
+  a { color: var(--sl-color-accent-high); text-underline-offset: .15em; }
+  .back, .create {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: .4rem;
+    min-height: 2.75rem;
+    box-sizing: border-box;
+    border: 1px solid var(--yuuki-border);
+    border-radius: .6rem;
+    text-decoration: none;
+  }
+  .back { width: 2.75rem; color: var(--sl-color-gray-2); }
+  .create { padding-inline: .7rem; font-size: .8rem; }
+  :is(.back, .create):hover { background: var(--yuuki-hover); }
+  :is(a, summary):focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: 3px; }
+  code { font: .85em var(--sl-font-mono); overflow-wrap: anywhere; }
+
+  .workflow { display: grid; gap: .65rem; margin: 0; padding: 0; list-style: none; }
+  .workflow li { position: relative; min-width: 0; }
+  .workflow li + li::before {
+    content: '';
+    position: absolute;
+    inset-block-start: -.65rem;
+    inset-inline-start: 1.75rem;
+    height: .65rem;
+    border-inline-start: 1px solid var(--sl-color-gray-5);
+  }
+  .step { border: 1px solid var(--yuuki-border); border-radius: .65rem; }
+  .step[data-tone='sky'] { --step-color: var(--topic-sky); }
+  .step[data-tone='pink'] { --step-color: var(--topic-pink); }
+  .step[data-tone='emerald'] { --step-color: var(--topic-emerald); }
+  .step[open] { border-color: color-mix(in srgb, var(--step-color) 55%, var(--yuuki-border)); }
+  .step summary {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: .65rem;
+    padding: .6rem .85rem;
+    border-radius: .65rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  .step summary::-webkit-details-marker { display: none; }
+  .step summary:hover { background: var(--yuuki-hover); }
+  .step[open] summary { border-end-start-radius: 0; border-end-end-radius: 0; }
+  .step summary strong { font-size: .93rem; font-weight: 650; }
+  .step-icon {
+    display: grid;
+    place-items: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: .42rem;
+    background: color-mix(in srgb, var(--step-color) 14%, var(--sl-color-black));
+    color: var(--step-color);
+  }
+  .step-result { color: var(--sl-color-gray-3); font-size: .76rem; }
+  .step[open] :global(.chevron) { transform: rotate(180deg); }
+  .step-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(5.5rem, .3fr);
+    align-items: stretch;
+    gap: .85rem;
+    padding: .8rem .85rem;
+    border-top: 1px solid var(--yuuki-border);
+  }
+  .settings, .paths { display: grid; gap: .35rem; margin: 0; font-size: .83rem; line-height: 1.6; }
+  .settings > div, .paths > div { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); gap: .6rem; }
+  .settings > div { grid-template-columns: 7.6rem minmax(0, 1fr); }
+  dt { color: var(--sl-color-gray-3); }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  .sample {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: .25rem;
+    margin: 0;
+    min-height: 3.5rem;
+    border-radius: .5rem;
+    background: var(--yuuki-panel);
+    color: var(--step-color);
+  }
+  .sample code { color: var(--sl-color-gray-2); font-size: .72rem; }
+
+  .paths { margin-top: .75rem; }
+  section .paths > div { grid-template-columns: 3.25rem minmax(0, 1fr); }
+  .shortcut-name { white-space: nowrap; }
+  .reference, .references { display: flex; gap: .8rem; width: fit-content; margin-block: .4rem .75rem; font-size: .75rem; }
+  .more { border-top: 1px solid var(--yuuki-border); }
+  .more summary { box-sizing: border-box; min-height: 2.75rem; padding-block: .7rem; cursor: pointer; font-size: .85rem; }
+  .more .paths { margin-top: 0; }
+  .ideas { margin: 0 0 .75rem; padding-inline-start: 1.2rem; font-size: .83rem; line-height: 1.8; }
+
+  @media (max-width: 32rem) {
+    .step summary { column-gap: .4rem; padding-inline: .6rem; }
+    .step-body { padding-inline: .6rem; }
+    .paths > div { grid-template-columns: 4.75rem minmax(0, 1fr); gap: .45rem; }
+  }
+  @media (max-width: 25rem) {
+    .step-body { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+    .sample { grid-auto-flow: column; align-content: center; align-items: center; gap: .5rem; }
+  }
+</style>
