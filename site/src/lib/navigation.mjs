@@ -25,6 +25,7 @@ const page = (slug, label, tags, sidebarLabel) => ({ slug, label, tags, sidebarL
 /** @type {NavigationItem[]} */
 export const navigation = [
   { label: '文档目录', link: '/', color: 'sky', tags: [] },
+  { label: 'Mac 终端命令', link: '/labs/mac-terminal/', tags: [] },
   { ...page('ai-from-scaling', '四小时路线：模型基础与 Agent 入门', ['跨专题导读']), color: 'sky' },
   { ...page('learning/ai-frontend-intersections', '联读指南：前端与 AI 实验', ['跨专题导读']), color: 'sky' },
   {
