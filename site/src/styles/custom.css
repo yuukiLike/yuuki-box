@@ -334,18 +334,28 @@ h1#_top { font-weight: 650; line-height: 1.45; text-wrap: balance; }
 .sl-markdown-content table { font-size: .875rem; line-height: 1.8; }
 .sl-markdown-content th { background: var(--yuuki-panel); }
 .sl-markdown-content th, .sl-markdown-content td { border-bottom-color: var(--yuuki-border); }
-.sl-markdown-content .learning-map-table { overflow-x: auto; }
-.sl-markdown-content .learning-map-table:focus-visible {
+.sl-markdown-content :is(.learning-map-table, .table-scroll) { overflow-x: auto; }
+.sl-markdown-content :is(.learning-map-table, .table-scroll):focus-visible {
   outline: 2px solid var(--sl-color-accent);
   outline-offset: 3px;
 }
-.sl-markdown-content .learning-map-table table {
+.sl-markdown-content :is(.learning-map-table, .table-scroll) table {
   display: table;
-  table-layout: fixed;
   width: 100%;
+}
+.sl-markdown-content .learning-map-table table {
+  table-layout: fixed;
   min-width: 48rem;
 }
-.sl-markdown-content .learning-map-table :is(th, td) { vertical-align: top; }
+.sl-markdown-content .table-scroll table { min-width: 42rem; }
+.sl-markdown-content :is(.learning-map-table, .table-scroll) :is(th, td) { vertical-align: top; }
+.sl-markdown-content .table-scroll :is(th, td:first-child) { white-space: nowrap; }
+.sl-markdown-content .table-scroll tr > :first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  background-color: var(--disclosure-surface, var(--sl-color-bg));
+}
+.sl-markdown-content .table-scroll th:first-child { background-color: var(--yuuki-panel); }
 .sl-markdown-content .learning-map-table :is(th, td):nth-child(1) { width: 6.5rem; white-space: nowrap; }
 .sl-markdown-content .learning-map-table :is(th, td):nth-child(2) { width: 8rem; white-space: nowrap; }
 .sl-markdown-content .learning-map-table :is(th, td):nth-child(3) { width: 42%; }

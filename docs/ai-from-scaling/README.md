@@ -2,15 +2,6 @@
 
 训练一个字符模型，再用现成模型运行 Agent 工具循环。两项实验互不依赖，需基础 JavaScript 和终端操作。
 
-<div class="heading-alias" id="mcp-练习怎么选" aria-hidden="true"></div>
-<div class="heading-alias" id="音乐-mcp选修" aria-hidden="true"></div>
-<div class="heading-alias" id="音乐-mcp" aria-hidden="true"></div>
-<div class="heading-alias" id="番外工具调用怎样长成-agent" aria-hidden="true"></div>
-
-## MCP 练习路线
-
-先运行[最简 demo](00-minimal-mcp.md)，再用[记录服务](00-codex-mcp.md)完成跨会话保存与取回。已有工具调用经验，可以直接从记录服务开始。[MCP 案例顺序](../mcp-projects/README.md)
-
 ## 四小时跨专题路线
 
 共 240 分钟，含 30 分钟休息与提问；MCP 实验另计。
@@ -30,7 +21,6 @@
 
 ## 实验产物
 
-- MCP 记录服务。观察工具发现、调用与文件持久化，运行命令见 [MCP 案例](../mcp-projects/README.md)。
 - [字符语言模型](02-train-a-model.md) · 用上下文分数表预测，按 loss 更新参数，再生成短句。<br>
   `pnpm model:train-character-model`
 - [工具调用 Harness](03-build-a-harness.md) · 读活动计划、算预算、审批保存，处理限额、取消与结果。<br>
@@ -57,11 +47,19 @@ node --version
 
 ## 验收标准
 
-- MCP 验收：Codex 可调用自建 Server，工具结果来源清楚。
 - 比较训练前后输出；只改变上下文再生成，区分输入变化与参数更新。
 - 能沿着 `assistant.tool_calls → 本地执行 → tool 结果 → 下一轮模型请求` 追踪一次任务。
 - 能让保存请求被拒绝，也能经审批后创建文件，并核对文件内容。
 - 能区分模型回答结束、工具执行成功，以及用户任务确实完成。
+
+<div class="heading-alias" id="mcp-练习怎么选" aria-hidden="true"></div>
+<div class="heading-alias" id="音乐-mcp选修" aria-hidden="true"></div>
+<div class="heading-alias" id="音乐-mcp" aria-hidden="true"></div>
+<div class="heading-alias" id="番外工具调用怎样长成-agent" aria-hidden="true"></div>
+
+## MCP 练习路线
+
+选修从[最简 demo](00-minimal-mcp.md)开始，观察工具发现、保存文件和重启取回。熟悉工具调用后，可直接用[记录服务](00-codex-mcp.md)让 Codex 在新会话里取回同一份记录。[MCP 案例顺序](../mcp-projects/README.md)
 
 <div class="heading-alias" id="学完以后接到哪里" aria-hidden="true"></div>
 

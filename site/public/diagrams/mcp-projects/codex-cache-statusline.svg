@@ -104,13 +104,13 @@
     <text x="465" y="214" class="code green">registerTool</text>
     <text x="715" y="214">公开工具 <tspan class="code">get_cache_stats</tspan> 的描述</text>
     <text x="465" y="247" class="code purple">_meta["openai/ui"].entrypoints</text>
-    <text x="880" y="247">声明 <tspan class="code green">statusline</tspan> 入口指向该 URI</text>
+    <text x="880" y="247">工具描述中的页脚入口</text>
     <rect x="465" y="265" width="853" height="34" rx="6" class="structure"/>
     <text x="479" y="289" class="code purple">resourceUri = ui://codex-cache-statusline/footer</text>
 
     <path d="M891 313v37" class="flow to-mcp"/>
     <text x="869" y="340" text-anchor="end" class="small blue">MCP 标准方法</text>
-    <text x="913" y="340" class="small green"><tspan class="code small">tools/list</tspan> 回包经 App Server 到 TUI</text>
+    <text x="913" y="340" class="small green"><tspan class="code small">tools/list</tspan> 响应 · 服务给 Codex 页脚地址</text>
 
     <rect x="0" y="358" width="1344" height="121" rx="14" class="tui"/>
     <text x="26" y="396" class="heading blue">Codex 终端界面（TUI）</text>
@@ -173,7 +173,7 @@
     <text x="1318" y="297" text-anchor="end" class="code purple">StatuslineState</text>
     <text x="490" y="334"><tspan class="code purple">thread</tspan>　ID A、模型、用量、权限、运行状态</text>
     <text x="490" y="366"><tspan class="code purple">config.statusline_items</tspan>　栏目和顺序</text>
-    <text x="490" y="398">临时 JSON 放入这次读取请求的元数据</text>
+    <text x="490" y="398">Codex 在本次读取请求中带上这份 JSON</text>
     <text x="490" y="430" class="code purple">_meta["com.openai/codex-statusline-state"]</text>
 
     <path d="M904 448v23H431v18" class="flow to-codex"/>

@@ -1,3 +1,9 @@
+---
+next:
+  link: /kv-cache/04-deepseek-harness/
+  label: DeepSeek Harness 怎样保住请求前缀
+---
+
 # 从前缀复用回到 Yuuki
 
 [专题入口](README.md) · [上一篇 因果 Attention 与 KV Cache](02-attention-and-kv.md) · [下一篇 DeepSeek Harness](04-deepseek-harness.md)

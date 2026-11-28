@@ -1,43 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="472" viewBox="0 0 408 344" role="img" aria-labelledby="title desc">
-  <title id="title">MCP 资源地址如何接入 Codex 状态栏</title>
-  <desc id="desc">cache-stats 注册资源地址与读取回调的对应关系，并在工具的元数据里把同一个地址声明为 statusline 入口。Codex 通过 tools/list 发现入口，从 /statusline 选中提供方后保存服务名和工具名。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="491" viewBox="0 0 408 358" role="img" aria-labelledby="title desc">
+  <title id="title">Codex 与 cache-stats 的两处 _meta</title>
+  <desc id="desc">发现页脚时，cache-stats 在 tools/list 响应中给 Codex 工具描述，工具的 _meta 指向页脚 URI。选中后，Codex 刷新时向服务发送 resources/read，读取请求的 _meta 带当前线程、模型和已选栏目。服务返回排版内容，Codex 负责绘制。</desc>
   <style>
-    text { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #263950; font-size: 18px; }
-    .code { font-family: ui-monospace, Menlo, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace; font-size: 16px; }
-    .label { font-size: 16px; }
-    .heading { font-size: 20px; font-weight: 650; }
+    text { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #263950; font-size: 16px; }
+    .code { font-family: ui-monospace, Menlo, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace; font-size: 15px; }
+    .heading { font-size: 18px; font-weight: 650; }
     .blue { fill: #17487c; }
     .green { fill: #1e634d; }
     .purple { fill: #503b69; }
-    .arrow { fill: none; stroke: #6184ae; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .flow { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   </style>
 
-  <rect x=".5" y=".5" width="407" height="343" rx="16" fill="#fff" stroke="#d7e0ec"/>
+  <rect x=".5" y=".5" width="407" height="357" rx="16" fill="#fff" stroke="#d7e0ec"/>
+  <rect x="14" y="14" width="165" height="42" rx="8" fill="#f0f5fc" stroke="#c6d8ec"/>
+  <text x="96" y="41" text-anchor="middle" class="heading blue">Codex CLI</text>
+  <rect x="229" y="14" width="165" height="42" rx="8" fill="#eaf6ef" stroke="#c6ded2"/>
+  <text x="311" y="41" text-anchor="middle" class="heading green">cache-stats 服务</text>
 
-  <rect x="16" y="16" width="376" height="192" rx="11" fill="#eaf6ef" stroke="#d1e7db"/>
-  <text x="30" y="43" class="heading green">cache-stats · MCP 服务</text>
-  <text x="30" y="68" class="label green">自定义资源地址</text>
-  <rect x="28" y="77" width="352" height="29" rx="5" fill="#f1ecf8" stroke="#d6c8e6"/>
-  <text x="204" y="97" text-anchor="middle" class="code purple">ui://codex-cache-statusline/footer</text>
+  <path d="M30 56V336 M378 56V336" fill="none" stroke="#c7d2df" stroke-dasharray="3 5"/>
+  <g text-anchor="middle">
+    <text x="204" y="83" class="green">发现 · <tspan class="code green">tools/list</tspan> 响应</text>
+    <path d="M378 95H31m7-5-7 5 7 5" class="flow" stroke="#36715b"/>
+    <text x="204" y="120" class="purple">工具描述中的 <tspan class="code purple">_meta["openai/ui"]</tspan></text>
+    <text x="204" y="142">服务给出页脚 URI</text>
 
-  <rect x="30" y="114" width="77" height="23" rx="5" fill="#f0f5fc" stroke="#d7e0ec"/>
-  <text x="68.5" y="131" text-anchor="middle" class="code blue">MCP SDK</text>
-  <text x="116" y="131" class="code green">registerResource</text>
-  <text x="369" y="131" text-anchor="end" class="label">绑定回调</text>
+    <rect x="65" y="155" width="278" height="29" rx="6" fill="#f0f5fc"/>
+    <text x="204" y="175" class="blue">在 <tspan class="code blue">/statusline</tspan> 选中提供方</text>
 
-  <path d="M30 147H378" fill="none" stroke="#c6ded2"/>
-  <text x="30" y="171" class="label green">工具描述</text>
-  <text x="111" y="171" class="code purple">_meta["openai/ui"]</text>
-  <text x="30" y="194" class="code green">statusline</text>
-  <text x="139" y="194" class="label">指向同一个 URI</text>
+    <text x="204" y="209" class="blue">刷新 · <tspan class="code blue">resources/read</tspan> 请求</text>
+    <path d="M30 221H377m-7-5 7 5-7 5" class="flow" stroke="#4976a6"/>
+    <text x="204" y="247" class="purple">读取请求的 <tspan class="code purple">_meta</tspan> 带当前快照</text>
+    <text x="204" y="270">线程 ID、模型和所选栏目</text>
 
-  <path d="M204 208v34m-4-4 4 4 4-4" class="arrow"/>
-  <text x="219" y="232" class="label blue"><tspan class="code blue">tools/list</tspan> 响应</text>
-
-  <rect x="16" y="248" width="376" height="80" rx="11" fill="#f0f5fc" stroke="#d7e0ec"/>
-  <text x="30" y="277" class="heading blue">Codex TUI</text>
-  <text x="155" y="277" class="code blue">/statusline</text>
-  <text x="274" y="277" class="label">选择提供方</text>
-  <text x="30" y="308" class="label blue">保存</text>
-  <text x="78" y="308" class="code">cache-stats / get_cache_stats</text>
+    <text x="204" y="304" class="green">读取结果 · <tspan class="code green">contents[0].text</tspan></text>
+    <path d="M378 316H31m7-5-7 5 7 5" class="flow" stroke="#36715b"/>
+    <text x="204" y="341">服务返回页脚内容，Codex 绘制</text>
+  </g>
 </svg>

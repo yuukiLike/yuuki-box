@@ -1,35 +1,20 @@
 # AI Hooks：Claude Code、DeepSeek Harness 与 Codex
 
-Hook（钩子）是<mark class="key">宿主在生命周期节点自动调用的程序</mark>，可在工具执行前检查、执行后记录、任务结束前核对验收。
+Codex 准备执行 `echo HOOK_DEMO_BLOCK`。本例的检查规则启用后，Codex 会先把命令交给脚本。脚本发现 `HOOK_DEMO_BLOCK`，返回 `deny`，Codex 就拦下这次调用。
 
-以调用记录与演示命令拒绝比较三种实现：记录调用，拒绝含 `HOOK_DEMO_BLOCK` 的命令。
+**Hook（钩子）把处理程序接在宿主指定的时刻。** 这里的宿主是 Codex，时刻是工具执行前，事件名叫 `PreToolUse`。先用两条模拟命令观察脚本的决定，再把它接入客户端。
 
-资料核对：**2026-10-31**。Claude Code、Codex 据官方文档，面向本地客户端；DeepSeek 指官方 Harness（`dsh`），固定于 [`ce7073d`](https://github.com/deepseek-ai/deepseek-harness/tree/ce7073d51254c26cd63b22a60835b8f948deb447)。示例未在本仓库启用。
+Claude Code 与 Codex 共用本例脚本。DeepSeek Harness（`dsh`）的同一条规则用插件实现，见下文对照。
 
 <div class="heading-alias" id="先看它插在什么位置" aria-hidden="true"></div>
 
 ## 触发位置
 
-```text
-用户提交任务
-  → 宿主接收输入
-  → 模型决定调用工具
-  → 执行前 hook：检查参数，必要时拒绝
-  → 宿主按权限策略执行工具
-  → 执行后 hook：观察或处理结果
-  → 模型根据结果继续工作
-  → 准备结束时的 hook：判断是否还要继续
-```
+1. 模型提出工具调用。Codex 在执行前触发 **事件** `PreToolUse`。
+2. 配置里的 **matcher** 按工具名筛选。`^Bash$` 选中终端调用。
+3. Codex 把调用参数交给**处理程序（handler）**。本例脚本读取具体命令，记录事件，再返回决定。
 
-Hook 有三个要素：
-
-| 要素 | 含义 | 例子 |
-| --- | --- | --- |
-| Event：何时触发 | 生命周期节点 | `PreToolUse`：执行前 |
-| Matcher：筛选调用 | 在事件内筛选 | 仅匹配 `Bash` |
-| Handler：执行什么 | 脚本、服务或插件 | 读参数，返回决定 |
-
-<mark class="caution">Matcher 匹配工具名，不检查命令内容</mark>。`Bash` 选中终端工具，handler 再查参数；各宿主的输入和输出格式不同。
+要记录工具结果，可以接在执行后。要在任务收尾时检查验收条件，可以接 `Stop`。
 
 <div class="heading-alias" id="第一个实验先读懂输入与输出" aria-hidden="true"></div>
 
@@ -80,20 +65,21 @@ const output = blocked ? {
 process.stdout.write(JSON.stringify(output) + '\n');
 ```
 
-`{}` 不作额外决定，继续原权限流程，并非批准；拒绝输出 `deny`。两家仅此处的 `PreToolUse` 格式兼容。
-
-先模拟事件，不调用模型或执行其中命令：
+先在终端把两条模拟事件送给脚本。引号里的 `echo` 是交给脚本检查的数据。
 
 ```sh
 printf '%s\n' '{"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"echo HOOK_DEMO_OK"}}' | node hook-lab/demo-hook.mjs
 printf '%s\n' '{"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"echo HOOK_DEMO_BLOCK"}}' | node hook-lab/demo-hook.mjs
 ```
 
-预期第一条输出 `{}`，第二条含 `permissionDecision: "deny"`，日志新增两条。这里只验证脚本，尚未验证客户端加载。
+- **普通命令**返回 `{}`。接入客户端后，这个结果会让调用继续走原有权限检查。
+- **带标记的命令**返回 `permissionDecision: "deny"`。接入客户端后，这个决定会拦下调用。
 
-### Claude Code：把脚本接到 PreToolUse
+`hook-lab/events.jsonl` 应新增两条记录，说明脚本收到了两次事件。接下来任选一个客户端，核对工具的实际执行结果。
 
-将配置合并到练习项目 `.claude/settings.local.json`；保留已有设置，替换脚本绝对路径并保留两侧引号。
+### 把脚本接到客户端
+
+Claude Code 和 Codex 都能读取下面这段配置。先替换脚本绝对路径，保留路径两侧的引号。`^Bash$` 匹配终端工具，`timeout` 单位为秒。
 
 ```json
 {
@@ -114,21 +100,28 @@ printf '%s\n' '{"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{
 }
 ```
 
-`^Bash$` 完整匹配工具名，`timeout` 单位为秒。在 `/hooks` 确认配置被发现后发送：
+<div class="heading-alias" id="claude-code把脚本接到-pretooluse" aria-hidden="true"></div>
 
-> 请分别通过终端工具运行 `echo HOOK_DEMO_OK` 和 `echo HOOK_DEMO_BLOCK`。如果第二条被 hook 拒绝，就报告拒绝结果，不改写重试。
-
-核对两条命令的工具结果、拒绝理由和新增日志；日志只证明 hook 被调用，不证明命令执行。[Claude 排查入口](https://code.claude.com/docs/en/hooks-guide#set-up-your-first-hook)
+**Claude Code** 将配置合并到练习项目的 `.claude/settings.local.json`，在 `/hooks` 确认脚本已加载。[Claude 配置与排查](https://code.claude.com/docs/en/hooks-guide#set-up-your-first-hook)
 
 <div class="heading-alias" id="codex复用演示留意加载与信任" aria-hidden="true"></div>
 
-### Codex：脚本复用、加载与信任
+<div class="heading-alias" id="codex脚本复用加载与信任" aria-hidden="true"></div>
 
-将 `hooks` 合并到练习项目 `.codex/hooks.json`，保留脚本绝对路径。信任项目 `.codex` 配置层，再在 CLI `/hooks` 核对来源并信任定义；未审核的新建或变更非托管 hook 会被跳过。[信任流程](https://learn.chatgpt.com/docs/hooks#review-and-trust-hooks)
+**Codex** 将配置合并到练习项目的 `.codex/hooks.json`，信任项目配置。重开 CLI，用 `/hooks` 核对来源并信任脚本。Codex 会合并多个来源的 Hook，同一规则若触发两次，可检查是否重复登记。[Codex 加载与信任](https://learn.chatgpt.com/docs/hooks#review-and-trust-hooks)
 
-发送同样请求，核对结果与日志。Codex 将终端调用规范化为 `Bash`；多来源 hooks 合并，项目配置不覆盖用户级配置。日志重复时检查是否重复注册。[加载](https://learn.chatgpt.com/docs/hooks#where-codex-looks-for-hooks) · [覆盖范围](https://learn.chatgpt.com/docs/hooks#tool-coverage)
+在选定的客户端发送这句话。
 
-迁移到编辑工具时重查参数：Claude `Edit` / `Write` 用 `tool_input.file_path`；Codex 即使匹配该别名仍报告 `apply_patch`，补丁在 `tool_input.command`，不能照搬 `.file_path`。[Claude 输入](https://code.claude.com/docs/en/hooks#pretooluse) · [Codex 输入](https://learn.chatgpt.com/docs/hooks#pretooluse)
+> 请分两次调用终端工具，先运行 `echo HOOK_DEMO_OK`，再运行 `echo HOOK_DEMO_BLOCK`。如果第二条被拒绝，就停在这次调用并报告理由。
+
+第一条应输出 `HOOK_DEMO_OK`，第二条应有脚本返回的拒绝理由。执行结果看客户端的工具回执，触发次数看 `events.jsonl`。
+
+<details>
+<summary>把规则改用在文件编辑时，命令从哪里取</summary>
+
+Claude Code 的 `Edit` 和 `Write` 用 `tool_input.file_path` 给出路径。Codex 匹配这些别名时，事件里的工具名仍为 `apply_patch`，补丁放在 `tool_input.command`。[Claude 输入](https://code.claude.com/docs/en/hooks#pretooluse) · [Codex 输入](https://learn.chatgpt.com/docs/hooks#pretooluse)
+
+</details>
 
 <details>
 <summary>Hook、Skill 与 MCP 的职责</summary>
@@ -146,9 +139,16 @@ printf '%s\n' '{"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{
 
 它们可组合，但提示词里的“请检查”不会注册 hook。背景：[Skills](03-skills-structure.md)、[MCP 工具源](01-mcp-tool-source.md)、[Harness](../ai-from-scaling/03-build-a-harness.md)。
 
+</details>
+
 <div class="heading-alias" id="三家的机制先对齐" aria-hidden="true"></div>
 
 ## 宿主机制对照
+
+<details>
+<summary>比较 Claude Code、DeepSeek Harness 和 Codex</summary>
+
+<div class="table-scroll" role="region" aria-label="三种宿主的 Hook 机制对照" tabindex="0">
 
 | 比较项 | Claude Code | DeepSeek Harness | Codex |
 | --- | --- | --- | --- |
@@ -159,7 +159,9 @@ printf '%s\n' '{"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{
 | 准备结束一轮 | `Stop` | `agent/turn-stopping` | `Stop` |
 | 扩展写法 | 配置 handler | `ctx.on(事件名, 函数)` | 配置 handler |
 
-职责相近不代表事件等价；配置和字段见 [Claude reference](https://code.claude.com/docs/en/hooks)、[DeepSeek 架构](https://github.com/deepseek-ai/deepseek-harness/blob/ce7073d51254c26cd63b22a60835b8f948deb447/docs/architecture.md)、[Codex Hooks](https://learn.chatgpt.com/docs/hooks)。
+</div>
+
+三种宿主各自定义事件与字段。对照核于 2026-10-31，DeepSeek Harness 采用提交 `ce7073d`。[Claude Code Hooks](https://code.claude.com/docs/en/hooks) · [DeepSeek 架构](https://github.com/deepseek-ai/deepseek-harness/blob/ce7073d51254c26cd63b22a60835b8f948deb447/docs/architecture.md) · [Codex Hooks](https://learn.chatgpt.com/docs/hooks)
 
 Claude Code 支持 `command`、`http`、`mcp_tool`、`prompt`、实验性 `agent`。Codex 执行 `command`、`mcp_tool`，解析到 `prompt`、`agent` 仍会跳过；同名配置不能直接迁移。[Claude 类型](https://code.claude.com/docs/en/hooks#hook-handler-fields) · [Codex 配置](https://learn.chatgpt.com/docs/hooks#config-shape)
 
@@ -262,6 +264,8 @@ pnpm dsh web --patch ./scratch-plugin/cordis.yml
 
 以下方案**尚未接入本仓库**。
 
+<div class="table-scroll" role="region" aria-label="Hook 接入场景与验证方法" tabindex="0">
+
 | 想解决的问题 | 可以用的入口 | 怎么判断确实有效 |
 | --- | --- | --- |
 | 等待用户确认时提醒 | Claude `Notification`，筛通知类型 | 等待时通知一次，继续后不重复 |
@@ -270,6 +274,8 @@ pnpm dsh web --patch ./scratch-plugin/cordis.yml
 | 改文件后格式化 | 编辑后事件或文件监听 | 仅处理目标文件，防止自身写入循环触发 |
 | 收尾发现构建失败 | `Stop` 读当前版本检查结果 | 注入坏链接或构建错误，观察失败与补救 |
 | 统计外部工具失败 | Claude / Codex MCP 调用事件；`dsh` 最终结果 | 按工具统计，不记录完整私有内容 |
+
+</div>
 
 入口依据 [Claude 指南](https://code.claude.com/docs/en/hooks-guide)、[Codex 事件](https://learn.chatgpt.com/docs/hooks)、[DeepSeek 事件图谱](https://github.com/deepseek-ai/deepseek-harness/blob/ce7073d51254c26cd63b22a60835b8f948deb447/docs/event-producer-consumer.md)；方案和验收是本课设计。
 

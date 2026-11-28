@@ -127,13 +127,11 @@ for (const call of calls) {
 
 ### 三个可自定义入口
 
-包装三个函数，保留输入输出，添加调用前后的逻辑。
+包装函数时保留原有输入和输出。按要观察的动作选择入口。
 
-| 入口 | 什么时候经过这里 | 可以加什么 |
-| --- | --- | --- |
-| `complete(messages, { signal })` | 每次请求模型 | 计时、读取返回的 `usage`、请求前检查用量预算 |
-| `runTool(call, options)` | 每次执行工具 | 参数检查、权限策略、等待审批、拒绝执行 |
-| `emit(event)` | 产生运行事件时 | 记录 `model.request`、`model.usage`、`tool.proposed`、`tool.result` 与终态 |
+- **请求模型**时经过 `complete(messages, { signal })`。发出请求前可检查预算，返回后可记录耗时和 `usage`。
+- **执行工具**时经过 `runTool(call, options)`。在这里校验参数、检查权限、等待审批或拒绝执行。
+- **报告运行事件**时经过 `emit(event)`。在这里记录 `model.request`、`model.usage`、`tool.proposed`、`tool.result` 和终态。
 
 先只给模型调用加计时。在仓库根目录运行下面的离线练习，无需 API key：
 
