@@ -1,8 +1,6 @@
 # AI Hooks：Claude Code、DeepSeek Harness 与 Codex
 
-Codex 准备执行 `echo HOOK_DEMO_BLOCK`。本例的检查规则启用后，Codex 会先把命令交给脚本。脚本发现 `HOOK_DEMO_BLOCK`，返回 `deny`，Codex 就拦下这次调用。
-
-**Hook（钩子）把处理程序接在宿主指定的时刻。** 这里的宿主是 Codex，时刻是工具执行前，事件名叫 `PreToolUse`。先用两条模拟命令观察脚本的决定，再把它接入客户端。
+先让脚本判断两条模拟命令。普通命令放行，含 `HOOK_DEMO_BLOCK` 的命令应被拒绝。把这段脚本接到 Codex 的 `PreToolUse` 后，宿主会在执行工具之前等它给出决定。
 
 Claude Code 与 Codex 共用本例脚本。DeepSeek Harness（`dsh`）的同一条规则用插件实现，见下文对照。
 

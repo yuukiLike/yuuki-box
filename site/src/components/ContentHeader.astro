@@ -130,7 +130,7 @@ const section = sections[sectionIndex];
     background: transparent;
   }
   .content-page-menu :global(summary) { height: 2rem; padding: 0; border: 0; font-size: .75rem; }
-  .content-page-menu :global(.toggle) { gap: .35rem; padding: .45rem .5rem; border-radius: .35rem; }
+  .content-page-menu :global(.toggle) { gap: .35rem; padding: .45rem .5rem; border-radius: .35rem; white-space: nowrap; }
   .content-page-menu :global(.display-current) { display: none; }
   .content-page-menu :global(.dropdown) {
     position: fixed;
@@ -140,6 +140,7 @@ const section = sections[sectionIndex];
     max-height: calc(100dvh - var(--sl-nav-height) - 1rem);
     margin-top: 0;
   }
+  .content-page-menu :global(.dropdown a) { line-height: 1.55; overflow-wrap: anywhere; }
   @media (min-width: 50rem) {
     .content-tools {
       display: grid;

@@ -63,7 +63,7 @@ const { control = 'focus' } = Astro.props;
     function renderMode(button: HTMLButtonElement) {
       const lightweight = document.documentElement.dataset.displayMode === 'lightweight';
       button.setAttribute('aria-pressed', String(lightweight));
-      button.title = lightweight ? '退出专注阅读，显示章节详情与页内大纲' : '开启专注阅读，收起章节详情与页内大纲';
+      button.title = lightweight ? '退出专注阅读，展开章节与本页目录' : '开启专注阅读，收起章节与本页目录';
       document.querySelectorAll<HTMLDetailsElement>('.directory-chapters').forEach((chapters) => {
         chapters.open = !lightweight;
       });

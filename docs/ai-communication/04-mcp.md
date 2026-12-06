@@ -1,18 +1,26 @@
 # 第四章：MCP 工具发现与调用
 
-[上一课：SSE 入门](03-sse.md) · [目录](README.md) · [下一课](05-failure.md)
-
-复用[最简 demo](../ai-from-scaling/00-minimal-mcp.md)：`tools/list` 查已连接服务的工具，`tools/call` 按名称和参数调用。服务启动命令已在 `client.ts` 指定。[工具规范](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)
+复用[最简 demo](../ai-from-scaling/00-minimal-mcp.md)的一份日志，找出何时得到工具名、何时真的读写文件。服务由 `client.ts` 启动。[工具规范](https://modelcontextprotocol.io/specification/2026-07-28/server/tools)
 
 ## 1. 运行：观察两种不同的请求
 
 依赖安装见[最简 demo](../ai-from-scaling/00-minimal-mcp.md)，随后运行：
 
-```bash
+<div class="example-pair">
+
+```bash title="运行命令" frame="code" wrap
 pnpm mcp:minimal:demo
 ```
 
-输出应有 `tools/list` 和保存、读取两次 `tools/call`。离线脚本填参数，重启后读取同一文件。
+```text title="调用顺序" wrap
+[MCP] tools/list → save_checkpoint, resume
+[MCP] tools/call → save_checkpoint
+[MCP] tools/call → resume
+```
+
+</div>
+
+离线脚本填参数，重启服务后读取同一文件。
 
 <div class="heading-alias" id="先分清你hostclientserver" aria-hidden="true"></div>
 
@@ -156,3 +164,5 @@ Streamable HTTP 替代了早期 HTTP+SSE 的传输布局。看旧教程时，要
 现有 Swift runtime 还在调用内建工具。接入 MCP 的设计见[外部工具接入 Harness](../agent-engineering/01-mcp-tool-source.md)。
 
 </details>
+
+[上一课：SSE 入门](03-sse.md) · [目录](README.md) · [下一课](05-failure.md)

@@ -1,8 +1,6 @@
 # 消息请求与模型输入
 
-[专题入口](README.md) · [下一站 前端数组与前缀](01-from-frontend.md)
-
-本篇只区分<mark class="key">客户端消息与服务端 KV</mark>的位置；先读两组消息数组，数值表示按需展开。
+先比较第一次提问和追问发送的两个数组。客户端保留旧问答，服务端把收到的输入处理成自己的 K/V 状态。
 
 <div class="heading-alias" id="第一步先看你认识的消息数组" aria-hidden="true"></div>
 
@@ -88,3 +86,5 @@ JSON 是传输格式，消息还要按模板转成 token 序列；两者不能�
 其他接口的角色、字段与历史管理可能不同；数组仅说明本专题的 Chat Completions 路径。
 
 </details>
+
+[专题入口](README.md) · [下一站 前端数组与前缀](01-from-frontend.md)

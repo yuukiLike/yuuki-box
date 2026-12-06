@@ -1,6 +1,6 @@
 # AI 探索：故障驱动、自动实验、模拟验收、规格驱动与知识整理
 
-[五个实验方向](02-five-new-directions.md)对照 Seer、autoresearch、StrongDM、Spec Kit 与 Letta 的公开做法。资料核对：2026-10-21；<mark class="caution">本项目的接法尚未验证</mark>。
+从一个可以在本项目核对的问题开始，再选择[五个实验方向](02-five-new-directions.md)中的一个。公开做法核对于 2026-10-21，本项目的接法仍待验证。
 
 ## 实验定义：输入、交付物与判定标准
 

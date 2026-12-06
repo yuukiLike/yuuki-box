@@ -1,8 +1,6 @@
 # Worker 内存与数据搬运
 
-[Wasm 入口](README.md) · [下一篇 浏览器 AI](browser-ai.md)
-
-计算移到 Worker 后，仍须明确数据归属与旧任务结果处理。
+把一段采样发给 Worker 前，先决定要复制、转移还是共享缓冲区。任务取消后，还要按 `jobId` 识别迟到的结果。
 
 <div class="heading-alias" id="worker-给了什么边界" aria-hidden="true"></div>
 
@@ -65,3 +63,5 @@ SharedArrayBuffer 需安全上下文、跨源隔离及明确的并发读写协�
 从 `loading/ready/running/completed/failed` 开始，按能力加取消状态；下载、初始化和执行分别报告进度。
 
 [浏览器 AI 后端](browser-ai.md)说明任务协议与 Wasm、WebGPU 的衔接。
+
+[Wasm 入口](README.md) · [下一篇 浏览器 AI](browser-ai.md)

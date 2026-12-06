@@ -1,6 +1,6 @@
 # 模型基础 2：训练一个字符语言模型
 
-先运行训练前后对照，再比较一字和两字上下文；样本构造与更新代码选读。先读[模型基础 1](01-understand-models.md)，分清参数、上下文与训练。
+先记录同一模型训练前后的 loss，再比较改变上下文时的预测。样本构造与更新代码可按需阅读。先读[模型基础 1](01-understand-models.md)，分清参数、上下文与训练。
 
 参考实现：[tiny-model.mjs](labs/tiny-model.mjs)。Node.js ≥22.22，在仓库根目录运行；完整实验约 50 分钟，整理休息 10 分钟。
 
@@ -8,13 +8,19 @@
 
 ## 1. 观察未训练输出
 
-执行：
+<div class="example-pair">
 
-```bash
+```bash title="运行命令" frame="code" wrap
 pnpm model:train-character-model --epochs 0
 ```
 
-词表 24 字，训练 27 句、验证 9 句。初始分数均为 0，字符概率为 `1/24`，训练与验证 loss 均约 `ln(24) = 3.1781`。
+```text title="未训练的基线" wrap
+epoch 0: train=3.1781, validation=3.1781
+```
+
+</div>
+
+词表 24 字，训练 27 句、验证 9 句。初始分数都是 0，所以每个字符概率为 `1/24`，损失约为 `ln(24)`。
 
 此时生成可能立刻停止，也可能输出杂乱字符。
 

@@ -48,17 +48,29 @@ const isDirectory = entry.id === '' || entry.id === 'index';
       border-inline-start: 1px solid var(--yuuki-border);
       scrollbar-width: thin;
     }
-    .reading-toc :global(h2) { margin-bottom: .65rem; color: var(--sl-color-gray-2); font-size: .75rem; font-weight: 600; }
+    .reading-toc :global(h2) {
+      margin-bottom: .65rem;
+      padding-inline: .5rem;
+      color: var(--sl-color-gray-2);
+      font-size: .8125rem;
+      font-weight: 600;
+    }
     .reading-toc :global(a) {
       display: block;
       padding-block: .35rem;
       color: var(--sl-color-gray-3);
       font-size: .8125rem;
-      line-height: 1.7;
+      line-height: 1.55;
       text-decoration: none;
       overflow-wrap: anywhere;
     }
-    .reading-toc :global(a:hover), .reading-toc :global(a[aria-current='true']) { color: var(--sl-color-accent-high); }
-    .reading-toc :global(a[aria-current='true']) { font-weight: 500; }
+    .reading-toc :global(a:is(:hover, :focus-visible)) {
+      color: var(--sl-color-accent-high);
+      background: var(--yuuki-nav-hover);
+    }
+    .reading-toc :global(a[aria-current='true']) {
+      color: var(--yuuki-nav-text);
+      background: var(--yuuki-nav-selected);
+    }
   }
 </style>

@@ -1,6 +1,6 @@
 # Agent 入门 2：接真实模型并做对照实验
 
-接着[搭建 Harness](03-build-a-harness.md)，换成真实模型，再改变工具条件：<mark class="key">先预测，再用结果核对</mark>。
+沿用[上一课的 Harness](03-build-a-harness.md)做两次对照。先看脚本模型遇到工具失败的回执，再按条件换成真实模型，比较同一条错误通路。
 
 实验 50 分钟，结果复核 10 分钟。真实调用需 DeepSeek API key 并产生用量；无 key 可先做[离线故障实验](#offline-experiments)。
 
@@ -36,7 +36,7 @@ pnpm agent:tool-calling-harness:live --max-rounds 6
 
 ## 第二十到三十五分钟 故意让工具失败
 
-逐条执行离线故障场景：
+先用第一条命令核对坏参数的回执，再试未知工具和超出轮数。
 
 ```bash
 pnpm agent:tool-calling-harness:offline --scenario bad-json

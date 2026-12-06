@@ -6,11 +6,7 @@ next:
 
 # 从前缀复用回到 Yuuki
 
-[专题入口](README.md) · [上一篇 因果 Attention 与 KV Cache](02-attention-and-kv.md) · [下一篇 DeepSeek Harness](04-deepseek-harness.md)
-
-生成时复用历史 K/V；Agent 还会跨请求重复发送 system、对话与工具结果。本篇研究这些前缀的复用。
-
-<mark class="key">先找相同前缀，再看实际命中字段</mark>。
+拿同一份资料问两个问题。先找这两个请求共有的开头，再用接口的命中字段确认服务实际复用了多少。
 
 ## 先用数组找到不变的部分
 
@@ -203,3 +199,5 @@ DeepSeek 在 `[DONE]` 前的最后完成 chunk 报告整次 usage，仍有一个
 下一篇[DeepSeek Harness](04-deepseek-harness.md)继续追踪动态提示、工具顺序与缓存统计。
 
 </details>
+
+[专题入口](README.md) · [上一篇 因果 Attention 与 KV Cache](02-attention-and-kv.md) · [下一篇 DeepSeek Harness](04-deepseek-harness.md)

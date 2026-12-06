@@ -24,10 +24,13 @@ const instructions = step && [
   data-lesson-id={id} data-lesson-label={label}>
   <summary>当前任务</summary>
   <dl>
-    {instructions.map(({ label, text, href }) => <div>
-      <dt>{href ? <a href={href}>{label}</a> : label}</dt>
-      <dd>{text.split(/(`[^`]+`)/).map((part, index) => index % 2 ? <code>{part.slice(1, -1)}</code> : part)}</dd>
-    </div>)}
+    {instructions.map(({ label, text, href }) => {
+      const Value = href ? 'a' : 'span';
+      return <div>
+        <dt>{label}</dt>
+        <dd><Value href={href ?? undefined}>{text.split(/(`[^`]+`)/).map((part, index) => index % 2 ? <code>{part.slice(1, -1)}</code> : part)}</Value></dd>
+      </div>;
+    })}
   </dl>
 </details>}
 {!resume && step && id.startsWith('labs/') && <span id="learning-step-start"></span>}
@@ -77,14 +80,22 @@ const instructions = step && [
   .learning-resume { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 2rem; height: 2rem; border-radius: .5rem; color: var(--sl-color-gray-3); text-decoration: none; }
   .learning-resume[hidden] { display: none; }
   .learning-resume:hover, .learning-resume:focus-visible { color: var(--sl-color-accent-high); background: var(--yuuki-hover); }
-  .learning-guide { margin-top: .75rem; padding: .55rem .8rem; border: 1px solid var(--yuuki-border); border-radius: .5rem; background: transparent; }
+  .learning-guide { margin-top: .75rem; padding: .55rem .8rem; border: 1px solid var(--yuuki-border); border-radius: .5rem; }
   .learning-guide > summary { color: var(--sl-color-gray-3); font-size: .8rem; cursor: pointer; }
   .learning-guide > summary:focus-visible { outline: 2px solid var(--sl-color-text-accent); outline-offset: .25rem; }
+  .learning-guide[open] { background: var(--yuuki-panel); }
   .learning-guide[open] > summary { color: var(--sl-color-accent-high); }
-  .learning-guide dl { display: grid; gap: .3rem; margin: .5rem 0 .15rem; font-size: .875rem; line-height: 1.65; }
-  .learning-guide dl > div { display: grid; grid-template-columns: 2.35rem minmax(0, 1fr); gap: .35rem; }
+  .learning-guide dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: .5rem 1rem;
+    margin: .5rem 0 .15rem;
+    font-size: .875rem;
+    line-height: 1.65;
+  }
+  .learning-guide dl > div { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .5rem; }
   .learning-guide dt { color: var(--sl-color-gray-3); white-space: nowrap; }
-  .learning-guide dt a { color: var(--sl-color-text-accent); text-underline-offset: .15em; }
+  .learning-guide dd a { color: var(--sl-color-text-accent); text-underline-offset: .15em; }
   .learning-guide dd { margin: 0; overflow-wrap: anywhere; }
   .learning-guide code { font-size: .9em; }
 </style>

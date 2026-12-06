@@ -2,7 +2,7 @@
 
 [调查入口](README.md) · [为什么选 Rust](01-why-rust.md) · [Zed 的组合方式](02-zed-architecture.md) · [对 yuuki-box 的启示](04-yuuki-box.md)
 
-PI 保留 React/Electron、Node/pi Agent，把持久化、工具权限与系统能力集中到 Rust host。整体已不极简，可提炼的是<mark class="key">状态归属、进程交接与失败收尾</mark>，不是全部目录。
+沿一次 `prompt` 观察 Electron Main 的协调、Node/pi Agent 的处理和 Rust host 的持久化。先查每次交接传什么，失败时再看谁负责收尾。
 
 基线为 2026-09-26 本地 `my-test`，HEAD `e0d142ba56ced0c1d76eba8ab2a96c07959ad4e6`，版本 `0.15.7-beta.1`；已有 44 项暂存改动，多为语音，非本轮产生。以下不等于纯 HEAD 或已发布版，状态见[清单](inventory.json)。未运行应用、模型、构建或测试。
 

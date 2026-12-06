@@ -5,7 +5,7 @@ next: false
 
 # Issue 自动化与 AI 协作：完整方案
 
-围绕一个 Issue，串起人的决策、AI 修复、独立审查与交付。先看[人如何参与](#human)与[多人如何维护同一仓库](#team)，再选择执行路线；定时、转发器与多 AI 在单次流程稳定后选读。<mark class="key">先完成一次可验收交付，再接持续流程</mark>。
+从一条失效的 TTS 链接开始。负责人约定正确目标，AI 复现并修复，审查者按原步骤核对，维护者决定合入。先看[一次交付中谁做什么](#human)，再按需阅读[多人维护](#team)、执行路线和定时流程。
 
 <div class="heading-alias" id="workflow" aria-hidden="true"></div>
 <div class="heading-alias" id="先认识今晚的搭档" aria-hidden="true"></div>

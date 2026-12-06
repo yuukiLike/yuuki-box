@@ -1,6 +1,6 @@
 # agent-symphony 的云端事件与回放验证
 
-**云端查事件、存储和界面，本地验宿主接入与听感。** Agent Symphony 将 Codex／dsh 记录呈现为时间线和声音。
+先用固定的 Codex／dsh 事件样本核对 Agent Symphony 的时间线。测试可以检查事件顺序和声音规则；宿主接入与实际听感留到本机。
 
 项目：**Agent Symphony**，目录 `~/explore/agent-symphony`，包名 `agent-symphony`。状态按 **2026-10-31** 本机工作树核对，云端步骤待执行。
 

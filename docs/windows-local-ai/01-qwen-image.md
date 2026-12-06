@@ -1,6 +1,6 @@
 # Windows 第一次运行 Qwen Image：安装、出图与保存
 
-用 RTX 5060 Ti 16GB、Qwen-Image-2.1-Turbo 和 ComfyUI 便携版生成图片，<mark class="key">找到实际 PNG</mark>；下载时间另计。
+先确认 ComfyUI 的便携版能使用 RTX 5060 Ti 16GB，再下载 Qwen-Image-2.1-Turbo。第一张图完成后，找到实际 PNG 和可复用的工作流。
 
 [返回专题总览](README.md)。按 i5-10400F、16GB 内存编写；Windows 版本未记录，以下使用 64 位系统和 PowerShell。
 

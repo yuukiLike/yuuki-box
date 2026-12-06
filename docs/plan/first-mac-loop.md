@@ -2,7 +2,7 @@
 
 实现记录：2026-09-26。五路线已接入 Agent 与 Whisper，包含 DeepSeek、固定工具、审批、取消和持久会话；统一构建、打包、本地签名成功（build-all.sh 退出码 0）。当时未执行测试与 computer-use，<mark class="caution">未打开应用、调用 API、识别语音或测量性能</mark>，不代表后续也跳过验证。
 
-使用与边界见 [AI 与语音基础](../architecture/ai-and-speech-foundation.md) 和 [runtime README](../../examples/shared/runtime/README.md)。下文是完整产品里程碑，实现与运行验收分开记录。
+先沿输入、工具、结果走完首轮清单，再到里程碑分辨已构建和待运行项。[AI 与语音基础](../architecture/ai-and-speech-foundation.md) · [runtime 实现](../../examples/shared/runtime/README.md)
 
 已确认自建模型/工具循环、先 Mac 后远程，并行体验 Swift、Rust/GPUI 与 React 宿主。最终 UI 和运行时语言未定，可直接从 GPUI/Rust 开始；SQLite 与独立 Runner 仍是建议。
 

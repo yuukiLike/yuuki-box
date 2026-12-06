@@ -1,6 +1,6 @@
 # 五条技术路线的统一评估工具
 
-日期：2026-09-26。状态：调研与提案；未安装分析器、扫描、启动应用或采集性能。五个 MVP 见 [examples](../../examples/README.md)。
+先固定一个动作，例如在相同流式输出下输入一个汉字，再比较实现。2026-09-26 的调研尚未安装分析器、启动应用或采集性能。[五个 MVP](../../examples/README.md)可作为实验入口。
 
 MVP 后续加入了 Swift Agent runtime、持久会话和 Whisper，见 [AI 与语音基础](ai-and-speech-foundation.md)。采集需计入 runtime 进程，回放与真实 Agent 页分开记录，避免把网络等待归因于渲染。
 

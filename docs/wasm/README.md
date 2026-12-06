@@ -1,6 +1,6 @@
 # JavaScript 调用 WebAssembly
 
-先调用 Wasm 加法、试整数边界，再学 Worker、内存与模型运行时。
+先让页面调用一个真实的 Wasm 加法函数，再把输入改到 32 位整数边界，观察它和 JavaScript 数值计算的差异。
 
 ## 先调用一个真实的小模块
 

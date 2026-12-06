@@ -1,10 +1,10 @@
 # 1 · 用 for-safe 发出第一条云端任务
 
-**先读 `for-safe` 的 README 与目录，交回有文件依据的小结。**
+第一条任务只做一次核实：读 `for-safe` 的 README 和目录，交回有文件路径的小结。
 
 ![新版 Codex Cloud 的操作顺序：选择 Cloud 并创建环境，检查设置后 Publish，再开始新任务](../../site/public/diagrams/codex-cloud-first-task.svg)
 
-按 ① → ② → ③ 取得首份只读结果即可。
+尚未创建环境时，先完成前两步；已有发布环境可直接到第三步发送任务。
 
 ## ① 把需要读的文件放进 GitHub
 

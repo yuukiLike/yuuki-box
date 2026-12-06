@@ -1,6 +1,6 @@
 # CodeRabbit：PR 独立审查
 
-核对一条 AI 审查意见，区分真实缺陷与误报。
+先找一条能指向具体改动的审查意见。读作者回复前，写下什么条件会触发它描述的问题。
 
 **PR 更新时补一轮 AI 审查。** CodeRabbit 提供摘要、逐行建议和后续讨论。 [GitHub App 说明](https://github.com/apps/coderabbitai)
 

@@ -4,7 +4,7 @@
 
 相关：[调查入口](README.md) · [为什么 Rust](01-why-rust.md) · [PI-Desktop 对照](03-pi-desktop.md) · [Yuuki Box 实验](04-yuuki-box.md)。
 
-先追文件→Buffer→显示行→绘制，crate 表按需回查；分清<mark class="key">编译依赖、运行时调用、进程通信</mark>，再读 Agent 或扩展。
+先回答「一个文件怎样成为屏幕上的一行」。沿文件、Buffer、显示行和绘制顺序读；遇到 crate 表时回查它是在讲编译依赖、运行调用还是进程通信。
 
 ## 1. 规模和阅读地图
 

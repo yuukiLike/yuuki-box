@@ -1,6 +1,6 @@
 # Yuuki：变更传播与复杂性分析
 
-<mark class="key">用一次变化检验共同能力的边界</mark>。五种 UI 已共用 runtime/helper，可观察换工具、识别后端或交互牵动什么，而非按语言/进程数选赢家。本章把[上轮调查](../2026-09-26-zed-pi-rust/README.md)与[分析框架](01-framework.md)用于当前项目。
+先假设给五种 UI 都加一种文件工具。顺着共用的 runtime 和 helper，查哪些改动只发生一次，哪些仍要在每个界面或后端单独检查。本章把[上轮调查](../2026-09-26-zed-pi-rust/README.md)与[分析框架](01-framework.md)用于当前项目。
 
 <div class="heading-alias" id="1-先把观察时点说清楚" aria-hidden="true"></div>
 

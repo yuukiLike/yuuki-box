@@ -1,16 +1,21 @@
 # 第五章：取消、超时与重试
 
-[上一课](04-mcp.md) · [目录](README.md) · [HTTP 重连](03-sse-http.md)
-
-<mark class="caution">停止等待，不等于执行方停止。</mark>
+客户端只等 20 毫秒，服务端需要 120 毫秒。先预测两端各会记下什么。
 
 ## 先运行
 
-```bash
+<div class="example-pair">
+
+```bash title="运行命令" frame="code" wrap
 node docs/ai-communication/labs/05-failure.ts
 ```
 
-客户端只等 20 ms，服务端需 120 ms 才读完。
+```text title="两端各自的记录" wrap
+客户端：等待超时；没有自动重试。
+服务端：实际上读了 1 次
+```
+
+</div>
 
 <div class="heading-alias" id="看图" aria-hidden="true"></div>
 
@@ -62,3 +67,5 @@ Yuuki 的 [run.cancel](../../examples/shared/runtime/Sources/main.swift:236) 取
 运行恢复见[把一次运行管到底](../agent-engineering/05-harness-vertical-slice.md)。
 
 </details>
+
+[上一课](04-mcp.md) · [目录](README.md) · [HTTP 重连](03-sse-http.md)

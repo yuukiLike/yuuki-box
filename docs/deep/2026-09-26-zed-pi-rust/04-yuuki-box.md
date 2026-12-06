@@ -1,6 +1,6 @@
 # Yuuki Box：技术搭配与验证计划
 
-本章仅为<mark class="caution">研究建议，非已定选型</mark>；本轮只增文档与证据，不改应用。
+用同一条文本流对照宿主、界面和运行时的边界。固定负载后再判断某种组合是否改善了具体行为；本文记录研究建议与可核对的依据。
 
 相关：[调查入口](README.md) · [Rust 动机](01-why-rust.md) · [Zed 架构](02-zed-architecture.md) · [PI 实例](03-pi-desktop.md)。
 

@@ -1,17 +1,19 @@
 <wasm-bridge class="lab-panel">
   <p data-status role="status">正在准备本页的微型 Wasm 模块。</p>
   <form>
-    <fieldset disabled>
-      <legend>把两个整数传过 JavaScript 与 Wasm 的边界</legend>
-      <div class="control-grid">
+    <fieldset aria-label="整数加法输入" disabled>
+      <div class="control-grid addends">
         <label>整数 A<input type="number" name="a" min="-2147483648" max="2147483647" value="21" required /></label>
         <label>整数 B<input type="number" name="b" min="-2147483648" max="2147483647" value="21" required /></label>
       </div>
-      <button class="lab-button" type="submit">调用 Wasm add</button>
+      <div class="lab-presets">
+        <button class="lab-button" type="submit">调用 Wasm add</button>
+        <button class="lab-button secondary" type="button" data-boundary>试 i32 上限</button>
+      </div>
     </fieldset>
-    <div class="lab-result" aria-live="polite">
-      <span class="eyebrow">Wasm 返回的 i32 结果</span>
-      <output class="big-number">—</output>
+    <div class="comparison-grid" aria-live="polite">
+      <div><span class="eyebrow">JavaScript</span><output data-js-sum class="big-number">—</output></div>
+      <div><span class="eyebrow">Wasm i32</span><output data-wasm-sum class="big-number">—</output></div>
     </div>
   </form>
   <p class="lab-note">模块直接随页面加载，不下载模型。i32 加法超出范围时按 32 位整数回绕。</p>
@@ -24,24 +26,36 @@
     async connectedCallback() {
       if (this.dataset.ready) return;
       this.dataset.ready = 'true';
-      const status = this.querySelector('[data-status]');
+      const status = this.querySelector<HTMLParagraphElement>('[data-status]');
       const form = this.querySelector('form');
       const fieldset = this.querySelector('fieldset');
-      const output = this.querySelector('output');
-      if (!status || !form || !fieldset || !output) return;
+      const a = this.querySelector<HTMLInputElement>('[name="a"]');
+      const b = this.querySelector<HTMLInputElement>('[name="b"]');
+      const boundary = this.querySelector<HTMLButtonElement>('[data-boundary]');
+      const jsSum = this.querySelector<HTMLOutputElement>('[data-js-sum]');
+      const wasmSum = this.querySelector<HTMLOutputElement>('[data-wasm-sum]');
+      if (!status || !form || !fieldset || !a || !b || !boundary || !jsSum || !wasmSum) return;
       if (typeof WebAssembly === 'undefined') {
         status.textContent = '当前环境没有 WebAssembly 支持，可继续阅读下方的调用过程。';
         return;
       }
       try {
         const add = await createAdder();
-        status.textContent = '模块已实例化。修改参数，再点击调用。';
+        status.hidden = true;
         fieldset.disabled = false;
+        form.addEventListener('input', () => { jsSum.value = wasmSum.value = '—'; });
         form.addEventListener('submit', (event) => {
           event.preventDefault();
           if (!form.reportValidity()) return;
-          const data = new FormData(form);
-          output.value = String(add(Number(data.get('a')), Number(data.get('b'))));
+          const left = a.valueAsNumber;
+          const right = b.valueAsNumber;
+          jsSum.value = String(left + right);
+          wasmSum.value = String(add(left, right));
+        });
+        boundary.addEventListener('click', () => {
+          a.value = a.max;
+          b.value = '1';
+          form.requestSubmit();
         });
       } catch (error) {
         status.textContent = `模块未能初始化：${error instanceof Error ? error.message : String(error)}`;

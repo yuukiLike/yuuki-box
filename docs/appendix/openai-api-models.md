@@ -1,6 +1,6 @@
 # 附录 OpenAI API 模型分类与选型
 
-按产物查类型，再比较模型、成本与用法。
+要图、要转写或要语音对话，先查对应的能力。选定候选模型后，再看它按什么计价、当前组织是否可用。
 
 核对：**2026-11-01**。日期快照合并，现役、弃用、停用分别列出。可用性按组织权限查 [List models](https://developers.openai.com/api/reference/resources/models/methods/list)；能力与价格依官方资料，本项目用法为建议。 [官方模型目录](https://developers.openai.com/api/docs/models/all)
 

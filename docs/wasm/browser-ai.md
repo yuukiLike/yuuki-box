@@ -1,10 +1,8 @@
 # Wasm WebGPU 与浏览器 AI 运行时
 
-[Wasm 入口](README.md) · [Worker 与内存](workers-and-memory.md) · [其他交织点](../learning/ai-frontend-intersections.md)
-
 本篇为进阶选读；先完成 Wasm 加法与 Worker 数据搬运，再连接模型。
 
-`await model.run(input)` 可能运行在浏览器 CPU/GPU、本机 helper 或远端 API；<mark class="key">先确认执行位置</mark>。
+从一条可核对的输入出发，追踪模型文件从哪来、推理在哪执行。`model.run(input)` 的调用外观可能相同，实际计算可能在浏览器、本机进程或远端。
 
 <div class="heading-alias" id="可以从一个小任务开始" aria-hidden="true"></div>
 
@@ -60,3 +58,5 @@ Wasm 通常走 CPU，WebGPU 使用浏览器 GPU；模型运行时组织计算，
 自回归模型仍需处理历史、缓存和上下文；Wasm/GPU 改变执行方式，保留哪些状态取决于模型与推理实现。
 
 先用[KV 容量实验](../../site/src/pages/labs/kv-memory.astro)看量级，再检查 Worker 与运行时的资源归属。
+
+[Wasm 入口](README.md) · [Worker 与内存](workers-and-memory.md) · [其他交织点](../learning/ai-frontend-intersections.md)

@@ -1,8 +1,6 @@
 # 为什么 KV Cache 会这么大
 
-[前端基础](../frontend-foundations/README.md) · [KV 专题](README.md) · [浏览器容量实验](../../site/src/pages/labs/kv-memory.astro)
-
-<mark class="key">位置数 × 层数 × K/V 头数</mark>，让小向量累积成大缓存。K/V 入门见[Attention 图解](02-attention-and-kv.md)。
+先算一个位置在一层占多少，再乘层数和位置数。例中只把上下文从 4096 加倍，缓存数据就从 512 MiB 变成 1 GiB。K/V 入门见[Attention 图解](02-attention-and-kv.md)。
 
 <div class="heading-alias" id="先想一份前端的派生数据" aria-hidden="true"></div>
 
@@ -79,3 +77,5 @@ GQA 的 K/V 头共享机制见[原始论文](https://arxiv.org/abs/2305.13245)�
 按方案改变的乘数评估空间收益。
 
 </details>
+
+[前端基础](../frontend-foundations/README.md) · [KV 专题](README.md) · [浏览器容量实验](../../site/src/pages/labs/kv-memory.astro)

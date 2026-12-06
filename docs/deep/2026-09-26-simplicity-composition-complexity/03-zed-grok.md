@@ -1,6 +1,6 @@
 # Zed 与 Grok Build：核心组合与职责边界
 
-Zed 展示数据与交互组合，Grok Build 展示定义、工具和宿主分工；比较具体机制，不按语言、代码量或功能数排名。[调查入口](README.md) · [框架](01-framework.md) · [Raycast / Warp](02-raycast-warp.md) · [Yuuki](04-yuuki.md)
+从一次跨文件编辑和一次 Agent 运行看组合。Zed 要把片段对应回真实文本，Grok Build 要确定定义由谁执行和维护。[调查入口](README.md) · [框架](01-framework.md) · [Raycast / Warp](02-raycast-warp.md) · [Yuuki](04-yuuki.md)
 
 ## 1. Zed：让一套编辑能力作用于不同文本组织方式
 

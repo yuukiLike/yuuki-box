@@ -1,16 +1,12 @@
 # 语音交互：edge-tts 合成、Whisper 转写与 VAD 人声检测
 
-先完成[TTS 最简练习](让-Yuuki-开口说第一句话.md)，再按需增加录音转写与人声检测。
-
-本页按文字 → 声音 → 录音转写 → 人声检测递进；<mark class="key">完成第一站即可停止</mark>。
+先用一份文本生成可播放的音频。收到录音后才需要转写，想把录音切段时再做人声检测。按想得到的产物选下面的一站。
 
 | 工具 / 源码 | 做什么 | 费用与联网 |
 |---|---|---|
 | [edge-tts](https://github.com/rany2/edge-tts) | 文字 → 声音（TTS） | 在线免 Key，文字发给微软 |
 | [whisper.cpp](https://github.com/ggml-org/whisper.cpp) | 声音 → 文字（转写） | 下载模型后，本地免费运行 |
 | [silero-vad](https://github.com/snakers4/silero-vad) | 找出人声与静音（VAD） | 安装后，本地免费运行 |
-
-基础练习：[TTS 入门：合成并播放中文](让-Yuuki-开口说第一句话.md)。
 
 云端语音与赠额范围见 [OpenAI API：额度、图片与语音](../agent-engineering/openai-api.md)，含旧 TTS 迁移安排。
 
@@ -44,14 +40,7 @@ source .venv/bin/activate
 python -m pip install edge-tts
 ```
 
-用法 ①：一句中文 → MP3 → 播放。
-
-```bash
-edge-tts --voice zh-CN-XiaoxiaoNeural --text "你好，我是 Yuuki。" --write-media hello.mp3
-afplay hello.mp3
-```
-
-用法 ②：文本文件 → 配音 + 字幕。将 UTF-8 文本放入 `article.txt`，然后执行：
+一句话合成见[播放第一句中文](让-Yuuki-开口说第一句话.md#合成和播放)。要生成配音和字幕，把 UTF-8 文本保存为 `article.txt`，再运行下面的命令。
 
 ```bash
 edge-tts --voice zh-CN-XiaoxiaoNeural --file article.txt --write-media article.mp3 --write-subtitles article.srt

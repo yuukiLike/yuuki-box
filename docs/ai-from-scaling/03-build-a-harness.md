@@ -1,6 +1,6 @@
 # Agent 入门 1：搭建工具调用 Harness
 
-搭一个执行循环：读活动计划 → 算预算 → 申请保存 → 回答。
+用一份聚餐计划走完工具循环。读计划、算账、申请保存和给出回答，分别查得到各自的事件。
 
 [Agent 工程](../agent-engineering/README.md)第一课，需基础 JavaScript 与终端操作；先用脚本模拟模型，无需训练模型或实现 MCP。
 
@@ -12,13 +12,21 @@
 
 ## 前十分钟 沿着一次任务看循环
 
-先跑离线模式：
+计划为 20 人、餐费每人 35 元、场地 80 元、预算 800 元。终端会逐行打印请求、工具提议、结果和回答。
 
-```bash
+<div class="example-pair">
+
+```bash title="运行命令" frame="code" wrap
 pnpm agent:tool-calling-harness:offline
 ```
 
-计划为 20 人、餐费每人 35 元、场地 80 元、预算 800 元。终端打印模型请求、工具提议、结果与回答：总额 780、余额 20；默认拒绝保存。
+```text title="应该找到的三个事件" wrap
+calculate_total → total=780，remaining=20
+save_note → permission_denied
+run.answered → 已回答
+```
+
+</div>
 
 `scriptedModel()` 用固定回复检查循环，下一章接真实模型。
 

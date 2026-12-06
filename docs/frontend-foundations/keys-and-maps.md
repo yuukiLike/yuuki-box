@@ -1,8 +1,6 @@
 # key Map 与前端的查找结构
 
-[学习入口](README.md) · [下一篇 缓存的成本](cache-cost.md)
-
-收到消息增量时，先按 `messageId` 找对象，再判断要重算或重渲染什么。
+一条消息的正文变了时，先用 `messageId` 找到它。用下面的同一组对象观察，逐项查找和事先建索引各做了哪些工作。
 
 [![数组扫描逐次查找，Map 索引先建表并承担存储和维护成本](../../site/public/diagrams/frontend-foundations/scan-index.svg)](../../site/public/diagrams/frontend-foundations/scan-index.svg)
 
@@ -115,3 +113,5 @@ B。读取 A 后它变为最近使用项，写 C 时淘汰 B。
 </details>
 
 下一步：[缓存的成本](cache-cost.md)。
+
+[学习入口](README.md) · [下一篇 缓存的成本](cache-cost.md)

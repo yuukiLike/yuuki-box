@@ -1,6 +1,6 @@
 # 用 Agentic Workflows 和 OpenAI API 提议 PR
 
-**Markdown 描述 Issue，Codex 处理，safe outputs 发布受限草稿 PR。** 相比[Codex Action](05-codex-api.md)，复用编译、工具与发布机制。
+先比较一份任务 Markdown 和编译出的工作流。找出由 Codex 处理的步骤，以及 safe outputs 允许产生的草稿 PR。[Codex Action 路线](05-codex-api.md)可作对照。
 
 [并行实验](../codex-cloud/05-issue-to-pr.md)的 C 路线使用同一 `for-job` 基线与范围，另建 `ai-ready`、`ai-route-aw` Issue。运行在 Actions，OpenAI 路径使用 API key。 [官方 Codex 接入](https://github.github.com/gh-aw/engines/codex/)
 

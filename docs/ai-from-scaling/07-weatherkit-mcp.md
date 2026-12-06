@@ -1,6 +1,6 @@
 # Apple 天气 MCP：从查询天气到安排出门
 
-用 WeatherKit 的真实预报筛选出门时段。需要 Node.js ≥22.22、pnpm 11.14、Apple 开发者会员和网络。[WeatherKit](https://developer.apple.com/weatherkit/)
+先取回一份带数据时间的真实预报，再用它筛选出门时段。需 Node.js ≥22.22、pnpm 11.14、Apple 开发者会员和网络。[WeatherKit](https://developer.apple.com/weatherkit/)
 
 <div class="heading-alias" id="3-准备你的-apple-配置" aria-hidden="true"></div>
 
@@ -23,12 +23,24 @@ cp -n locations.example.json locations.json
 
 在 `yuuki-box` 仓库根目录安装依赖并查询一个配置地点。
 
-```bash
+把「上海」换成 `locations.json` 中的名称。
+
+<div class="example-pair">
+
+```bash title="运行命令" frame="code" wrap
 pnpm mcp:local-weather:install
 pnpm mcp:local-weather:live 上海
 ```
 
-把「上海」换成 `locations.json` 中的名称。成功时，`source.mode` 为 `live`，`source.provider` 为 `Apple Weather`。用 `current.asOf` 核对天气时间，用 `source.fetchedAt` 核对获取时间。
+```text title="核对返回字段" wrap
+source.mode = live
+source.provider = Apple Weather
+current.asOf · source.fetchedAt
+```
+
+</div>
+
+`current.asOf` 是天气数据时间，`source.fetchedAt` 是本次获取时间。
 
 <div class="heading-alias" id="5-接入已有客户端让它帮助安排一天" aria-hidden="true"></div>
 

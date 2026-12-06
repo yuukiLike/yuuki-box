@@ -1,6 +1,6 @@
 # Computer Use：理解误区与自测
 
-判断 UI 自动化，分开看<mark class="key">观察、连接、权限、结果</mark>。
+看见界面上的控件之后，先问是否连到了目标、是否有权操作、怎样确认结果。拿四个场景检验这三件事。
 
 核对：**2026-10-31**。前置：[原理](computer-use.md)、[cua_repl](cua-repl.md)、[工具对照](computer-use-ecosystem.md)。
 

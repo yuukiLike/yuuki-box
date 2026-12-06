@@ -1,20 +1,22 @@
 # 第三章：从完整响应走到 SSE
 
-[上一课](02-json-rpc.md) · [目录](README.md) · [下一课：MCP](04-mcp.md)
-
-SSE 通过 HTTP 持续发送事件。OpenAI 的流式回复用它逐段返回文字。[官方文档](https://developers.openai.com/api/docs/guides/streaming-responses)
+同一份 SSE 数据切成不同大小的字节片，仍应拼出相同的事件。OpenAI 的流式回复也用 SSE 逐段返回文字。[官方文档](https://developers.openai.com/api/docs/guides/streaming-responses)
 
 ## 先运行
 
-```bash
+把同一份流分别切成最多 1、7、1024 字节的片段。
+
+<div class="example-pair">
+
+```bash title="运行命令" frame="code" wrap
 node docs/ai-communication/labs/03-sse.ts
 ```
 
-同一数据分别按 1、7、1024 字节分片，均应拼出：
-
-```text
+```text title="三次得到同一结果" wrap
 3 个事件 → 你好，RPC → completed
 ```
+
+</div>
 
 数据在本地模拟，没有调用模型或网络。
 
@@ -76,3 +78,5 @@ OpenAI 也提供适合持续工具调用的 [WebSocket 模式](https://developer
 重连续接依赖服务端保留历史，以及应用处理游标和重复事件。
 
 </details>
+
+[上一课](02-json-rpc.md) · [目录](README.md) · [下一课：MCP](04-mcp.md)

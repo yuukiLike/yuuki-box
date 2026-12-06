@@ -1,6 +1,6 @@
 # Mac 本地 Agent Harness：架构提案
 
-更新：2026-09-26。本文是完整 Harness 的<mark class="caution">设计提案</mark>。最新示例已有 Swift runtime、DeepSeek 流、固定工具循环、审批、取消和 JSON 存储，真实网络/工具行为未验收。
+先用「在工作区读一份文件」检查边界：输入、工具执行、权限和返回应能在 Mac 本机闭合。本文是 2026-09-26 的设计提案，示例中的 Swift runtime、工具和 JSON 状态还需真实网络与工具验收。
 
 当前实现见 [AI 与语音基础](ai-and-speech-foundation.md) 与 [runtime README](../../examples/shared/runtime/README.md)：尚无 SQLite、常驻 Runner、通用 shell 或多设备能力；关闭 App 会取消子进程工作。
 

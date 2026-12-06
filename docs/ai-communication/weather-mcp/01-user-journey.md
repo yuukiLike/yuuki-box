@@ -1,8 +1,6 @@
 # 1 · 天气服务的连接与授权流程
 
-[目录](README.md) · [下一课：Supabase 授权](02-supabase-auth.md)
-
-分清<mark class="key">登录、授权、天气查询</mark>。
+把一次连接拆成用户可见的四步。到同意页先试着判断，如果这里点拒绝，哪一步不会发生。
 
 ## 用户看到的四步
 
@@ -82,3 +80,5 @@ Codex 组织对话并内置 Client，服务端只需实现 Server。先用 Inspe
 ## 验收标准
 
 指出两套凭证的接收方，再进入[Supabase 用户与授权](02-supabase-auth.md)。
+
+[目录](README.md) · [下一课：Supabase 授权](02-supabase-auth.md)

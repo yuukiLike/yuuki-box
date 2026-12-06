@@ -5,7 +5,7 @@ next: false
 
 # TypeScript 技术栈：MCP 工具的实现与校验
 
-沿[最简 MCP 演示](00-minimal-mcp.md)的 `save_checkpoint` 和 `resume` 读源码：TypeScript 检查代码怎样使用数据，Zod 检查另一个进程实际传来的值。
+给 `save_checkpoint` 一个只含空白的 `next`。先判断 TypeScript 怎么看，再沿[最简 MCP 演示](00-minimal-mcp.md)找到服务为何拒绝它。
 
 ## 依赖与编译
 

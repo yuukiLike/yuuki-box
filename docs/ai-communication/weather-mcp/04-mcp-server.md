@@ -1,8 +1,6 @@
 # 4 · 把天气查询封装成远程 MCP 工具
 
-[上一课](03-apple-weatherkit.md) · [目录](README.md) · [下一课：连接与验收](05-connect-and-verify.md)
-
-让 Codex 发现并调用天气工具；<mark class="key">权限检查留在服务端</mark>。
+沿天气工具的一次调用，先定位用户校验，再定位后端查天气的位置。两个环节都由服务端负责。
 
 [![Codex 对话区旁的教程观察栏，展示用户 token 到 Supabase、开发者 token 到 Apple 的两段请求](../../../site/public/diagrams/weather-mcp/03-request.svg)](../../../site/public/diagrams/weather-mcp/03-request.svg)
 
@@ -279,3 +277,5 @@ HTTP `Authorization` 传身份，JSON-RPC body 传调用；`tools/list` 提供�
 ## 验收标准
 
 找到身份、资格、额度三道门，再去[部署与验收](05-connect-and-verify.md)。
+
+[上一课](03-apple-weatherkit.md) · [目录](README.md) · [下一课：连接与验收](05-connect-and-verify.md)

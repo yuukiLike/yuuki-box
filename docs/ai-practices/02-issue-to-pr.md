@@ -1,6 +1,6 @@
 # Issue 到 PR：任务与交付
 
-记录入口、复现与预期，再由 AI 处理单个小问题。
+以一条失效链接为例，记录入口、点击后看到的页面和正确目标。只有这三项明确，交回的 PR 才有固定验收方式。
 
 **<mark class="key">交清楚任务，接回可审改动</mark>。** Copilot cloud agent 支持 Issue 启动、PR 反馈；需付费计划且仓库允许。 [当前使用文档](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-on-github)
 

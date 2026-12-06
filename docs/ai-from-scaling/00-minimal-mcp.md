@@ -6,21 +6,37 @@ next:
 
 # MCP 最简 demo：工具调用与文件读写
 
-运行脚本保存一份 Markdown，再用新的服务进程取回。已熟悉工具调用，可以直接[在 Codex 保存与取回](00-codex-mcp.md#保存与取回)。
+脚本会启动两次 MCP 服务。第一次写入 Markdown，第二次从同一个临时目录读回。
 
 <div class="heading-alias" id="1-运行先看到完整结果" aria-hidden="true"></div>
 <div class="heading-alias" id="1-运行与结果" aria-hidden="true"></div>
 
 ## 运行与结果
 
-在仓库根目录安装依赖、运行演示（Node.js&nbsp;≥22.22、pnpm&nbsp;11.14）。
+在仓库根目录运行。需 Node.js&nbsp;≥22.22 和 pnpm&nbsp;11.14。
 
-```bash
+<div class="example-pair">
+
+```bash title="运行命令" frame="code"
 pnpm mcp:minimal:install
 pnpm mcp:minimal:demo
 ```
 
-输出节选
+```text title="成功时的输出"
+[结果] 保存成功 | saved=true
+[结果] 读取成功 | found=true
+```
+
+</div>
+
+终端的两条 `[文件]` 日志应指向同一个路径。`save_checkpoint` 写入记录，重启后的 `resume` 读回原文。
+
+[下一篇 · 在 Codex 中保存与取回记录](00-codex-mcp.md#保存与取回)
+
+<details>
+<summary>调用与重启日志</summary>
+
+安装依赖后可离线运行示例。
 
 ```text
 [MCP] tools/list → save_checkpoint, resume
@@ -43,7 +59,7 @@ test
 [清理] 演示临时目录已删除。
 ```
 
-核对 `saved=true`、两次文件路径和重启后的 `found=true`。新进程能读到旧记录，因为 `save_checkpoint` 把记录写到了磁盘，`resume` 又读取同一份文件。方括号中的文字是演示的日志标签。安装后可离线运行。
+</details>
 
 <details id="接入-pi">
 <summary>接入 Pi</summary>
@@ -58,8 +74,6 @@ pi mcp add yuuki-minimal --env "YUUKI_CONTINUE_DIR=$HOME/.yuuki/minimal-continue
 用 [Pi 的服务列表](../mcp-projects/README.md#接入-pi)核对 `save_checkpoint` 和 `resume`。
 
 </details>
-
-[下一篇 · 在 Codex 中保存与取回记录](00-codex-mcp.md)
 
 <div class="heading-alias" id="教学流程与你的操作" aria-hidden="true"></div>
 <div class="heading-alias" id="实验流程" aria-hidden="true"></div>

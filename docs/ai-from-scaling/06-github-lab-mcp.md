@@ -6,32 +6,35 @@ next:
 
 # GitHub MCP：证明一次修复有效
 
-通过 MCP，用<mark class="key">同一断言对照三个版本</mark>：旧代码、候选修改、官方修复。
-
-固定案例为 `developit/mitt`：`off(type)` 应清除该事件全部监听器。先看旧版失败、候选与官方通过，再补一条断言。
+先用同一条断言检查 `developit/mitt` 的三个版本。它要验证 `off(type)` 会清除该事件的全部监听器，再沿报告找出旧版失败和修改后的通过记录。
 
 MCP 提供调用，工具实现搜索、下载、断言与报告。演示内置断言和候选补丁，<mark class="caution">不代表 AI 自主修复</mark>；本课练习补断言与核对回执。
 
 需 Node.js ≥22.22、pnpm 11.14、Git 和 GitHub 网络；代码在 [examples/mcp/github-regression](../../examples/mcp/github-regression/README.md)。
 
-<div class="heading-alias" id="先看一份断言三个版本" aria-hidden="true"></div>
-
-## 同一断言验证三个版本
-
-[![同一份回归断言分别检查基线、候选与官方参考；基线目标断言失败且当前候选通过才能判定候选有效，测试或源码改变后要重新检查](../../site/public/diagrams/ai-from-scaling/06-github-experiment.svg)](../../site/public/diagrams/ai-from-scaling/06-github-experiment.svg)
-
-`assertion_failed` 是目标行为失败；导入、语法等 `error` 须先修实验条件。
-
 ## 1. 运行：先取得一份真实报告
 
 在仓库根目录执行：
 
-```bash
+<div class="example-pair">
+
+```bash title="运行命令" frame="code" wrap
 pnpm mcp:github-regression:install
 pnpm mcp:github-regression:demo
 ```
 
-**预期：** 下面节选关键日志，工具名列表、编号和路径作了缩写：
+```text title="报告中的结果" wrap
+baseline  → assertion_failed
+candidate → passed
+reference → passed
+```
+
+</div>
+
+<details>
+<summary>报告从哪些调用产生</summary>
+
+下列日志缩写了工具名列表、编号和路径。
 
 ```text
 [MCP] tools/list → 9 个工具：discover_projects, find_experiments, …
@@ -47,6 +50,8 @@ pnpm mcp:github-regression:demo
 [报告] <实验目录>/report.md
 ```
 
+</details>
+
 `tools/list` 列 MCP 工具，`discover_projects` 搜 GitHub 仓库；演示仍固定 #124。首次 `alreadyPrepared=false`，恢复时为 `true`，也可能复用候选补丁。
 
 打开 `report.md`；脚本获取固定版本、写断言、应用补丁、对照官方，不调用 LLM。公开 API 可匿名读取，额度不足再配置只读 `GITHUB_TOKEN`。
@@ -54,6 +59,19 @@ pnpm mcp:github-regression:demo
 案例来自 [PR #124](https://github.com/developit/mitt/pull/124) 和 [Issue #123](https://github.com/developit/mitt/issues/123)。原问题涉及组件卸载后仍保留事件监听器，实验通过 `off(type)` 的行为验证修复。
 
 **验收：** 区分工具发现与 GitHub 搜索，找到三个目标的检查记录。
+
+<details>
+<summary>查看同一断言怎样在三个版本执行</summary>
+
+<div class="heading-alias" id="先看一份断言三个版本" aria-hidden="true"></div>
+
+## 同一断言验证三个版本
+
+[![同一份回归断言分别检查基线、候选与官方参考；基线目标断言失败且当前候选通过才能判定候选有效，测试或源码改变后要重新检查](../../site/public/diagrams/ai-from-scaling/06-github-experiment.svg)](../../site/public/diagrams/ai-from-scaling/06-github-experiment.svg)
+
+`assertion_failed` 是目标行为失败；导入、语法等 `error` 须先修实验条件。
+
+</details>
 
 ## 2. 读报告：找出支持结论的证据
 

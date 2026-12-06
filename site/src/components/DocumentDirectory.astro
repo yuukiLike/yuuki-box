@@ -16,7 +16,6 @@ const {
 } = Astro.props;
 
 const Heading = `h${Math.min(depth + 2, 6)}` as 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
-const visibleTagCount = 3;
 
 function firstLink(items: StarlightRouteData['sidebar']): Extract<StarlightRouteData['sidebar'][number], { type: 'link' }> | undefined {
   for (const item of items) {
@@ -32,7 +31,6 @@ function firstLink(items: StarlightRouteData['sidebar']): Extract<StarlightRoute
     const metadata = navigationMetadata(entry);
     const preview = entry.type === 'group' && depth === 0 ? firstLink(entry.entries) : undefined;
     const previewMetadata = preview ? navigationMetadata(preview) : undefined;
-    const tags = depth === 0 ? metadata?.tags ?? [] : [];
     return <li class:list={{ 'directory-section': depth === 0, 'directory-group': depth > 0 && entry.type === 'group' }}>
       {entry.type === 'link' ? (
         <a class="directory-link" href={entry.href}>
@@ -53,15 +51,14 @@ function firstLink(items: StarlightRouteData['sidebar']): Extract<StarlightRoute
                 <span class="directory-link-title">{previewMetadata?.sidebarLabel ? previewMetadata.label : preview.label}</span>
                 <svg class="directory-link-arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h9m-4-4 4 4-4 4" /></svg>
               </a>}
-              <TopicTags tags={tags.slice(0, visibleTagCount)} color={metadata?.color} />
               <details class="directory-chapters">
                 <summary>
                   <span class="chapters-closed">展开章节</span>
                   <span class="chapters-open">收起章节</span>
                   <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m5 3 5 5-5 5" /></svg>
                 </summary>
-                <TopicTags tags={tags.slice(visibleTagCount)} color={metadata?.color} />
                 <Astro.self entries={entry.entries} depth={depth + 1} prefix={`${prefix}-${index + 1}`} />
+                <TopicTags tags={metadata?.tags ?? []} color={metadata?.color} />
               </details>
             </>
           ) : <Astro.self entries={entry.entries} depth={depth + 1} prefix={`${prefix}-${index + 1}`} />}

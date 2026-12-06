@@ -4,9 +4,7 @@ next: false
 
 # 5 · 连接 Codex，完成第一次真实查询
 
-[上一课](04-mcp-server.md) · [目录](README.md)
-
-分别验证<mark class="key">后端、OAuth、工具调用和最终展示</mark>。
+验收第一道门槛是未登录请求被拒绝。随后才检查 OAuth、一次真实工具调用，以及结果里的天气时间与来源。
 
 [![Codex 风格对话中显示上海当前天气、数据时间和来源，所有天气值均为示例](../../../site/public/diagrams/weather-mcp/04-result.svg)](../../../site/public/diagrams/weather-mcp/04-result.svg)
 
@@ -216,3 +214,5 @@ Host 若不能稳定显示标识，需补展示界面并重验；工具 descript
 ## 验收标准
 
 先让获准用户经浏览器授权查到上海当前天气、时间和来源，再验失败分支，最后扩展预报与城市搜索。
+
+[上一课](04-mcp-server.md) · [目录](README.md)

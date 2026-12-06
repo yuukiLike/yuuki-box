@@ -1,8 +1,6 @@
 # 第六章：AI 工作台的请求与工具执行
 
-[HTTP 重连](03-sse-http.md) · [目录](README.md)
-
-沿 Swift runtime 源码追踪模型请求、SSE 接收与工具执行，无需模型 Key。[取消与超时](05-failure.md)
+从一次 `run.start` 找到发送请求、接收 SSE 和执行工具的三处 Swift 源码。可以只读源码，无需模型 Key。[取消与超时](05-failure.md)
 
 <div class="heading-alias" id="看图" aria-hidden="true"></div>
 
@@ -60,3 +58,5 @@ runtime 安排模型和工具。当前仅执行内建工具；图中虚线 MCP �
 - 语音交互：[语音工具](../tts/README.md)。
 
 </details>
+
+[HTTP 重连](03-sse-http.md) · [目录](README.md)

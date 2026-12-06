@@ -1,16 +1,21 @@
 # 第二章：JSON-RPC 请求与响应配对
 
-[上一课](01-rpc.md) · [目录](README.md) · [下一课](03-sse.md)
-
-同时发两个请求，<mark class="key">按 id 找回答</mark>。
+让慢请求先发，观察快请求先回。结果的归属由 `id` 决定。
 
 ## 先运行
 
-```bash
+<div class="example-pair">
+
+```bash title="运行命令" frame="code" wrap
 node docs/ai-communication/labs/02-json-rpc.ts
 ```
 
-慢请求先发、快请求先回，结果仍正确配对。
+```text title="结果顺序" wrap
+快请求 → 下一步：用 id 配对并发请求。
+慢请求 → 今天只追踪一次跨进程调用。
+```
+
+</div>
 
 <div class="heading-alias" id="看图" aria-hidden="true"></div>
 
@@ -64,3 +69,5 @@ JSON-RPC 定义消息含义，JSONL 定义一行一个 JSON；本课将两者组
 实验仅支持对象参数、单条消息；服务端接受字符串、数字或 null id，客户端生成数字 id。
 
 </details>
+
+[上一课](01-rpc.md) · [目录](README.md) · [下一课](03-sse.md)

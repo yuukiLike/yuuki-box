@@ -1,29 +1,34 @@
 # Blender MCP：让参数变成模型
 
-用 MCP 把尺寸参数变成可编辑、可检查、可导出的 Blender 模型。
-
-实验做 **80 × 50 × 12 mm** 托盘，底和四周各 3 mm：创建 → 检查 → 导出，再改尺寸、找建模代码。
+先做出一个 **80 × 50 × 12 mm** 的托盘，底和四周各 3 mm。打开实际产物，再回到代码改宽度。
 
 <mark class="key">MCP 传调用，Blender 创建几何</mark>。客户端把 `modelId` 传给后续工具，定位同一文件；`demo.ts` 固定参数和顺序，不调用 AI 设计。
 
 需 Blender、Node.js ≥22.22、pnpm 11.14。已有记录使用 Blender 5.2.3 LTS，其他版本与实物打印未验证。[Codex 接入](00-codex-mcp.md)
 
-<div class="heading-alias" id="先看三个工具怎样接力" aria-hidden="true"></div>
-
-## 三个工具的调用流程
-
-[![Blender 建模流程：输入形状，create_model 生成文件与 modelId，inspect_model 重新检查文件，export_stl 检查后导出；学习者运行、改尺寸并核对产物](../../site/public/diagrams/ai-from-scaling/05-blender-pipeline.svg)](../../site/public/diagrams/ai-from-scaling/05-blender-pipeline.svg)
-
 ## 1. 运行：找到真正生成的文件
 
 在仓库根目录执行：
 
-```bash
+<div class="example-pair">
+
+```bash title="运行命令" frame="code" wrap
 pnpm mcp:blender-tray:install
 pnpm mcp:blender-tray:demo
 ```
 
-预期输出省略连接日志，以 `<modelId>` 和 `<模型目录>` 代替本次生成的值：
+```text title="尺寸与产物" wrap
+dimensionsMm=80 × 50 × 12
+closed=true
+model.blend · preview.png · model.stl
+```
+
+</div>
+
+<details>
+<summary>三个工具的调用日志</summary>
+
+`<modelId>` 和 `<模型目录>` 由本次运行生成。
 
 ```text
 [MCP] tools/list → create_model, inspect_model, export_stl
@@ -38,6 +43,8 @@ pnpm mcp:blender-tray:demo
 [文件] STL：<模型目录>/model.stl
 ```
 
+</details>
+
 `tools/list` 只列工具，`tools/call` 才执行；`closed=true` 是网格检查结果，<mark class="caution">不能代替切片或打印验收</mark>。
 
 打开本次 `preview.png` 和 `model.blend`；产物在 `examples/mcp/blender-tray/.artifacts/`，每次目录与 `modelId` 不同。
@@ -47,6 +54,17 @@ pnpm mcp:blender-tray:demo
 ![此前生成的 80 × 50 × 12 mm 托盘](../../site/public/images/blender-mcp-practice-tray.png)
 
 **验收：** 找到本次 `.blend`、PNG、STL，核对终端尺寸。
+
+<details>
+<summary>按调用顺序查看流程图</summary>
+
+<div class="heading-alias" id="先看三个工具怎样接力" aria-hidden="true"></div>
+
+## 三个工具的调用流程
+
+[![Blender 建模流程：输入形状，create_model 生成文件与 modelId，inspect_model 重新检查文件，export_stl 检查后导出；学习者运行、改尺寸并核对产物](../../site/public/diagrams/ai-from-scaling/05-blender-pipeline.svg)](../../site/public/diagrams/ai-from-scaling/05-blender-pipeline.svg)
+
+</details>
 
 ## 2. 看图：3 mm 的底和侧壁从哪里来
 
