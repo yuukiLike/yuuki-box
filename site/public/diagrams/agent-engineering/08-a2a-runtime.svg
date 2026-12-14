@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 348" role="img" aria-labelledby="title desc">
+  <title id="title">把执行进程和委托方分开</title>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #202638; stroke: #414b65 }
+      .text { fill: #e0e5f2 }
+      .runtime { fill: #402f46; stroke: #a57a98 }
+      .runtime-title { fill: #efc2df }
+      .layers { stroke: #efc2df }
+      .module { fill: #282437; stroke: #745b75 }
+    }
+  </style>
+  <desc id="desc">Codex 经 MCP 委托和取回结果。常驻运行时核对权限、调度执行，并把任务和报告写入存储。适配器连接本机的 Claude 或使用 A2A 的远程 Agent。</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 8 4 0 8Z" fill="#657992"/>
+    </marker>
+  </defs>
+  <rect class="paper" x=".5" y=".5" width="539" height="347" rx="12" fill="#fcfdff" stroke="#dce3ee"/>
+  <g class="text" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" text-anchor="middle" fill="#35475d">
+    <rect x="167" y="14" width="206" height="44" rx="8" fill="#eaf3ff" stroke="#a2c5ed"/>
+    <g stroke="#235e9d" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="192" y="26" width="25" height="20" rx="3"/>
+      <path d="m197 32 4 4-4 4m7 0h6"/>
+    </g>
+    <text x="286" y="42" fill="#235e9d" font-weight="600" font-size="18">Codex 宿主</text>
+    <g fill="none" stroke="#657992" stroke-width="1.6" marker-end="url(#head)">
+      <path d="M211 60v41"/>
+      <path d="M329 102V61"/>
+    </g>
+    <text x="171" y="87">委托</text>
+    <text x="270" y="87" font-weight="600">MCP 工具</text>
+    <text x="389" y="87">取回</text>
+    <rect class="runtime" x="16" y="105" width="508" height="119" rx="10" fill="#fdf1f7" stroke="#dca7c6"/>
+    <g class="layers" stroke="#933863" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path d="m196 124 11-5 11 5-11 5z M196 130l11 5 11-5 M196 136l11 5 11-5"/>
+    </g>
+    <text class="runtime-title" x="286" y="137" fill="#84345e" font-weight="650" font-size="19">常驻运行时</text>
+    <rect class="module" x="32" y="151" width="204" height="58" rx="6" fill="#fff" stroke="#ebccdf"/>
+    <rect class="module" x="304" y="151" width="204" height="58" rx="6" fill="#fff" stroke="#ebccdf"/>
+    <text x="134" y="175" font-weight="600">按能力与权限调度</text>
+    <text x="134" y="197" font-size="16">选择执行方，限制并发</text>
+    <text x="406" y="175" font-weight="600">保存任务与产物</text>
+    <text x="406" y="197" font-size="16">状态、会话号、报告</text>
+    <g fill="none" stroke="#657992" stroke-width="1.6" marker-start="url(#head)" marker-end="url(#head)">
+      <path d="M243 180h54"/>
+      <path d="M134 228v49"/>
+      <path d="M406 228v49"/>
+    </g>
+    <text x="201" y="258">CLI 适配器</text>
+    <text x="335" y="258">A2A 适配器</text>
+    <rect x="32" y="281" width="204" height="50" rx="8" fill="#e6f7ef" stroke="#96ceba"/>
+    <rect x="304" y="281" width="204" height="50" rx="8" fill="#e6f7ef" stroke="#96ceba"/>
+    <g stroke="#1c7058" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="66" cy="304" r="8"/><path d="m72 310 6 6m-16-12 3 3 5-6"/>
+      <circle cx="341" cy="306" r="10"/><ellipse cx="341" cy="306" rx="4" ry="10"/><path d="M331 306h20"/>
+    </g>
+    <g fill="#1c664f" font-size="18" font-weight="600">
+      <text x="150" y="312">本机 Claude</text>
+      <text x="421" y="312">远程 Agent</text>
+    </g>
+  </g>
+</svg>

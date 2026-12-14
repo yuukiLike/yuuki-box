@@ -125,8 +125,8 @@ export const navigation = [
   {
     label: 'Agent 工程',
     color: 'pink',
-    description: '跑通工具循环后，复用任务流程、限制外部调用，再处理运行恢复与界面操作。',
-    tags: [topic('Skills', 'agent-engineering/03-skills-structure'), topic('MCP 接入', 'agent-engineering/01-mcp-tool-source'), topic('运行恢复', 'agent-engineering/05-harness-vertical-slice'), topic('Computer Use', 'agent-engineering/computer-use')],
+    description: '跑通工具循环后，复用流程、限制权限，再学习运行恢复、跨 Agent 委托与界面操作。',
+    tags: [topic('Skills', 'agent-engineering/03-skills-structure'), topic('MCP 接入', 'agent-engineering/01-mcp-tool-source'), topic('运行恢复', 'agent-engineering/05-harness-vertical-slice'), topic('A2A 运行时', 'agent-engineering/08-a2a-runtime'), topic('Computer Use', 'agent-engineering/computer-use')],
     items: [
       page('agent-engineering', 'Agent 工程总览：工具循环与执行能力', ['工程练习', 'Computer Use'], '工程路线与前置条件'),
       {
@@ -146,13 +146,14 @@ export const navigation = [
         ],
       },
       {
-        label: '运行控制：Hooks、取消与报告',
+        label: '运行控制：Hooks、恢复与任务委托',
         tags: ['Hooks', 'Harness', '运行控制'],
         items: [
           page('agent-engineering/hooks', 'AI Hooks：Claude Code、DeepSeek Harness 与 Codex', ['Hooks', 'Claude Code', 'DeepSeek', 'Codex'], 'Hooks · 机制与输入输出'),
           page('agent-engineering/05-harness-vertical-slice', '运行控制：取消、崩溃恢复与终态', ['取消', '恢复']),
           page('agent-engineering/06-context-and-report', '运行报告：上下文装配、耗时与费用', ['Context', '用量统计']),
           page('agent-engineering/07-scenario-regression', '场景回归：重放故障并检查运行结果', ['故障演练', '回归']),
+          page('agent-engineering/08-a2a-runtime', 'A2A 运行时如何调度多个 Agent', ['A2A', '任务委托', '运行恢复'], 'A2A 运行时与任务委托'),
         ],
       },
       {

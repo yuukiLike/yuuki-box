@@ -24,7 +24,7 @@
 
 调用前后自动检查见 [AI Hooks](hooks.md)：比较配置与插件事件，分清执行前拒绝、执行后反馈和 Stop 续跑。
 
-下表七项工程实验是设计建议，<mark class="caution">尚未接入本仓库 runtime</mark>。资料核对：2026-10-23。
+下表的运行时方案是设计建议，<mark class="caution">尚未接入本仓库 runtime</mark>。前七项资料核对于 2026-10-23，A2A 协议核对于 2026-12-15。
 
 ## 能力分类：MCP、Skill、Hook、Computer Use 与 Harness
 
@@ -47,6 +47,7 @@
 | 验证取消、崩溃与重启 | [Harness：取消、崩溃与恢复](05-harness-vertical-slice.md) | Run/ToolCall 状态机 | 六个状态场景的终态与事件证据 |
 | 测量长会话的上下文与开销 | [Harness：上下文与运行报告](06-context-and-report.md) | 事件已持久化 | 有界上下文与开销报告 |
 | 注入断连、超时和迟到结果 | [Harness：故障注入与场景回归](07-scenario-regression.md) | fake model 与 fake server | 可在 CI 重复执行的场景 |
+| 把代码审查交给另一个 Agent | [A2A 运行时](08-a2a-runtime.md) | 理解任务终态 | 在时序图中核对重连前后的执行次数 |
 
 <div class="heading-alias" id="工程第一步取消工具调用并检查终态" aria-hidden="true"></div>
 

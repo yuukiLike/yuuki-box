@@ -1,6 +1,7 @@
 ---
 import CharacterLab from './CharacterLab.astro';
 import HarnessTrace from './HarnessTrace.astro';
+import AgentTrace from './AgentTrace.astro';
 import { learningStep } from '../lib/learning-guide.mjs';
 
 interface Props { resume?: boolean; }
@@ -12,7 +13,8 @@ const step = learningStep(id);
 const prediction = id === 'ai-from-scaling/01-understand-models';
 const training = id === 'ai-from-scaling/02-train-a-model';
 const trace = id === 'ai-from-scaling/04-experiments';
-const experiment = prediction || training || trace;
+const delegation = id === 'agent-engineering/08-a2a-runtime';
+const experiment = prediction || training || trace || delegation;
 const instructions = step && [
   { label: '先做', text: step.first, href: experiment ? '#experiment' : '#learning-step-start' },
   { label: '验收', text: step.stop, href: null },
@@ -39,7 +41,7 @@ const instructions = step && [
     })}
   </dl>
   {experiment && <div id="experiment">
-    {trace ? <HarnessTrace /> : <CharacterLab training={training} />}
+    {delegation ? <AgentTrace /> : trace ? <HarnessTrace /> : <CharacterLab training={training} />}
   </div>}
 </details>}
 {!resume && step && id.startsWith('labs/') && <span id="learning-step-start"></span>}

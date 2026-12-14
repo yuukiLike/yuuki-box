@@ -80,4 +80,4 @@ Fake 只生成确定输入，不复制生产策略。
 - 当前协议：[PROTOCOL.md](../../examples/shared/runtime/PROTOCOL.md)
 - UI 场景实验的计量与维护练习：[十五个 Harness 场景](../learning/harness-scenario-lab.md)
 
-返回[上一篇](06-context-and-report.md) · [总览](README.md) · 下一篇[Computer Use：观察、执行与结果验证](computer-use.md)。
+返回[上一篇](06-context-and-report.md) · [总览](README.md) · 下一篇 [A2A 运行时](08-a2a-runtime.md)。

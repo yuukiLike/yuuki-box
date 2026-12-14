@@ -26,6 +26,7 @@ export const learningSteps = {
   'agent-engineering/05-harness-vertical-slice': ['选取消场景，写出取消前后的运行状态。', '收到迟到结果后，运行仍保持取消终态。', '六个状态场景'],
   'agent-engineering/06-context-and-report': ['为一次模型请求分别找出清单和报告的一项证据。', '清单能解释发了什么，报告能解释本次用了多久或多少 token。', '历史与请求上下文'],
   'agent-engineering/07-scenario-regression': ['为取消后迟到的工具回执选择测试层。', '集成层能注入迟到回执并断言终态保持取消。', '三层测试'],
+  'agent-engineering/08-a2a-runtime': ['选「断线重连」，对照第 5、7 步。', '只审查一次，重连后才收到报告。'],
   'agent-engineering/computer-use': ['沿标题修改示例找出动作后的观察。', '能指出哪个界面证据确认了修改完成。', '标题修改示例'],
   'agent-engineering/cua-repl': ['给有标签页和全新浏览器各选一个首次入口。', '能说明何时复用现有目标、何时新开标签页。', '首次调用与入口选择'],
   'agent-engineering/computer-use-ecosystem': ['为「在已有网页上选一个选项」对照两种工具。', '能指出用哪个入口观察页面，以及由谁执行动作。', '一张对照表'],

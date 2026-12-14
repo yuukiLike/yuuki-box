@@ -33,6 +33,7 @@
 
 - **输入变长后，哪些计算可以复用？** 从[模型请求](kv-cache/00-first-request.md)追到[前缀缓存](kv-cache/README.md)，再用 [KV 内存计算器](../site/src/pages/labs/kv-memory.astro)估算容量。
 - **工具可用，谁决定能不能执行？** 从 [MCP 消息](ai-communication/04-mcp.md)追到[工具权限](agent-engineering/02-mcp-policy.md)和 [Hooks](agent-engineering/hooks.md)。需要登录时再看[远程授权](mcp-projects/README.md#进阶与选修)。
+- **把审查交给另一个 Agent，断线后要重做吗？** 在 [A2A 运行时](agent-engineering/08-a2a-runtime.md)里对照任务号、执行次数和收到的报告。
 - **重复任务怎样稳定执行？** 用 [Skill](agent-engineering/03-skills-structure.md)描述验收步骤。涉及界面操作时，用 [Computer Use](agent-engineering/computer-use.md)核对动作前后的状态。[Agent 工程](agent-engineering/README.md)列出运行恢复等尚未接入的设计练习。
 - **补丁真的解决了问题吗？** 先用[同一条断言](ai-from-scaling/06-github-lab-mcp.md)复查修复前后，再读[开发案例](ai-practices/README.md)与 [Issue 自动化方案](issue-garden/README.md#workflow)。仓库尚未启用自动化。
 

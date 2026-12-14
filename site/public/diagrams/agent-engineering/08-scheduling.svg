@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 300" role="img" aria-labelledby="title desc">
+  <title id="title">三种任务分配方式</title>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #202638; stroke: #414b65 }
+      .titles { fill: #f2f4fe }
+      .labels { fill: #c9d1e3 }
+      .rules { stroke: #414b65 }
+    }
+  </style>
+  <desc id="desc">主从模式下 Codex 分别委托 Claude 和 Gemini。流水线依赖前一步的产物。对等模式下三个 Agent 可互相委托。</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 8 4 0 8Z" fill="#657992"/>
+    </marker>
+    <g id="codex">
+      <rect width="98" height="34" rx="6" fill="#eaf3ff" stroke="#a2c5ed"/>
+      <text x="49" y="23" fill="#235e9d">Codex</text>
+    </g>
+    <g id="claude">
+      <rect width="98" height="34" rx="6" fill="#e6f7ef" stroke="#96ceba"/>
+      <text x="49" y="23" fill="#1c664f">Claude</text>
+    </g>
+    <g id="gemini">
+      <rect width="98" height="34" rx="6" fill="#fff4dd" stroke="#e1c68a"/>
+      <text x="49" y="23" fill="#7c5411">Gemini</text>
+    </g>
+  </defs>
+  <rect class="paper" x=".5" y=".5" width="539" height="299" rx="12" fill="#fcfdff" stroke="#dce3ee"/>
+  <path class="rules" d="M16 104h508M16 198h508" stroke="#dce3ee"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle" font-size="17" font-weight="600" fill="#23364d">
+    <g class="titles" font-size="19">
+      <text x="68" y="46">主从</text>
+      <text x="68" y="145">流水线</text>
+      <text x="68" y="245">对等</text>
+    </g>
+    <g class="labels" font-size="16" fill="#495e77" font-weight="400">
+      <text x="68" y="70">并行审查</text>
+      <text x="68" y="169">依次交付</text>
+      <text x="68" y="269">互相委托</text>
+      <text x="472" y="37">查逻辑</text>
+      <text x="472" y="80">查覆盖率</text>
+      <text x="201" y="180">实现</text>
+      <text x="337" y="180">审查</text>
+      <text x="473" y="180">修复</text>
+    </g>
+    <use href="#codex" x="152" y="36"/>
+    <use href="#claude" x="315" y="14"/>
+    <use href="#gemini" x="315" y="57"/>
+    <use href="#codex" x="152" y="121"/>
+    <use href="#claude" x="288" y="121"/>
+    <use href="#codex" x="424" y="121"/>
+    <use href="#codex" x="152" y="218"/>
+    <use href="#claude" x="288" y="218"/>
+    <use href="#gemini" x="424" y="218"/>
+    <g fill="none" stroke="#657992" stroke-width="1.6" marker-end="url(#head)">
+      <path d="M250 53h23q9 0 9-9v-4q0-9 9-9h20"/>
+      <path d="M273 53q9 0 9 9v3q0 9 9 9h20"/>
+      <path d="M253 138h31"/><path d="M389 138h31"/>
+      <g marker-start="url(#head)">
+        <path d="M254 235h30"/><path d="M390 235h30"/>
+        <path d="M201 256v7q0 13 13 13h246q13 0 13-13v-7"/>
+      </g>
+    </g>
+  </g>
+</svg>
