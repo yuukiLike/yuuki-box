@@ -1,58 +1,38 @@
-# Yuuki Box：Agent 工程与案例
+# AI 与 Agent 工程学习路线
 
-在 Mac 上构建 Agent 工作台：模型提出工具调用，运行时管理执行与权限，界面显示结果。远程设备接入在本地闭环之后。
+<div class="heading-alias" id="阅读入口" aria-hidden="true"></div>
 
-## 阅读入口
+## 学习路线
 
-[文档目录](../site/src/pages/index.astro) · [本地运行](../site/README.md#本地运行)。全文搜索需生产构建。
+从一个能验证的问题开始。先预测结果，再做对照，最后用输出说明原因。三条路线可以分别学习。
+
+1. **模型与 Agent**　[预测下一个字](ai-from-scaling/01-understand-models.md) → [训练字符模型](ai-from-scaling/02-train-a-model.md) → [执行工具](ai-from-scaling/03-build-a-harness.md) → [验证结果](ai-from-scaling/04-experiments.md)。沿[四小时路线](ai-from-scaling/README.md)完成两个离线实验。
+2. **MCP 工具**　[保存与重启取回](ai-from-scaling/00-minimal-mcp.md) → [跨会话读取](ai-from-scaling/00-codex-mcp.md) → [显示缓存用量](mcp-projects/codex-cache-statusline.md) → [查询天气](ai-from-scaling/07-weatherkit-mcp.md)。其他案例见 [MCP 目录](mcp-projects/README.md)。
+3. **应用通信**　[跨进程读笔记](ai-communication/01-rpc.md) → [请求配对](ai-communication/02-json-rpc.md) → [接收事件](ai-communication/03-sse.md) → [工具调用](ai-communication/04-mcp.md) → [超时与取消](ai-communication/05-failure.md)。
+
+[网站知识图与专题目录](../site/src/pages/index.astro) · [本地运行](../site/README.md#本地运行)
 
 <div class="heading-alias" id="mcp-入门" aria-hidden="true"></div>
 <div class="heading-alias" id="mcp-项目实战" aria-hidden="true"></div>
 <div class="heading-alias" id="远程-mcp-与授权" aria-hidden="true"></div>
-
-### MCP 案例
-
-先运行[最简 demo](ai-from-scaling/00-minimal-mcp.md)，再按[案例顺序](mcp-projects/README.md)继续。远程授权、音乐和补充资料归入[进阶与选修](mcp-projects/README.md#进阶与选修)。
-
+<div class="heading-alias" id="mcp-案例" aria-hidden="true"></div>
 <div class="heading-alias" id="ai-搭子同行者" aria-hidden="true"></div>
-
-### AI 协作
-
-<span id="issue-工作流"></span>
-
-[Issue 自动化方案](issue-garden/README.md)：从批准任务到审查、验收与通知。本仓库尚未启用自动化。
-
-<span id="模型基础与推理缓存"></span>
-
-### 模型基础
-
-先看[字符预测与上下文](ai-from-scaling/01-understand-models.md)，再[运行训练前后对照](ai-from-scaling/02-train-a-model.md)；训练不是 MCP／Agent 前置。
-
-### 模型推理与 KV Cache
-
-[模型请求](kv-cache/00-first-request.md)与[前缀复用](kv-cache/README.md) · [KV 内存计算器](../site/src/pages/labs/kv-memory.astro) · [Harness 请求装配](kv-cache/04-deepseek-harness.md) · [Pi 用量统计](kv-cache/05-pi.md)
-
-### Agent 工程
-
-先做离线 [Harness](ai-from-scaling/03-build-a-harness.md)，再[接真实模型](ai-from-scaling/04-experiments.md)；用单文件 [Skill](agent-engineering/03-skills-structure.md)复用流程，随后按需接 [MCP](agent-engineering/01-mcp-tool-source.md)、补[运行恢复](agent-engineering/05-harness-vertical-slice.md)。工程七项为未接入 runtime 的建议。
-
-[API 指南](agent-engineering/openai-api.md)说明额度与调用入口；[多模态实验](agent-engineering/openai-api-projects.md)收录语音、图片、音乐方案和社区案例。
-
-[Hooks](agent-engineering/hooks.md)先记录工具调用，再试无害命令拒绝。
-
-[Computer Use](agent-engineering/computer-use.md)解释截图、AX、DOM 与执行器，再看 [cua_repl](agent-engineering/cua-repl.md)、[工具比较](agent-engineering/computer-use-ecosystem.md)与[误区自测](agent-engineering/computer-use-misconceptions.md)。
-
+<div class="heading-alias" id="ai-协作" aria-hidden="true"></div>
+<div class="heading-alias" id="issue-工作流" aria-hidden="true"></div>
+<div class="heading-alias" id="模型基础与推理缓存" aria-hidden="true"></div>
+<div class="heading-alias" id="模型基础" aria-hidden="true"></div>
+<div class="heading-alias" id="模型推理与-kv-cache" aria-hidden="true"></div>
+<div class="heading-alias" id="agent-工程" aria-hidden="true"></div>
 <div class="heading-alias" id="ai-开发实践" aria-hidden="true"></div>
+<div class="heading-alias" id="ai-开发案例" aria-hidden="true"></div>
+<div class="heading-alias" id="应用通信" aria-hidden="true"></div>
 
-### AI 开发案例
+## 把知识连起来
 
-先选小型 [Issue 修复](ai-practices/02-issue-to-pr.md)、[审查核实](ai-practices/01-coderabbit-review.md)或[回归测试](ai-practices/05-test-generation.md)；[故障诊断](ai-practices/03-error-to-fix.md)、[安全修复](ai-practices/04-security-autofix.md)与[迁移](ai-practices/06-code-migration.md)作为进阶。
-
-[开发工作流](ai-practices/your-workflow.md)用同一复现步骤核对修复前后结果。
-
-### 应用通信
-
-[跨进程读取笔记](ai-communication/01-rpc.md) → [请求、事件与工具调用](ai-communication/README.md) → [HTTP 断线重连](ai-communication/03-sse-http.md)。
+- **输入变长后，哪些计算可以复用？** 从[模型请求](kv-cache/00-first-request.md)追到[前缀缓存](kv-cache/README.md)，再用 [KV 内存计算器](../site/src/pages/labs/kv-memory.astro)估算容量。
+- **工具可用，谁决定能不能执行？** 从 [MCP 消息](ai-communication/04-mcp.md)追到[工具权限](agent-engineering/02-mcp-policy.md)和 [Hooks](agent-engineering/hooks.md)。需要登录时再看[远程授权](mcp-projects/README.md#进阶与选修)。
+- **重复任务怎样稳定执行？** 用 [Skill](agent-engineering/03-skills-structure.md)描述验收步骤。涉及界面操作时，用 [Computer Use](agent-engineering/computer-use.md)核对动作前后的状态。[Agent 工程](agent-engineering/README.md)列出运行恢复等尚未接入的设计练习。
+- **补丁真的解决了问题吗？** 先用[同一条断言](ai-from-scaling/06-github-lab-mcp.md)复查修复前后，再读[开发案例](ai-practices/README.md)与 [Issue 自动化方案](issue-garden/README.md#workflow)。仓库尚未启用自动化。
 
 ### 前端性能
 

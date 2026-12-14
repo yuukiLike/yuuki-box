@@ -1,10 +1,84 @@
-# Agent 入门 2：接真实模型并做对照实验
+# 工具失败与结果验证
 
-接着[搭建 Harness](03-build-a-harness.md)，换成真实模型，再改变工具条件：<mark class="key">先预测，再用结果核对</mark>。
+[上一课](03-build-a-harness.md)的预算算对了，文件却没保存。现在让读取计划这一步就失败。先预测最后还能不能看到 `run.answered`，再检查每个工具的回执。
 
-实验 50 分钟，结果复核 10 分钟。真实调用需 DeepSeek API key 并产生用量；无 key 可先做[离线故障实验](#offline-experiments)。
+<div class="heading-alias" id="offline-experiments" aria-hidden="true"></div>
+<div class="heading-alias" id="第二十到三十五分钟-故意让工具失败" aria-hidden="true"></div>
 
-## 前十分钟 接入真实模型
+## 1. 比较两次回答
+
+在仓库根目录运行同一个离线脚本，第二次让参数缺少右花括号。
+
+```bash
+pnpm agent:tool-calling-harness:offline
+pnpm agent:tool-calling-harness:offline --scenario bad-json
+```
+
+两次都返回 `run.answered`。第二次的 `read_plan` 返回 `tool_error`，脚本据此回答读取失败。没有 `calculate_total` 的结果，也没有 `save_note` 的请求。
+
+<details class="qa">
+<summary>哪一条记录能证明程序实际算过预算？</summary>
+
+找 `name=calculate_total` 的 `tool.result`，确认 `ok=true`，再核对总额和余额。`tool.proposed` 只说明有调用提议。
+
+</details>
+
+## 2. 比较工具拒绝和轮数上限
+
+```bash
+pnpm agent:tool-calling-harness:offline --scenario unknown-tool
+pnpm agent:tool-calling-harness:offline --scenario loop
+```
+
+- **未知工具**　脚本请求未注册的 `run_shell`。程序拒绝并返回 `tool_error`。这里验证错误处理，无法据此判断真实模型会不会纠错。
+- **反复请求**　脚本一直请求读取。四次读取都成功，程序仍因达到轮数上限返回 `limit_reached`，预期退出码为 1。
+
+<details>
+<summary>再做一次对照 · 把轮数上限降到 2</summary>
+
+```bash
+pnpm agent:tool-calling-harness:offline --scenario loop --max-rounds 2
+```
+
+`model.request` 和读取回执都从四条减为两条。终态仍为 `limit_reached`。保持任务和脚本不变，轮数只控制程序何时停止。
+
+</details>
+
+<div class="heading-alias" id="第三十五到四十五分钟-检查审批与取消" aria-hidden="true"></div>
+
+## 3. 在审批时取消
+
+用新的临时目录打开保存审批：
+
+```bash
+AI_CANCEL_DIR=$(mktemp -d)
+pnpm agent:tool-calling-harness:offline --write-to "$AI_CANCEL_DIR/summary.md"
+```
+
+审批出现时按 `Ctrl+C`；应以 `run.cancelled` 结束，目录无新文件。
+
+重跑输入 `y`，核对文件；写入后结束进程不会撤销文件。
+
+真实调用取消后，本地停止；远端处理与计费仍须另查。
+
+<div class="heading-alias" id="最后五分钟-用成果判断是否做对" aria-hidden="true"></div>
+
+## 4. 核对实际交付
+
+对每次运行分别核对终态、工具回执和文件。这三次运行的终态相同，完成的工作却不同。
+
+| 场景 | 终态 | 算出了余额吗 | 创建了文件吗 |
+| --- | --- | --- | --- |
+| 参数损坏 | `answered` | 未读取计划 | 未申请 |
+| 默认运行 | `answered` | 20 元 | 写入被拒绝 |
+| 批准保存到新文件 | `answered` | 20 元 | 需打开文件核对内容 |
+
+<div class="heading-alias" id="前十分钟-接入真实模型" aria-hidden="true"></div>
+
+<details id="live-model">
+<summary>选读 · 用真实模型替换固定脚本</summary>
+
+<mark class="caution">需要 DeepSeek API key，调用会产生用量。</mark> 保留相同的工具、审批和验收条件，只替换模型入口。
 
 真实模式使用 DeepSeek Chat Completions，发送本实验的任务、工具定义、活动计划与本轮结果。
 
@@ -28,77 +102,22 @@ pnpm agent:tool-calling-harness:live --max-rounds 6
 
 请求限时 30 秒，网络、HTTP 或超时错误不自动重试；<mark class="caution">失败仍可能产生用量</mark>。结束后执行 `unset DEEPSEEK_API_KEY`。
 
-两种模型返回相同格式；工具、审批与验证沿用同一 Harness。
+</details>
 
+<div class="heading-alias" id="最后十分钟-回顾与验收" aria-hidden="true"></div>
+<div class="heading-alias" id="练习后的十分钟-回顾与验收" aria-hidden="true"></div>
 
+## 换一个任务再判断
 
-<span id="offline-experiments"></span>
+假设助手说“已经修好错误”。先写下还需要哪些证据，再展开核对。
 
-## 第二十到三十五分钟 故意让工具失败
+<details class="qa">
+<summary>怎样把预算实验的验收方法用于代码修复？</summary>
 
-逐条执行离线故障场景：
+把预算换成可重复的测试，把摘要换成代码改动。先看同一条测试能否在原版本失败、在候选版本通过，再检查修改范围与实际需求。还要核对测试本身有没有被改弱。
 
-```bash
-pnpm agent:tool-calling-harness:offline --scenario bad-json
-pnpm agent:tool-calling-harness:offline --scenario unknown-tool
-pnpm agent:tool-calling-harness:offline --scenario loop
-```
+[用同一条断言复查修复](06-github-lab-mcp.md) · [检查生成的测试](../ai-practices/05-test-generation.md)
 
-| 场景 | 应当看到什么 | 核对哪项事实 |
-| --- | --- | --- |
-| 参数 JSON 损坏 | `tool_error` 回传，最终回答说明读取失败 | 没有假装成功读取计划 |
-| 请求未知工具 | `run_shell` 被拒绝，作为错误结果回传 | 程序没有执行未注册动作 |
-| 反复请求同一工具 | 最多请求模型 4 次，然后 `limit_reached` | 限额没有被模型绕过 |
+</details>
 
-前两项只验证错误通路，不衡量模型纠错能力。循环场景预期退出码为 1，终态保持 `limit_reached`。
-
-在 `executeTool()` 找人数校验，临时将计划人数改为 `-1`；确认工具报错且不请求保存，再恢复为 20。
-
-## 第三十五到四十五分钟 检查审批与取消
-
-用新的临时目录打开保存审批：
-
-```bash
-AI_CANCEL_DIR=$(mktemp -d)
-pnpm agent:tool-calling-harness:offline --write-to "$AI_CANCEL_DIR/summary.md"
-```
-
-审批出现时按 `Ctrl+C`；应以 `run.cancelled` 结束，目录无新文件。
-
-重跑输入 `y`，核对文件；写入后结束进程不会撤销文件。
-
-真实调用取消后，本地停止；远端处理与计费仍须另查。
-
-## 最后五分钟 用成果判断是否做对
-
-把四种情况写到同一张记录里：
-
-| 场景 | 最终状态 | 工具事实 | 用户任务完成情况 |
-| --- | --- | --- | --- |
-| 默认离线运行 | `answered` | 总额 780，余额 20；写入被拒绝 | 已核算，未保存 |
-| 允许保存到新文件 | `answered` | 文件存在，内容与核算一致 | 已核算并保存 |
-| 达到轮数上限 | `limit_reached` | 有工具结果，缺少最终回答 | 未完成，需要检查记录 |
-| 审批时取消 | `cancelled` | 本次未创建文件 | 已停止，保存未完成 |
-
-<span id="最后十分钟-回顾与验收"></span>
-
-## 练习后的十分钟 回顾与验收
-
-用 Harness 输出解释调用、回传，以及任务为何可能未完成。
-
-四小时联读可结合[字符模型实验](02-train-a-model.md#training-epochs)，回答：
-
-1. 参数在哪里更新？生成时又使用了什么？
-2. 哪次实验改变计算量，哪次改变输入和容量？结论适用到哪里？
-3. 工具请求怎样执行、结果怎样回传，又怎样证明任务完成？
-
-记录结果与待解决项：
-
-```text
-本次改动：
-我事先预测的结果：
-实际看到的证据：
-下一次要弄清的问题：
-```
-
-回到[四小时路线](README.md)。继续做产品时，从[共享运行时](../../examples/shared/runtime/README.md)对照真实模型适配与执行状态，再沿[Harness 工程实验](../agent-engineering/README.md)补持久化、恢复和故障回归。
+基础路线到这里结束。需要外部工具时，从 [MCP 最简 demo](00-minimal-mcp.md)开始。需要复用流程、控制权限或恢复任务时，进入 [Agent 工程](../agent-engineering/README.md)。

@@ -1,6 +1,7 @@
 ---
 import DefaultPageTitle from '@astrojs/starlight/components/PageTitle.astro';
 import LearningGuide from './LearningGuide.astro';
+import CourseTrail from './CourseTrail.astro';
 import TopicTags from './TopicTags.astro';
 import { pageMetadata } from '../lib/navigation.mjs';
 
@@ -8,7 +9,8 @@ const metadata = pageMetadata(Astro.url.pathname);
 const tags = metadata?.tags?.filter((tag) => typeof tag === 'string').slice(0, 3) ?? [];
 ---
 
+<CourseTrail />
 <DefaultPageTitle />
-<TopicTags {tags} color={metadata?.color} />
+{!metadata?.concept && <TopicTags {tags} color={metadata?.color} />}
 {metadata?.description && <p class="page-description">{metadata.description}</p>}
 <LearningGuide />

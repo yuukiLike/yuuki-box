@@ -1,24 +1,22 @@
-# 模型基础 2：训练一个字符语言模型
+# 训练一个字符语言模型
 
-先运行训练前后对照，再比较一字和两字上下文；样本构造与更新代码选读。先读[模型基础 1](01-understand-models.md)，分清参数、上下文与训练。
+[上一课](01-understand-models.md)看到“猫吃”和“鸟吃”能选中不同的分数行。这一课先固定行数，只增加训练轮数。再换一张更大的表，检查模型能学到什么。
 
-参考实现：[tiny-model.mjs](labs/tiny-model.mjs)。Node.js ≥22.22，在仓库根目录运行；完整实验约 50 分钟，整理休息 10 分钟。
+使用 Node.js ≥22.22 和 pnpm 11.14，在仓库根目录运行。[实验源码](labs/tiny-model.mjs)
 
 <div class="heading-alias" id="前五分钟-先看训练之前" aria-hidden="true"></div>
 
 ## 1. 观察未训练输出
 
-执行：
-
 ```bash
 pnpm model:train-character-model --epochs 0
 ```
 
-词表 24 字，训练 27 句、验证 9 句。初始分数均为 0，字符概率为 `1/24`，训练与验证 loss 均约 `ln(24) = 3.1781`。
+词表有 24 项，含一个边界标记。27 句用于训练，另留 9 句验证。初始分数均为 0，字符概率为 `1/24`，训练与验证 loss 均约 `ln(24) = 3.1781`。
 
 此时生成可能立刻停止，也可能输出杂乱字符。
 
-先完成下面两组对照，观察训练和上下文分别改变什么。
+记录“鱼”的初始概率，约 4.2%。此时 24 项并列，终端只显示排在前面的 3 项。
 
 <div class="heading-alias" id="第二十五到三十五分钟-真正训练并检查结果" aria-hidden="true"></div>
 
@@ -30,22 +28,27 @@ pnpm model:train-character-model --epochs 0
 pnpm model:train-character-model --context 1
 ```
 
-每 30 个 epoch 输出训练与验证 loss。Node.js 24.18.0、固定配置下：
+每 30 轮核对一次损失。训练句用于更新分数，验证句用来检查这些分数在别的句子上是否也有用。两组句子共享短片段，这里只能检查相似的输入。
+
+先核对第一行。第二行留到下一个实验。
 
 | 配置 | 初始训练 loss | 第 120 个 epoch 训练 loss | 第 120 个 epoch 验证 loss |
 | --- | --- | --- | --- |
 | 看前一个字 | 3.1781 | 0.6448 | 0.6771 |
 | 看前两个字 | 3.1781 | 0.4839 | 0.5023 |
 
-先看第一行：loss 下降，但生成仍可能出现“小狗吃鱼”等句子。
+“吃”后面是“鱼”的概率从 4.2% 升到 24.9%。训练损失已经很低，为什么仍会生成“小狗吃鱼”？
 
-两句话都只留下“吃”，取出同一行分数；重复训练也无法区分。
+<details class="qa">
+<summary>对照三个输入，找出模型缺少的信息</summary>
+
+模型只看“吃”，所以猫、鸟、狗都可能接“鱼”。再训练 120 轮也无法从这一行判断前面是哪种动物。可以改变模型能看到的范围，再检验这个解释。
+
+</details>
 
 <div class="heading-alias" id="第三十五到四十五分钟-改变上下文再生成" aria-hidden="true"></div>
 
 ## 3. 改变上下文再生成
-
-执行：
 
 ```bash
 pnpm model:train-character-model --context 2
@@ -53,11 +56,11 @@ pnpm model:train-character-model --context 2
 
 现在三种上下文对应不同分数行。固定配置下，“猫吃”后“鱼”约占 96.9%，“鸟吃”后“虫”约占 98.0%；先核对终端概率，再读生成文本。
 
-生成循环：取上下文 → 算概率 → 抽字符 → 追加历史；遇边界结束，最多 50 字，<mark class="key">生成不调用训练</mark>。
+生成时先取上下文，算出概率，再抽一个字符并追加到历史。遇边界结束，最多生成 50 字。<mark class="key">生成不调用训练</mark>。
 
 固定种子便于对照，仍可能抽中低概率错误字符。
 
-扩大上下文也增加了参数与训练工作。这是多个变量的对照，不是缩放定律复现。
+上下文从一字扩到两字时，参数从 576 个增加到 13,824 个。两个模型的损失差异同时受到可见范围和参数量影响。要单独观察训练轮数的作用，保持模型结构和数据不变。
 
 <details id="training-epochs">
 <summary>固定上下文，比较训练轮数</summary>
@@ -74,9 +77,7 @@ pnpm model:train-character-model --context 2 --epochs 30
 
 ## 4. 保存模型再加载
 
-创建一个临时目录，在同一终端继续执行：
-
-```bash
+创建一个临时目录，在同一终端继续```bash
 AI_LAB_DIR=$(mktemp -d)
 pnpm model:train-character-model --context 2 --save "$AI_LAB_DIR/model.json"
 pnpm model:train-character-model --load "$AI_LAB_DIR/model.json"
@@ -160,12 +161,11 @@ export function trainStep(model, { row, target }, rate) {
 
 </details>
 
-记录三项结果：
+<details class="qa">
+<summary>把“猫吃”改成“狗吃”，分数表里的参数变了吗？</summary>
 
-```text
-我改变了：
-训练与验证结果：
-模型仍然会错在：
-```
+加载同一份模型后，改变输入只会选中另一行。要改变参数，需要运行更新步骤。可以在源码里对照 `generate()` 与 `trainStep()`。
+
+</details>
 
 推理机制可选读 [Attention 与 KV Cache](../kv-cache/README.md)；沿[四小时路线](README.md)联读，则进入 [Agent 入门：搭建 Harness](03-build-a-harness.md)。

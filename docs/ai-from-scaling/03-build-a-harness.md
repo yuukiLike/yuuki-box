@@ -1,44 +1,35 @@
-# Agent 入门 1：搭建工具调用 Harness
+# 搭建工具调用循环
 
-搭一个执行循环：读活动计划 → 算预算 → 申请保存 → 回答。
+前两课的字符模型只能预测字符。这次用脚本模拟一个会请求工具的模型，让程序读取活动计划、核算预算、申请保存，再把结果交给模型。负责这段循环的程序叫 **Harness**。
 
-[Agent 工程](../agent-engineering/README.md)第一课，需基础 JavaScript 与终端操作；先用脚本模拟模型，无需训练模型或实现 MCP。
+无需训练或 MCP。使用 Node.js ≥22.22 和 pnpm 11.14，在仓库根目录运行。[实验源码](labs/harness.mjs)
 
-找到三个入口：<mark class="key">模型、工具、事件</mark>，分别是 `complete`、`runTool`、`emit`。
+<div class="heading-alias" id="前十分钟-沿着一次任务看循环" aria-hidden="true"></div>
 
-参考实现：[harness.mjs](labs/harness.mjs)。Node.js ≥22.22，在仓库根目录执行；学习 50 分钟，休息 10 分钟。
+## 沿着一次任务看循环
 
-本章工具是本地函数。以后接入 MCP 时，换成客户端的 `callTool()`；限制与审批仍由 Harness 管理。
-
-## 前十分钟 沿着一次任务看循环
-
-先跑离线模式：
+20 人参加活动，餐费每人 35 元，场地费 80 元，预算 800 元。先算出余额，再预测没有指定保存路径时，程序能完成哪几步。
 
 ```bash
 pnpm agent:tool-calling-harness:offline
 ```
 
-计划为 20 人、餐费每人 35 元、场地 80 元、预算 800 元。终端打印模型请求、工具提议、结果与回答：总额 780、余额 20；默认拒绝保存。
+先找日志中的两条 `tool.result`，按工具名核对。
 
-`scriptedModel()` 用固定回复检查循环，下一章接真实模型。
+- `calculate_total` 返回 `total=780` 和 `remaining=20`。可以用 `800 − (20 × 35 + 80) = 20` 独立复算。
+- `save_note` 返回 `permission_denied`。默认没有指定写入路径，程序没有创建文件。
 
-把输出对回这条路径：
-
-```text
-用户任务
-→ 请求模型
-→ assistant 提出工具调用
-→ Harness 验证并执行
-→ 把 tool 结果追加到上下文
-→ 再请求模型
-→ 最终回答，或者因取消、错误、限额停止
-```
+最后一条记录是 `run.answered`。模型已经作答，但要判断有没有保存，仍要核对工具回执和文件。
 
 [![模型提出工具请求，Harness 检查并执行，把配对结果加入下一轮上下文](../../site/public/diagrams/ai-from-scaling/harness-loop.svg)](../../site/public/diagrams/ai-from-scaling/harness-loop.svg)
 
-## 第十到二十分钟 写出工具契约与实现
+<div class="heading-alias" id="第十到二十分钟-写出工具契约与实现" aria-hidden="true"></div>
 
-工具定义告诉模型有哪些动作可以请求。先手写其中一个：
+## 写出工具契约与实现
+
+图中有三处可以在源码里定位。模型请求经过 `complete`，工具执行经过 `runTool`，每个事件都交给 `emit` 记录。这里使用本地函数，[MCP 案例](00-minimal-mcp.md)会把工具放到另一个进程。
+
+工具定义告诉模型可以请求哪些动作。先读计算工具的定义。
 
 ```js
 {
@@ -85,7 +76,9 @@ schema 描述输入契约；程序仍要检查工具名、参数 JSON、字段�
 
 模型提议，客户端执行并返回结果。[Tool Calls](https://api-docs.deepseek.com/guides/tool_calls/)
 
-## 第二十到三十分钟 接回工具结果
+<div class="heading-alias" id="第二十到三十分钟-接回工具结果" aria-hidden="true"></div>
+
+## 接回工具结果
 
 一次模型回复可能包含这样的调用片段：
 
@@ -133,7 +126,10 @@ for (const call of calls) {
 - **执行工具**时经过 `runTool(call, options)`。在这里校验参数、检查权限、等待审批或拒绝执行。
 - **报告运行事件**时经过 `emit(event)`。在这里记录 `model.request`、`model.usage`、`tool.proposed`、`tool.result` 和终态。
 
-先只给模型调用加计时。在仓库根目录运行下面的离线练习，无需 API key：
+<details>
+<summary>选读 · 给每次模型调用计时</summary>
+
+运行离线练习，检查计时是否覆盖整个请求。
 
 ```bash
 node --input-type=module <<'JS'
@@ -156,11 +152,13 @@ console.log(result.answer);
 JS
 ```
 
-应看到四条 `model.duration` 和“已核算，未保存”；包装器保留信号、结果和异常，`return await` 覆盖完整耗时。
+应看到四条 `model.duration`，最终回答说明预算余额和未保存的原因。包装器保留信号、结果和异常，`return await` 覆盖完整耗时。
 
 **执行前控制，`emit` 记录。** 它是同步回调；已有限轮与 `model.usage`，未实现累计 token 拦截、跨会话审计或持久化。离线无 token 用量，缺失 `usage` 记为未知。
 
 统一统计模型与工具时，要让两类调用都经过这些入口。
+
+</details>
 
 <details class="qa">
 <summary>LangChain 等框架怎样对应这三个入口？</summary>
@@ -179,7 +177,9 @@ JS
 
 <div class="heading-alias" id="第三十到四十分钟-让保存经过你的决定" aria-hidden="true"></div>
 
-## 第三十到四十分钟 保存审批
+<div class="heading-alias" id="第三十到四十分钟-保存审批" aria-hidden="true"></div>
+
+## 保存审批
 
 默认拒绝保存，`save_note` 返回 `permission_denied`，模型据此继续回答。
 
@@ -200,7 +200,9 @@ cat "$AI_HARNESS_DIR/summary.md"
 
 `--write-to` 固定路径，模型只提交文本；非交互终端拒绝审批，只允许创建指定的新文件。
 
-## 最后十分钟 分清终态和任务结果
+<div class="heading-alias" id="最后十分钟-分清终态和任务结果" aria-hidden="true"></div>
+
+## 分清终态和任务结果
 
 参考实现使用四个终态：
 
@@ -225,4 +227,4 @@ terminal.once('SIGINT', cancel);
 
 事件仅保存在内存并打印到终端，退出不恢复；持久化见[Harness 工程实验](../agent-engineering/05-harness-vertical-slice.md)。
 
-下一步：[Agent 入门 2：接真实模型并做对照实验](04-experiments.md)。
+[下一课](04-experiments.md)让读取失败，再比较两次 `answered` 到底完成了哪些工作。

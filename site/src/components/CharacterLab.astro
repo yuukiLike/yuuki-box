@@ -1,0 +1,111 @@
+---
+import { candidates, trainCharacterModel } from '../lib/lesson-data.mjs';
+
+interface Props { training: boolean }
+const { training } = Astro.props;
+const models = [1, 2].map(trainCharacterModel);
+const percent = (p: number) => (p * 100).toFixed(1) + '%';
+const x = (epoch: number) => 6 + epoch * 4;
+const y = (loss: number) => 119 - loss * 34;
+---
+
+<fieldset class="study-switch" aria-label="模型能看到的字数">
+  {models.map(({ context, history, predictions, parameters }) => {
+    const last = history[history.length - 1];
+    return <>
+      <label><input type="radio" name="context" checked={context === 1} />看前{context === 1 ? '一' : '两'}个字</label>
+      <figure class="study-view">
+        {training ? <>
+          <figcaption>损失随训练轮数的变化 · {parameters.toLocaleString('en-US')} 个参数</figcaption>
+          <svg viewBox="-13 0 505 130" role="img" aria-label={`初始损失 ${history[0].train.toFixed(4)}，120 轮后训练损失 ${last.train.toFixed(4)}，验证损失 ${last.validation.toFixed(4)}`}>
+            {[0, 1, 2, 3].map((n) => <>
+              <text x="-12" y={y(n) + 5} fill="var(--yuuki-muted)" font-size="14">{n}</text>
+              <path d={`M6 ${y(n)}H486`} stroke="var(--yuuki-border)" />
+            </>)}
+            {(['train', 'validation'] as const).map((key) => <polyline
+              class={key} fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"
+              points={history.map((v) => `${x(v.epoch)},${y(v[key]).toFixed(2)}`).join(' ')} />)}
+            <path data-cursor d="M0 5V119" stroke="currentColor" transform={`translate(${x(last.epoch)} 0)`} />
+          </svg>
+          <input hidden type="range" min="0" max={last.epoch} value="0" aria-label="训练轮数"
+            data-history={JSON.stringify(history.map((v) => [x(v.epoch), v.train.toFixed(4), v.validation.toFixed(4), percent(v.fish)]))} />
+          <div class="axis"><span>0 轮</span><span>30</span><span>60</span><span>90</span><span>120 轮</span></div>
+          <div class="values">
+            <span>第 <b data-epoch>{last.epoch}</b> 轮</span>
+            <span class="train">━ 训练 <span data-train>{last.train.toFixed(4)}</span></span>
+            <span class="validation">┄ 验证 <span data-validation>{last.validation.toFixed(4)}</span></span>
+          </div>
+          <p>输入“小猫吃”，下一字为“鱼”的概率是 <b data-fish>{percent(last.fish)}</b>。验证句只用来检查效果，不参与参数更新。</p>
+        </> : <>
+          <figcaption>下一字的概率 · 同一批句子，各训练 120 轮</figcaption>
+          <table>
+            <thead><tr><th scope="col">输入</th>{candidates.map((token) => <th scope="col">{token}</th>)}</tr></thead>
+            <tbody>
+              {predictions.map(({ prompt, probabilities }) => <tr>
+                <th scope="row">{prompt.slice(0, -context)}<b>{prompt.slice(-context)}</b></th>
+                {probabilities.map((p) => <td style={`--share: ${percent(p)}`}>{percent(p)}</td>)}
+              </tr>)}
+            </tbody>
+          </table>
+          <p>{context === 1
+            ? '三个输入都只剩下“吃”，模型查到同一行分数。多看一个字，哪些格子会变深？'
+            : '“猫吃”“鸟吃”“狗吃”各有一行分数。这里换的是另一份训练好的模型，分数表也更大。'}</p>
+          <small>粗体表示模型看见的字。只展示 24 个候选中的 3 个，行内概率之和可小于 100%。</small>
+        </>}
+      </figure>
+    </>;
+  })}
+</fieldset>
+
+<script>
+  // 换上下文长度时保留轮数，避免同时改变两个条件。
+  const plots = [...document.querySelectorAll<HTMLInputElement>('input[data-history]')].map((slider) => {
+    const history = JSON.parse(slider.dataset.history!);
+    const figure = slider.closest('figure')!;
+    slider.hidden = false;
+    function render(epoch: string) {
+      slider.value = epoch;
+      const [position, train, validation, fish] = history[slider.valueAsNumber];
+      figure.querySelector('[data-cursor]')!.setAttribute('transform', `translate(${position} 0)`);
+      figure.querySelector('[data-epoch]')!.textContent = slider.value;
+      figure.querySelector('[data-train]')!.textContent = train;
+      figure.querySelector('[data-validation]')!.textContent = validation;
+      figure.querySelector('[data-fish]')!.textContent = fish;
+      slider.setAttribute('aria-valuetext', `第 ${slider.value} 轮，训练损失 ${train}，验证损失 ${validation}，鱼的概率 ${fish}`);
+    }
+    return { slider, render };
+  });
+  for (const { slider, render } of plots) {
+    slider.addEventListener('input', () => plots.forEach((plot) => plot.render(slider.value)));
+    render(slider.value);
+  }
+</script>
+
+<style>
+  figure { font-size: .85rem; line-height: 1.65; }
+  figcaption, small, .axis { color: var(--sl-color-gray-3); font-size: .775rem; }
+  figcaption { margin-top: .6rem; }
+  table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: .3rem; margin-block: .15rem; text-align: center; }
+  th, td { padding: .35rem 0; white-space: nowrap; }
+  th { font-weight: 400; color: var(--sl-color-gray-3); text-align: center; }
+  th:first-child { text-align: left; }
+  b { color: var(--sl-color-accent-high); }
+  td {
+    border-radius: .35rem;
+    background: color-mix(in srgb, var(--topic-sky) calc(5% + .34 * var(--share)), var(--sl-color-bg));
+    color: var(--sl-color-white);
+    font-variant-numeric: tabular-nums;
+  }
+  p { margin-block: .55rem .2rem; }
+  svg { width: 100%; display: block; margin-top: .5rem; }
+  input[type="range"] { width: 97%; cursor: pointer; margin: 0 0 0 3%; accent-color: var(--sl-color-accent); vertical-align: middle; }
+  .axis { margin-inline-start: 2%; }
+  .train { color: var(--topic-sky); }
+  .validation { color: var(--topic-orange); stroke-dasharray: 5 5; }
+  .axis, .values { display: flex; flex-wrap: wrap; gap: .25rem .65rem; justify-content: space-between; font-variant-numeric: tabular-nums; }
+  .values { margin-top: .5rem; }
+  @container (max-width: 20rem) {
+    .values, th, td { font-size: .775rem; }
+    .values > span { white-space: nowrap; }
+  }
+</style>

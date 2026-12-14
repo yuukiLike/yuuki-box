@@ -1,12 +1,6 @@
----
-next:
-  link: /ai-from-scaling/00-codex-mcp/
-  label: MCP 记录服务
----
-
 # MCP 最简 demo：工具调用与文件读写
 
-运行脚本保存一份 Markdown，再用新的服务进程取回。已熟悉工具调用，可以直接[在 Codex 保存与取回](00-codex-mcp.md#保存与取回)。
+换一个进程，保存的记录还能取回吗？用 MCP（Model Context Protocol）让两个程序交换工具请求和结果。这里由脚本发起请求，不需要模型或账号。
 
 <div class="heading-alias" id="1-运行先看到完整结果" aria-hidden="true"></div>
 <div class="heading-alias" id="1-运行与结果" aria-hidden="true"></div>
@@ -36,14 +30,36 @@ pnpm mcp:minimal:demo
 # yuuki-box
 ……
 ## 下一步
-test
+换一个项目名，再读一次记录。
 ……
 --- Markdown 结束 ---
 [验证] 新进程已从同一文件读回记录。
 [清理] 演示临时目录已删除。
 ```
 
-核对 `saved=true`、两次文件路径和重启后的 `found=true`。新进程能读到旧记录，因为 `save_checkpoint` 把记录写到了磁盘，`resume` 又读取同一份文件。方括号中的文字是演示的日志标签。安装后可离线运行。
+核对 `saved=true`、两次文件路径和重启后的 `found=true`。`save_checkpoint` 把记录写到了磁盘，`resume` 在新进程里读取同一份文件。安装后可离线运行。
+
+## 只换项目名
+
+再跑一次演示。重启后连续调用两次 `resume`，第二次把项目名从 `yuuki-box` 改成 `another-project`。先预测结果，再执行。
+
+```bash
+pnpm mcp:minimal:demo --compare
+```
+
+<details class="qa">
+<summary>为什么同一次连接能先返回 true，再返回 false？</summary>
+
+服务端用目录和项目名拼出路径。演示只写入了 `yuuki-box.md`，所以两次查询结果不同。
+
+| 项目名 | 要读的文件 | 工具结果 |
+| --- | --- | --- |
+| `yuuki-box` | `yuuki-box.md` | `found=true` |
+| `another-project` | `another-project.md` | `found=false` |
+
+第二次调用正常返回了“没有记录”。如果连接断开，客户端连这条结果也收不到。[对照超时与取消](../ai-communication/05-failure.md)
+
+</details>
 
 <details id="接入-pi">
 <summary>接入 Pi</summary>
@@ -58,8 +74,6 @@ pi mcp add yuuki-minimal --env "YUUKI_CONTINUE_DIR=$HOME/.yuuki/minimal-continue
 用 [Pi 的服务列表](../mcp-projects/README.md#接入-pi)核对 `save_checkpoint` 和 `resume`。
 
 </details>
-
-[下一篇 · 在 Codex 中保存与取回记录](00-codex-mcp.md)
 
 <div class="heading-alias" id="教学流程与你的操作" aria-hidden="true"></div>
 <div class="heading-alias" id="实验流程" aria-hidden="true"></div>
@@ -104,3 +118,5 @@ SDK 按[输入规则](../../examples/mcp/minimal/src/contracts.ts)拒绝项目�
 - [MCP 工具发现与调用](../ai-communication/04-mcp.md)：消息格式、协议版本和错误类型。
 
 </details>
+
+[下一课](00-codex-mcp.md)把脚本换成 Codex 或 Pi，检查两个会话能否取回同一份原文。

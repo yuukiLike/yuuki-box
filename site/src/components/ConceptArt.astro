@@ -1,0 +1,80 @@
+---
+interface Props { name: string }
+const { name } = Astro.props;
+---
+
+<svg viewBox="0 0 104 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {name === 'prediction' && <>
+    <path d="M16 22 50 12 86 36 50 60 16 50 50 36 16 22M16 50 50 12M16 22 50 60M50 36H86" opacity=".5" />
+    {[[16,22],[16,50],[50,12],[50,36],[50,60]].map(([x,y]) => <circle cx={x} cy={y} r="6" class="paper" />)}
+    <circle cx="86" cy="36" r="13" fill="currentColor" opacity=".16" stroke="none" />
+    <circle cx="86" cy="36" r="7" fill="currentColor" />
+  </>}
+  {name === 'loss' && <>
+    <path d="M15 12V60H92M15 26H88M15 43H88M40 12V60M66 12V60" opacity=".24" stroke-dasharray="2 4"/>
+    <path d="M15 12V60H92" />
+    <path d="M22 14C30 19 31 32 43 38S63 50 86 50V59H22Z" fill="currentColor" opacity=".12" stroke="none"/>
+    <path d="M22 14C30 19 31 32 43 38S63 50 86 50" stroke-width="3" />
+    {[[22,14],[43,38],[63,47],[86,50]].map(([x,y]) => <circle cx={x} cy={y} r="4" class="paper"/>)}
+  </>}
+  {name === 'loop' && <>
+    <path d="M23 24C28 7 64 5 75 20L66 19M75 20 74 11M81 48C76 65 40 67 29 52L38 53M29 52 30 61"/>
+    <rect x="10" y="28" width="34" height="20" rx="6" fill="currentColor" opacity=".16" />
+    <rect x="10" y="28" width="34" height="20" rx="6"/>
+    {[19,27,35].map((x) => <circle cx={x} cy="38" r="1.4" fill="currentColor" />)}
+    <path d="M51 36H58" stroke-dasharray="1 4"/>
+    <rect x="65" y="24" width="29" height="24" rx="6" class="paper" />
+    <path d="m71 36 5-5m-5 5 5 5m12-5-5-5m5 5-5 5"/>
+  </>}
+  {['check','file'].includes(name) && <>
+    <path d="M25 9H60L74 23V62H25Z" class="paper"/>
+    <path d="M60 9V23H74M35 23H49M35 34H62M35 44H50"/>
+    {name === 'check' ? <>
+      <circle cx="74" cy="49" r="15" fill="currentColor"/>
+      <path d="m67 49 5 5 10-11" stroke="var(--sl-color-bg)" stroke-width="3"/>
+    </> : <path d="M65 46H95m-9-9 9 9-9 9" stroke-width="3"/>}
+  </>}
+  {name === 'messages' && <>
+    <path d="M13 10H65V41H34L22 52V41H13Z" class="paper"/>
+    <path d="M23 21H53M23 30H39"/>
+    <path d="M47 30H91V57H84V65L73 57H47Z" fill="currentColor"/>
+    <path d="M58 43H80" stroke="var(--sl-color-bg)" stroke-dasharray="2 7" stroke-width="3"/>
+  </>}
+  {name === 'meter' && <>
+    <rect x="10" y="11" width="84" height="50" rx="6" class="paper"/>
+    <path d="M11 24H93M21 17H22M29 17H30M37 17H38M21 34H61M21 41H46"/>
+    <rect x="21" y="49" width="62" height="5" rx="2" opacity=".25" fill="currentColor"/>
+    <rect x="21" y="49" width="43" height="5" rx="2" fill="currentColor"/>
+  </>}
+  {name === 'weather' && <>
+    <circle cx="65" cy="26" r="14" fill="currentColor" opacity=".22"/>
+    <path d="M65 4V7M43 26H46M84 26H88M49 10 52 13M78 13 81 10"/>
+    <path d="M26 58A12 12 0 0 1 26 34A20 20 0 0 1 64 34A12 12 0 1 1 68 58Z" class="paper"/>
+  </>}
+  {name === 'rpc' && <>
+    <rect x="8" y="16" width="27" height="39" rx="5" class="paper"/><rect x="69" y="16" width="27" height="39" rx="5" class="paper"/>
+    <path d="M15 26H28M15 34H22M76 26H89M76 34H83M41 28H62L56 22M63 44H42L48 50"/>
+  </>}
+  {name === 'pair' && <>
+    {[12,43].map((y) => <><rect x="10" y={y} width="29" height="17" rx="5" class="paper"/><rect x="65" y={y} width="29" height="17" rx="5" class="paper"/></>)}
+    <path d="M39 20C58 20 50 52 65 52M19 20H29M75 52H85" stroke-width="3"/>
+    <path d="M39 52C58 52 50 20 65 20M19 52H29M75 20H85" stroke-dasharray="3 4"/>
+  </>}
+  {name === 'stream' && <>
+    {[15,31,47].map((y, i) => <rect x="14" y={y} width={24 + 21*i} height="8" rx="3" fill="currentColor" opacity={.4 + .3*i}/>)}
+    <path d="M88 15V56L82 50"/>
+  </>}
+  {name === 'tools' && <>
+    <rect x="16" y="10" width="72" height="52" rx="9" class="paper"/>
+    <path d="M16 24H88M26 17H32M34 34 25 43 34 52M70 34 79 43 70 52M56 32 48 54" stroke-width="3"/>
+  </>}
+  {name === 'clock' && <>
+    <circle cx="52" cy="38" r="24" class="paper"/>
+    <path d="M52 21V38L65 46M46 7H58M52 7V14M76 15 71 20M12 30H21M8 39H19M13 48H21" stroke-width="3"/>
+  </>}
+</svg>
+
+<style>
+  svg { display: block; width: 6rem; height: auto; }
+  .paper { fill: var(--sl-color-bg); }
+</style>

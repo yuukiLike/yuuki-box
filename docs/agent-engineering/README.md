@@ -9,9 +9,9 @@
 | 顺序 | 教程 | 做出什么 |
 | --- | --- | --- |
 | 1 | [搭建工具调用 Harness](../ai-from-scaling/03-build-a-harness.md) | 用脚本模型走完读计划、算预算、审批保存与结果核对 |
-| 2 | [接真实模型并做对照实验](../ai-from-scaling/04-experiments.md) | 更换模型入口，比较成功、工具失败、限额与取消 |
+| 2 | [验证任务结果](../ai-from-scaling/04-experiments.md) | 比较回答、工具回执与实际文件，核对限额与取消 |
 
-两课共用 [harness.mjs](../ai-from-scaling/labs/harness.mjs)。离线模式无需 key，真实调用需配置 DeepSeek。[模型与 Agent 联读路线](../ai-from-scaling/README.md)
+两课共用 [harness.mjs](../ai-from-scaling/labs/harness.mjs)。先用脚本模拟模型。需要对照时再[接入真实模型](../ai-from-scaling/04-experiments.md#live-model)。[模型与 Agent 联读路线](../ai-from-scaling/README.md)
 
 <details>
 <summary>OpenAI API 与多模态实验</summary>

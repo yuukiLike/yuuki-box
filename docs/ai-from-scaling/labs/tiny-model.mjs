@@ -83,6 +83,15 @@ export function trainStep(model, { row, target }, rate) {
   }
 }
 
+// 终端和网页使用同一训练顺序。第 0 轮保留训练前的对照。
+export function trainModel(model, examples, epochs, report, rate = 0.15) {
+  report(0);
+  for (let epoch = 1; epoch <= epochs; epoch += 1) {
+    for (const example of examples) trainStep(model, example, rate);
+    report(epoch);
+  }
+}
+
 export function randomGenerator(seed = 42) {
   return () => {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -141,12 +150,11 @@ function main() {
   const validation = createExamples(model, corpus.validation);
   console.log(`上下文 ${model.context} 字；词表 ${model.vocabulary.length}；参数 ${model.weights.length * model.vocabulary.length}`);
   console.log(`训练 ${corpus.train.length} 句；验证 ${corpus.validation.length} 句；每轮 ${train.length} 次更新`);
-  const report = (epoch) => console.log(`epoch ${epoch}: train=${loss(model, train).toFixed(4)}, validation=${loss(model, validation).toFixed(4)}`);
-  report(0);
-  for (let epoch = 1; epoch <= epochs; epoch += 1) {
-    for (const example of train) trainStep(model, example, rate);
-    if (epoch % 30 === 0 || epoch === epochs) report(epoch);
-  }
+  trainModel(model, train, epochs, (epoch) => {
+    if (epoch % 30 === 0 || epoch === epochs) {
+      console.log(`epoch ${epoch}: train=${loss(model, train).toFixed(4)}, validation=${loss(model, validation).toFixed(4)}`);
+    }
+  }, rate);
 
   for (const prefix of ['小猫吃', '小鸟吃', '小狗吃']) {
     const probabilities = softmax(model.weights[contextRow(model, encode(model, prefix))]);

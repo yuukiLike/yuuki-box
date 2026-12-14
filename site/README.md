@@ -1,6 +1,12 @@
 # Yuuki Astro 文档站
 
-Astro 与 Starlight 文档站，正文读取 `docs/`。[MCP 案例](../docs/mcp-projects/README.md)按难度排列，进阶与选修集中展示。模型、Agent 工程、通信、性能与语音按专题组织；Issue 与 AI 协作集中为单页完整方案，阅读同步独立说明开发与使用流程。
+Astro 与 Starlight 从 `docs/` 读取正文。[模型与 Agent](../docs/ai-from-scaling/README.md)、[MCP 工具](../docs/mcp-projects/README.md)与[应用通信](../docs/ai-communication/README.md)可独立学习。
+
+## 维护学习路线
+
+- 在 [navigation.mjs](src/lib/navigation.mjs) 中按前置知识排列专题。带 `course` 的专题从首项读取导读，从 `lesson()` 读取图中节点。首页、课内路线和侧栏共享顺序。选读分组使用 `separate: true` 独立翻页。
+- 在 [learning-guide.mjs](src/lib/learning-guide.mjs) 写一个操作和可观察的验收条件。在 [connections.mjs](src/lib/connections.mjs) 用一个问题关联两课，两端都会显示入口。
+- [lesson-data.mjs](src/lib/lesson-data.mjs) 在构建时运行字符模型和固定脚本。复核图表用 `pnpm --dir site test`，不调用付费模型。
 
 ## 本地运行
 
@@ -74,7 +80,7 @@ pnpm --dir site check:functions
 pnpm --dir site build
 ```
 
-正式构建会刷新 Markdown 渲染缓存，并检查页面引用的静态资源是否存在，避免旧缓存保留已失效的代码块样式路径，导致代码高亮和复制按钮丢失。
+正式构建会刷新 Markdown 渲染缓存，并检查站内页面、锚点和静态资源。上一页与下一页须互相对应，连续翻页不能形成回环。
 
 ## Apple 账号同步（可选）
 

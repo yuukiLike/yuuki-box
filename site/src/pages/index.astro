@@ -1,25 +1,25 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import DocumentDirectory from '../components/DocumentDirectory.astro';
+import CourseMap from '../components/CourseMap.astro';
 ---
 
 <StarlightPage hasSidebar frontmatter={{
   title: 'AI 与 Agent 工程',
-  description: '从本地 MCP 工具调用开始，包含模型、Agent 工程、通信、性能与语音专题。',
+  description: '用字符预测、工具调用和跨进程通信实验学习 AI 与 Agent 工程。',
   tableOfContents: false,
   editUrl: false,
   prev: false,
   next: false,
 }}>
   <div class="directory-home">
-    <p class="directory-intro">
-      从 <a href="/ai-from-scaling/00-minimal-mcp/">MCP 最简 demo</a> 开始。
-    </p>
+    <CourseMap />
+    <h2 id="topics">专题目录</h2>
     <DocumentDirectory>
       <li class="directory-section">
-        <h2 class="directory-heading directory-heading-root">
+        <h3 class="directory-heading directory-heading-root">
           <a href="/labs/mac-shortcuts/">Mac 快捷指令</a>
-        </h2>
+        </h3>
       </li>
     </DocumentDirectory>
   </div>

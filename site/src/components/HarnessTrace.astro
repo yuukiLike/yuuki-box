@@ -1,0 +1,48 @@
+---
+import { toolTrace } from '../lib/lesson-data.mjs';
+
+const scenarios = [
+  ['success', '默认运行'],
+  ['bad-json', '参数损坏'],
+  ['loop', '反复请求'],
+] as const;
+const traces = await Promise.all(scenarios.map(async ([id, label]) => ({ id, label, ...await toolTrace(id) })));
+---
+
+<fieldset class="study-switch" aria-label="离线运行场景">
+  {traces.map(({ id, label, status, calls, rounds }) => <>
+    <label><input type="radio" name="scenario" checked={id === 'success'} />{label}</label>
+    <figure class="study-view">
+      <figcaption>离线脚本 · 核算活动预算并尝试保存摘要</figcaption>
+      <ol>
+        {calls.map(({ name, result }) => <li class:list={{ error: !result.ok }}>
+          <code>{name}</code>
+          <span>{!result.ok ? result.code === 'permission_denied' ? '没有写入目标，拒绝保存' : '参数解析失败'
+            : name === 'read_plan' ? `${result.people} 人，每人 ${result.perPerson} 元，场地 ${result.venue} 元`
+            : `合计 ${result.total} 元，余额 ${result.remaining} 元`}</span>
+        </li>)}
+        <li class:list={{ error: status !== 'answered' }}>
+          <code>{status}</code>
+          <span>请求模型 {rounds} 次，{status === 'answered' ? '收到最终回答' : '到达轮数上限'}</span>
+        </li>
+      </ol>
+      <p>{id === 'success' ? '预算已核算，文件未保存。哪条工具回执能证明这一点？'
+        : id === 'bad-json' ? '模型可以回答“读取失败”。虽然终态相同，这次连预算也没有算出来。'
+        : '每次读取都成功了，但模型一直重复请求，始终没有计算或保存。'}</p>
+    </figure>
+  </>)}
+</fieldset>
+
+<style>
+  figure { font-size: .85rem; line-height: 1.65; }
+  figcaption { margin-block: .6rem; color: var(--yuuki-muted); font-size: .775rem; }
+  ol { margin: 0; padding: 0; list-style: none; }
+  li { --ink: var(--topic-emerald); position: relative; padding: .25rem 0 .25rem 1.4rem; display: grid; grid-template-columns: 9rem 1fr; align-items: baseline; gap: 0 .45rem; }
+  li:last-child { --ink: var(--topic-sky); }
+  li.error { --ink: var(--topic-orange); }
+  li:not(:last-child)::after { content: ''; position: absolute; top: .95rem; bottom: -.95rem; left: .375rem; border-inline-start: 1px solid var(--sl-color-gray-5); }
+  li::before { content: ''; position: absolute; top: .7rem; left: .1rem; width: .6rem; height: .6rem; border-radius: 50%; background: var(--ink); z-index: 1; }
+  code { color: var(--ink); font-size: .8rem; }
+  p { margin: .65rem 0 0; }
+  @container (max-width: 28rem) { li { grid-template-columns: 1fr; } }
+</style>

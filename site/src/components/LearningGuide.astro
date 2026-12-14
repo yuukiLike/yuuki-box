@@ -1,4 +1,6 @@
 ---
+import CharacterLab from './CharacterLab.astro';
+import HarnessTrace from './HarnessTrace.astro';
 import { learningStep } from '../lib/learning-guide.mjs';
 
 interface Props { resume?: boolean; }
@@ -7,8 +9,12 @@ const { entry } = Astro.locals.starlightRoute;
 const id = entry.id;
 const label = entry.data.title;
 const step = learningStep(id);
+const prediction = id === 'ai-from-scaling/01-understand-models';
+const training = id === 'ai-from-scaling/02-train-a-model';
+const trace = id === 'ai-from-scaling/04-experiments';
+const experiment = prediction || training || trace;
 const instructions = step && [
-  { label: '先做', text: step.first, href: '#learning-step-start' },
+  { label: '先做', text: step.first, href: experiment ? '#experiment' : '#learning-step-start' },
   { label: '验收', text: step.stop, href: null },
 ];
 ---
@@ -29,6 +35,9 @@ const instructions = step && [
       <dd>{text.split(/(`[^`]+`)/).map((part, index) => index % 2 ? <code>{part.slice(1, -1)}</code> : part)}</dd>
     </div>)}
   </dl>
+  {experiment && <div id="experiment">
+    {trace ? <HarnessTrace /> : <CharacterLab training={training} />}
+  </div>}
 </details>}
 {!resume && step && id.startsWith('labs/') && <span id="learning-step-start"></span>}
 
@@ -61,7 +70,7 @@ const instructions = step && [
       const headings = [...document.querySelectorAll<HTMLElement>('.sl-markdown-content :is(h2, h3)[id]')];
       const reached = headings.filter((heading) => heading.getClientRects().length
         && heading.getBoundingClientRect().top <= window.innerHeight * .35).at(-1);
-      saveLearningFocus(storage, { id, label, anchor: reached?.id });
+      saveLearningFocus(storage, { id, label, anchor: reached?.id ?? document.getElementById('experiment')?.id });
     });
   }
   if (resume) {
@@ -87,4 +96,5 @@ const instructions = step && [
   .learning-guide dt a { color: var(--sl-color-text-accent); text-underline-offset: .15em; }
   .learning-guide dd { margin: 0; overflow-wrap: anywhere; }
   .learning-guide code { font-size: .9em; }
+  #experiment { container-type: inline-size; border-top: 1px solid var(--yuuki-border); margin-block: .7rem .25rem; padding-top: .7rem; }
 </style>

@@ -21,9 +21,10 @@ export default defineConfig({
     },
     starlight({
       title: 'Yuuki 学习手记',
+      routeMiddleware: './src/route-middleware.ts',
       credits: false,
       disable404Route: true,
-      description: '最简 MCP demo、天气工具与 Agent 工程学习资料，包含模型、通信、性能、语音与音乐案例。',
+      description: '从字符预测到工具调用，用离线实验学习模型、Agent、MCP 与应用通信。',
       locales: { root: { label: '简体中文', lang: 'zh-CN' } },
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/yuukiLike/yuuki-box' }],
       customCss: ['./src/styles/custom.css'],

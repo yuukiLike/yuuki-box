@@ -1,53 +1,44 @@
-# 四小时路线：模型基础与 Agent 入门
+# 模型与 Agent 入门
 
-训练一个字符模型，再用现成模型运行 Agent 工具循环。两项实验互不依赖，需基础 JavaScript 和终端操作。
+“小猫吃”后面更可能是哪个字？“摘要已保存”又要怎样证明？前两课用概率检验预测，后两课用工具回执和文件检验行动。字符模型只负责第一个实验，第二个实验用固定脚本模拟模型回复。
 
 ## 四小时跨专题路线
 
-共 240 分钟，含 30 分钟休息与提问；MCP 实验另计。
+每课约 50 分钟，另留 10 分钟复核和休息。四课都能离线完成。熟悉字符预测时，可以从第三课开始。
 
-| 时间 | 内容 | 这一段要完成什么 |
-| --- | --- | --- |
-| 00—50 分钟 | [预测、上下文与训练](01-understand-models.md) | 从字符预测理解参数更新，再看上下文、训练规模与助手 |
-| 50—60 分钟 | 休息与提问 | 说明参数、上下文和工具的区别 |
-| 60—110 分钟 | [训练一个小语言模型](02-train-a-model.md) | 比较训练前后的预测，观察上下文长度与 loss |
-| 110—120 分钟 | 休息与整理 | 保存一份模型，记下一个它仍然会犯的错 |
-| 120—170 分钟 | [搭建工具调用 Harness](03-build-a-harness.md) | 跑通工具循环，找到可加统计、策略和审计的三个入口 |
-| 170—180 分钟 | 休息与提问 | 找出模型提出动作与程序执行动作的交界处 |
-| 180—230 分钟 | [接真实模型并做对照实验](04-experiments.md) | 切换模型接口，制造错误、拒绝、循环和取消，检查真实结果 |
-| 230—240 分钟 | 复述与验收 | 用两份产物解释学习、推理、行动和验证 |
+1. [预测与上下文](01-understand-models.md)　给出“小猫吃”和“小鸟吃”。只看最后一个字，两次预测能不同吗？
+2. [训练字符模型](02-train-a-model.md)　固定上下文长度，增加训练轮数。比较训练句和验证句上的损失，找出一个仍会犯的错。
+3. [搭建工具调用循环](03-build-a-harness.md)　核算活动预算。找出模型提议、程序执行和结果回传的三条证据。
+4. [验证任务结果](04-experiments.md)　让工具失败、反复请求或中途取消。分别判断是否给出了回答、是否算出余额、是否创建了文件。
 
 <div class="heading-alias" id="我们会做出什么" aria-hidden="true"></div>
 
+<div class="heading-alias" id="开始前准备" aria-hidden="true"></div>
+
 ## 实验产物
 
-- [字符语言模型](02-train-a-model.md) · 用上下文分数表预测，按 loss 更新参数，再生成短句。<br>
-  `pnpm model:train-character-model`
-- [工具调用 Harness](03-build-a-harness.md) · 读活动计划、算预算、审批保存，处理限额、取消与结果。<br>
-  `pnpm agent:tool-calling-harness:offline`
+网页中的概率、损失和工具回执来自仓库的离线实验。复现需要 Node.js ≥22.22 与 pnpm 11.14，在仓库根目录运行。两个脚本只用 Node.js 标准库。
 
-完成离线工具循环后，按[真实模型课](04-experiments.md)配置 API key。<br>
-`pnpm agent:tool-calling-harness:live`
-
-## 开始前准备
-
-在仓库根目录执行：
+- [字符模型](labs/tiny-model.mjs)输出预测概率和生成短句。用 `--save` 可保存参数。
+- [工具循环](labs/harness.mjs)输出预算计算、保存审批和最终回答。默认不写文件。
 
 ```bash
-node --version
+pnpm model:train-character-model
+pnpm agent:tool-calling-harness:offline
 ```
 
-使用 Node.js ≥22.22 和 pnpm 11.14。MCP 需安装固定版本 SDK。小模型与 Harness 无需 npm 依赖，也无需下载模型或使用 GPU。
+<details>
+<summary>选读 · 用真实模型替换脚本</summary>
 
-参考实现：[Codex MCP](../../examples/mcp/codex-records/src/server.ts)、[最简 demo](../../examples/mcp/minimal/src/demo.ts)、[小模型](labs/tiny-model.mjs)、[Harness](labs/harness.mjs)。
+[接入真实模型](04-experiments.md#live-model)需要 DeepSeek API key，会发送任务和工具结果并产生用量。保留同一组工具和验收标准，再比较动作顺序。
 
-<mark class="caution">真实模型调用会产生用量</mark>，需 DeepSeek API key；其余实验可离线，Codex 篇沿用已有模型配置。
+</details>
 
 <div class="heading-alias" id="学完以后检查什么" aria-hidden="true"></div>
 
 ## 验收标准
 
-- 比较训练前后输出；只改变上下文再生成，区分输入变化与参数更新。
+- 固定同一个模型，对比“猫吃”和“鸟吃”的概率。再固定输入，对比训练前后的概率。
 - 能沿着 `assistant.tool_calls → 本地执行 → tool 结果 → 下一轮模型请求` 追踪一次任务。
 - 能让保存请求被拒绝，也能经审批后创建文件，并核对文件内容。
 - 能区分模型回答结束、工具执行成功，以及用户任务确实完成。

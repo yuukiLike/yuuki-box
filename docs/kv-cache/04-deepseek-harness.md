@@ -1,9 +1,3 @@
----
-prev:
-  link: /kv-cache/03-prefix-cache-and-yuuki/
-  label: 从前缀复用回到 Yuuki
----
-
 # DeepSeek Harness：怎样保住可复用的请求前缀
 
 [专题入口](README.md) · [上一篇 DeepSeek 缓存规则](03-prefix-cache-and-yuuki.md) · [下一篇 Pi](05-pi.md)

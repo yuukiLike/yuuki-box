@@ -238,7 +238,7 @@ site-search dialog::backdrop { background: #101c354d; }
 .directory-link[data-reading-state] .directory-link-arrow { display: none; }
 
 /* Reading pages share the same spacing, quiet borders and focus states. */
-h1#_top { font-weight: 650; line-height: 1.45; text-wrap: balance; }
+h1#_top { margin-top: 0; font-weight: 650; line-height: 1.45; text-wrap: pretty; }
 .content-panel:first-child .topic-tags { margin-block-start: .6rem; }
 .page-description { margin: .7rem 0 0; color: var(--sl-color-gray-2); font-size: .875rem; line-height: 1.8; }
 .content-panel:first-child { padding-top: 1.25rem; padding-bottom: .5rem; }
@@ -450,6 +450,38 @@ h1#_top { font-weight: 650; line-height: 1.45; text-wrap: balance; }
 .pagination-links a:hover { background: var(--yuuki-panel); border-color: var(--sl-color-accent); }
 footer .meta:empty { display: none; }
 
+/* 选项与对应图示相邻，键盘和无脚本浏览都能切换。 */
+.study-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+.study-switch > label {
+  position: relative;
+  margin: 0;
+  cursor: pointer;
+  font-size: .825rem;
+  font-weight: 500;
+  line-height: 1.65;
+  white-space: nowrap;
+  padding: .35rem .75rem;
+  border-radius: .45rem;
+  color: var(--sl-color-gray-2);
+}
+.study-switch > label:hover { background: var(--yuuki-hover); }
+.study-switch > label:has(:checked) { color: var(--sl-color-accent-high); background: var(--yuuki-nav-selected); }
+.study-switch > label:has(:focus-visible) { outline: 2px solid var(--sl-color-accent); outline-offset: 2px; }
+.study-switch > label > input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.study-switch > .study-view { flex: 0 0 100%; order: 1; min-width: 0; margin: 0; }
+.study-switch > label:has(input:not(:checked)) + .study-view { display: none; }
+@media (max-width: 28rem) {
+  .study-switch > label { font-size: .785rem; padding: .4rem .5rem; }
+}
+
 /* Keep the complete topic directory visible on the homepage. */
 #learning-step-start { scroll-margin-top: calc(var(--sl-nav-height) + 1rem); }
 .directory-home { container-type: inline-size; }
@@ -523,8 +555,7 @@ footer .meta:empty { display: none; }
 }
 .directory-link-title { min-width: 0; }
 .directory-link-arrow { flex-shrink: 0; margin-inline-start: auto; color: var(--sl-color-accent); opacity: 0; }
-.directory-home .directory-preview { color: var(--sl-color-text-accent); }
-.directory-preview .directory-link-arrow { opacity: 1; }
+.directory-heading-link span { color: var(--sl-color-gray-3); font-size: .8em; }
 .directory-home .directory-link:hover, .directory-home .directory-link:focus-visible {
   color: var(--sl-color-accent-high);
   background: var(--yuuki-nav-hover);
@@ -532,8 +563,7 @@ footer .meta:empty { display: none; }
 .directory-link:is(:hover, :focus-visible) .directory-link-arrow { opacity: 1; }
 
 /* Native disclosure keeps every chapter reachable, including without JavaScript. */
-.directory-home .directory-intro { margin: 0 0 .85rem; color: var(--yuuki-muted); font-size: .8125rem; line-height: 1.65; }
-.directory-home .directory-intro a { white-space: nowrap; }
+.directory-home #topics { font-size: 1.125rem; margin-block: 1rem .75rem; }
 .directory-home .directory-chapters { margin: .2rem 0 0; padding: 0; border: 0; background: none; }
 .directory-home .directory-chapters > summary {
   display: flex;
@@ -554,8 +584,7 @@ footer .meta:empty { display: none; }
 .directory-home .directory-chapters > summary:hover { color: var(--sl-color-accent-high); background: var(--yuuki-hover); }
 .directory-chapters[open] > summary svg { transform: rotate(90deg); }
 .directory-chapters[open] > summary .chapters-closed,
-.directory-chapters:not([open]) > summary .chapters-open,
-.directory-section:has(> .directory-chapters[open]) > .directory-preview { display: none; }
+.directory-chapters:not([open]) > summary .chapters-open { display: none; }
 
 /* A quiet reading view, with the complete directory and search one click away. */
 html[data-display-mode='lightweight'] { --yuuki-brand-width: auto; }
@@ -655,9 +684,6 @@ html[data-display-mode='lightweight'] .reading-frame.with-toc {
   site-search button[data-open-modal]:hover { border-color: var(--sl-color-accent); background: var(--sl-color-bg); }
   site-search button > kbd { padding: .05rem .35rem; border: 1px solid var(--yuuki-border); background: var(--sl-color-bg); }
   site-search dialog { margin-top: 4rem; border-radius: .9rem; box-shadow: 0 24px 80px #07132933; }
-}
-@container (min-width: 38rem) {
-  .directory-home .directory-intro { white-space: nowrap; }
 }
 @container (max-width: 38rem) {
   .directory-home .directory-sections { grid-template-columns: 1fr; }

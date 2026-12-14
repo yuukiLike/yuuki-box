@@ -15,8 +15,8 @@ const {
   prefix = 'directory',
 } = Astro.props;
 
-const Heading = `h${Math.min(depth + 2, 6)}` as 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
-const visibleTagCount = 3;
+const Heading = `h${Math.min(depth + 3, 6)}` as 'h3' | 'h4' | 'h5' | 'h6';
+const visibleTagCount = 4;
 
 function firstLink(items: StarlightRouteData['sidebar']): Extract<StarlightRouteData['sidebar'][number], { type: 'link' }> | undefined {
   for (const item of items) {
@@ -31,7 +31,7 @@ function firstLink(items: StarlightRouteData['sidebar']): Extract<StarlightRoute
   {entries.map((entry, index) => {
     const metadata = navigationMetadata(entry);
     const preview = entry.type === 'group' && depth === 0 ? firstLink(entry.entries) : undefined;
-    const previewMetadata = preview ? navigationMetadata(preview) : undefined;
+    const overview = metadata?.link ?? preview?.href;
     const tags = depth === 0 ? metadata?.tags ?? [] : [];
     return <li class:list={{ 'directory-section': depth === 0, 'directory-group': depth > 0 && entry.type === 'group' }}>
       {entry.type === 'link' ? (
@@ -42,20 +42,16 @@ function firstLink(items: StarlightRouteData['sidebar']): Extract<StarlightRoute
       ) : (
         <>
           <Heading id={`${prefix}-${index + 1}`} class:list={['directory-heading', { 'directory-heading-root': depth === 0 }]}>
-            {metadata?.link && metadata.link !== preview?.href ? (
-              <a class="directory-heading-link" href={metadata.link}>{entry.label}</a>
+            {overview ? (
+              <a class="directory-heading-link" href={overview}>{entry.label} <span aria-hidden="true">↗</span></a>
             ) : entry.label}
           </Heading>
           {metadata?.description && <p class="directory-description">{metadata.description}</p>}
           {depth === 0 ? (
             <>
-              {preview && <a class="directory-link directory-preview" href={preview.href}>
-                <span class="directory-link-title">{previewMetadata?.sidebarLabel ? previewMetadata.label : preview.label}</span>
-                <svg class="directory-link-arrow" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h9m-4-4 4 4-4 4" /></svg>
-              </a>}
               <TopicTags tags={tags.slice(0, visibleTagCount)} color={metadata?.color} />
               <details class="directory-chapters">
-                <summary>
+                <summary aria-label={`${entry.label}章节`}>
                   <span class="chapters-closed">展开章节</span>
                   <span class="chapters-open">收起章节</span>
                   <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m5 3 5 5-5 5" /></svg>

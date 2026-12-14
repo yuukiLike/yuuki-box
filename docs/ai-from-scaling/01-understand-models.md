@@ -1,22 +1,32 @@
-# 模型基础 1：预测、上下文与训练
+# 模型怎样预测下一个字
 
-从下一字符预测开始，再理解上下文、训练规模与工具调用。
+给出“小猫吃”和“小鸟吃”。如果模型只看最后一个字，两次看到的都是“吃”。即使训练很多轮，它仍会给出相同的概率分布。
 
-[四小时联读路线](README.md)的起点，也可独立读：学习 50 分钟，休息 10 分钟。
+<div class="heading-alias" id="第二十五到三十五分钟-上下文与-transformer" aria-hidden="true"></div>
+<div class="heading-alias" id="2-上下文与-attention" aria-hidden="true"></div>
+
+## 1. 模型能看见什么
+
+**上下文**是预测时可以使用的输入。本例用最后一个字或两个字，选出分数表中的一行。表中每列对应一个候选字符。分数越高，这一列被选中的机会就越大。
+
+- 只看一个字，两次都查“吃”这一行。下一字为“鱼”的概率都是 24.9%。
+- 看两个字，分别查“猫吃”和“鸟吃”。前者预测“鱼”的概率为 96.9%，后者预测“虫”的概率为 98.0%。
+
+数据来自[字符模型实验](02-train-a-model.md)。**同一个模型换输入**，查的行可能变化。**把一字模型换成两字模型**，整张表的大小也变了。
+
+<details class="qa">
+<summary>把“小猫吃”改成“今天小猫吃”，两字模型的预测会变吗？</summary>
+
+不会。两段输入末尾都是“猫吃”。表里查到的概率相同，但如果随机抽样，两次实际抽到的字仍可能不同。
+
+</details>
 
 <div class="heading-alias" id="第十到二十五分钟-模型怎样学会预测" aria-hidden="true"></div>
+<div class="heading-alias" id="1-下一字符预测与参数更新" aria-hidden="true"></div>
 
-## 1. 下一字符预测与参数更新
+## 2. 分数从哪里来
 
-参数是训练能够调整的数字；本实验用它给候选字符打分。先观察一句话：
-
-```text
-小猫吃鱼。
-```
-
-实验中一字符是一个 token；真实模型也可用词片段。
-
-如果模型只看前一个字，训练样本里就包括：
+训练用文本中已经出现的字当作目标。“小猫吃鱼。”能提供多组样本。本例中一个字符就是一个 token，其他模型也可以用词的片段。
 
 ```text
 输入 小 → 目标 猫
@@ -24,9 +34,7 @@
 输入 吃 → 目标 鱼
 ```
 
-模型为候选字符打分；softmax 转成总和为 1 的概率，训练检查正确字符的概率。
-
-正确字符的概率越高，损失越小；损失用于衡量预测误差。
+表中的分数就是本例可训练的**参数**。模型用 softmax 把一行分数转成总和为 1 的概率。目标字符的概率越低，这一次预测的**损失**越大。
 
 <details>
 <summary>选读：概率与损失的数值对照</summary>
@@ -45,20 +53,8 @@
 
 [![训练更新参数，生成读取参数并追加上下文，两种循环分开理解](../../site/public/diagrams/ai-from-scaling/training-generation.svg)](../../site/public/diagrams/ai-from-scaling/training-generation.svg)
 
-下一课从代码核对真实目标与参数更新的位置。
-
-<div class="heading-alias" id="第二十五到三十五分钟-上下文与-transformer" aria-hidden="true"></div>
-
-## 2. 上下文与 Attention
-
-现在给模型两段输入：
-
-```text
-小猫吃____
-小鸟吃____
-```
-
-只看“吃”，模型无法区分两段输入；看见“猫吃”和“鸟吃”，才可能给出不同概率。
+<details>
+<summary>从分数表到 Transformer</summary>
 
 组合建表会迅速膨胀；Transformer 共享参数学习表示，用 Attention 组合各位置的信息。[Attention Is All You Need](https://arxiv.org/abs/1706.03762)
 
@@ -66,9 +62,16 @@
 
 Q/K/V 的数值过程见[Attention 图解](../kv-cache/02-attention-and-kv.md)。
 
+</details>
+
 <div class="heading-alias" id="前十分钟-缩放定律里的误差是什么" aria-hidden="true"></div>
 
-## 3. 训练规模与误差
+<div class="heading-alias" id="3-训练规模与误差" aria-hidden="true"></div>
+
+<details>
+<summary>选读 · 增加训练数据和计算量会怎样？</summary>
+
+## 训练规模与误差
 
 训练语言模型时，可以调整参数规模、数据量和计算量。
 
@@ -92,9 +95,18 @@ Chinchilla 进一步指出：固定计算预算下，应搭配参数规模与数
 
 </details>
 
+</details>
+
 <div class="heading-alias" id="第三十五到四十五分钟-从预测能力到可用的助手" aria-hidden="true"></div>
 
-## 4. 从预测到助手
+<div class="heading-alias" id="4-从预测到助手" aria-hidden="true"></div>
+
+## 3. 从预测到助手
+
+在请求中给助手补一个例子，相当于改变了可用输入。训练时更新参数，生成时读取参数、把选出的字追加到上下文。
+
+<details>
+<summary>研究背景 · 提示示例、指令微调与推理计算</summary>
 
 预测知识、代码与解题文本可学到多任务规律。GPT-3 展示了按指令与少量示例完成任务，无需现场更新参数。[Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165)
 
@@ -103,6 +115,8 @@ Chinchilla 进一步指出：固定计算预算下，应搭配参数规模与数
 示范数据、反馈与奖励进一步塑造回答行为。InstructGPT 表明，人类反馈微调能改善指令遵循。[Training Language Models to Follow Instructions with Human Feedback](https://arxiv.org/abs/2203.02155)
 
 推理时增加步骤、尝试和检查，也可能改善表现；收益取决于模型、任务与计算方式。[Learning to Reason with LLMs](https://openai.com/index/learning-to-reason-with-llms/)
+
+</details>
 
 | 操作 | 直接改变内容 |
 | --- | --- |
@@ -115,9 +129,11 @@ Chinchilla 进一步指出：固定计算预算下，应搭配参数规模与数
 
 <div class="heading-alias" id="最后五分钟-从模型走到-harness" aria-hidden="true"></div>
 
-## 5. 工具调用与 Harness
+<div class="heading-alias" id="5-工具调用与-harness" aria-hidden="true"></div>
 
-工具调用把动作表达为结构化请求，例如：
+## 4. 模型提议之后，谁来执行
+
+把要做的事写成一条结构化请求。下面这条请求希望用人数、单价、场地费与预算计算余额。
 
 ```json
 {"name":"calculate_total","arguments":{"people":20,"perPerson":35,"venue":80,"budget":800}}
@@ -125,9 +141,7 @@ Chinchilla 进一步指出：固定计算预算下，应搭配参数规模与数
 
 程序验证参数、执行函数、返回结果，模型再继续；模型提出调用，客户端实际执行。[Tool Calls](https://api-docs.deepseek.com/guides/tool_calls/)
 
-这就是 Harness；[Agent 入门](03-build-a-harness.md)将实现循环、审批与错误处理，可独立开始。
-
-概念检查：
+管理提议、执行与结果回传的程序称为 Harness。[工具调用课](03-build-a-harness.md)会用固定脚本提供提议，前面的字符模型只用于研究预测。
 
 <details class="qa">
 <summary>loss 下降，就代表任务一定成功吗？</summary>
@@ -150,4 +164,4 @@ Harness 调用工具。核对工具结果和实际文件。
 
 </details>
 
-下一步：[模型基础 2：训练一个字符语言模型](02-train-a-model.md)。
+在[训练实验](02-train-a-model.md)里保持输入不变，观察参数更新如何改变“鱼”的概率。
