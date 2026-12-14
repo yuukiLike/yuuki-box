@@ -2,7 +2,7 @@
 
 <mark class="key">固定目标版本</mark>与升级前检查结果，再让 AI 逐项处理迁移错误。
 
-**按构建、测试反馈做迁移。** Amazon Q Java 转换会列计划、改代码、反复检查，交摘要与 diff。 [当前转换流程](https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/how-CT-works.html)
+升级前先把能重复执行的构建和测试命令记下来。Amazon Q Java 转换案例里可对照计划、diff 与每次检查的结果。 [当前转换流程](https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/how-CT-works.html)
 
 资料核对：2026-10-22；以下生产迁移记录发布于 2024-08-01。
 

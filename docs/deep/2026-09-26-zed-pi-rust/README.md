@@ -1,6 +1,6 @@
 # Deep 调查：Zed、Rust 与 PI-Desktop 的搭配
 
-调查：**2026-09-26**。承接[前期调研](../../research/zed-raycast-warp.md)，读本地 Zed、PI-Desktop，研究 Rust 动机、模块配合和 Yuuki 适用性。
+挑一条关于 Rust 职责的结论，分别在 Zed 和 PI-Desktop 的固定版本找证据。核对边界以后，再判断能否迁移到 Yuuki。调查日期为 **2026-09-26**。[前期调研](../../research/zed-raycast-warp.md)
 
 <mark class="key">Zed 用 Rust 贯穿应用，PI 用 Rust 稳定宿主</mark>。收益靠数据结构、增量更新、生命周期和协议兑现，搭配取决于产品目标。
 

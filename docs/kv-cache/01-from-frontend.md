@@ -1,8 +1,6 @@
 # 从前端数组到前缀复用
 
-[上一站 一条消息的旅程](00-first-request.md) · [专题入口](README.md) · [下一站 因果 Attention](02-attention-and-kv.md)
-
-三个数值说明<mark class="key">末尾追加后的旧结果复用</mark>。
+对 `[3, 5, 2]` 求累计和。末尾加 4 和把中间的 5 改为 8，分别会让多少旧结果失效？
 
 ## 第一步：区分输入和算出来的结果
 
@@ -39,13 +37,20 @@ const nextTotal = totals.at(-1) + 4; // 10 + 4 = 14
 
 ## 前缀复用实验
 
-在仓库根目录执行：
+在仓库根目录运行。用相同倍率比较这两行。
 
-```bash
+<div class="example-pair">
+
+```bash title="运行命令" frame="code" wrap
 node docs/kv-cache/labs/prefix-cache.mjs
 ```
 
-查“末尾追加”：复用 3、新算 1；再查“修改第 2 项”：仅复用第一项。
+```text title="表中的两行" wrap
+末尾追加      → 复用 3，新算 1
+修改第 2 项   → 复用 1，新算 3
+```
+
+</div>
 
 <mark class="caution">输入不变，依赖变了也会失效</mark>。下一步：[Q/K/V](02-attention-and-kv.md)。
 
@@ -115,3 +120,5 @@ const formatted = useMemo(
 也可统一把 `8` 改成 `9`，预测后运行核对；不要删断言迎合结果。
 
 </details>
+
+[上一站 一条消息的旅程](00-first-request.md) · [专题入口](README.md) · [下一站 因果 Attention](02-attention-and-kv.md)

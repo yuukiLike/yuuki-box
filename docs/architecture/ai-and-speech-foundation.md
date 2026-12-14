@@ -2,7 +2,7 @@
 
 更新：2026-09-26。实现入口：[共享 Agent runtime](../../examples/shared/runtime/README.md) · [Apple / Whisper helper](../../examples/shared/native/README.md) · [五条 UI 路线](../../examples/README.md)。
 
-回放小样已扩展为 Agent 工作台。API、模型文件与权限由用户准备；本轮仅交付代码和本机构建，<mark class="caution">未调用付费 API、下载模型或执行识别</mark>。
+从一段录音开始看职责：语音 helper 把它转成草稿，用户确认并发送后，由 Agent runtime 调模型。这个构建记录只覆盖代码和本机构建，API、模型和识别仍待实测。
 
 ## 1. 功能怎样形成闭环
 

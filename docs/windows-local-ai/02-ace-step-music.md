@@ -1,6 +1,6 @@
 # ACE-Step 1.5 Turbo：Windows 配乐生成
 
-用 ACE-Step 1.5 Turbo 为竹林画面<mark class="key">生成 30 秒钢琴配乐</mark>，保存可剪辑素材。
+先为竹林画面生成一段 30 秒钢琴配乐，打开音频核对时长和风格。试听后只改一个参数再比较。
 
 参考配置为 **RTX 5060 Ti 16GB、i5-10400F、16GB 系统内存**和上一课的 ComfyUI Windows 便携版。完成后保存一份音频和一份工作流 JSON。
 

@@ -239,12 +239,23 @@ site-search dialog::backdrop { background: #101c354d; }
 
 /* Reading pages share the same spacing, quiet borders and focus states. */
 h1#_top { margin-top: 0; font-weight: 650; line-height: 1.45; text-wrap: pretty; }
-.content-panel:first-child .topic-tags { margin-block-start: .6rem; }
 .page-description { margin: .7rem 0 0; color: var(--sl-color-gray-2); font-size: .875rem; line-height: 1.8; }
 .content-panel:first-child { padding-top: 1.25rem; padding-bottom: .5rem; }
 .content-panel + .content-panel { border-top: 0; padding-top: .5rem; }
 .sl-markdown-content { line-height: 1.85; }
 .sl-markdown-content > p { text-wrap: pretty; }
+.sl-markdown-content .example-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  align-items: start;
+  gap: .75rem;
+}
+.sl-markdown-content .example-pair :is(.expressive-code, .frame) { margin-block: 0; }
+.sl-markdown-content .example-pair .expressive-code { --ec-frm-edActTabIndTopCol: transparent; }
+.sl-markdown-content .example-pair > .expressive-code + .expressive-code .copy { display: none; }
+.sl-markdown-content .example-pair > .expressive-code + .expressive-code .ec-line .code {
+  padding-inline-end: var(--ec-codePadInl);
+}
 .sl-markdown-content .statusline-preview figcaption {
   margin-block-end: .4rem;
   color: var(--yuuki-muted);
@@ -537,8 +548,8 @@ footer .meta:empty { display: none; }
   font-size: .875rem;
   line-height: 1.7;
 }
-.directory-home :is(.directory-section, .directory-chapters) > .topic-tags {
-  margin: .25rem .35rem .5rem;
+.directory-home .directory-chapters > .topic-tags {
+  margin: .65rem .35rem .1rem;
 }
 .directory-home .directory-link {
   display: flex;
@@ -644,10 +655,21 @@ html[data-display-mode='lightweight'] .reading-frame.with-toc {
 .lab-button.secondary { color: var(--sl-color-gray-2); background: var(--sl-color-bg); border-color: var(--yuuki-border); }
 .lab-button:hover { box-shadow: 0 3px 10px color-mix(in srgb, var(--sl-color-accent) 18%, transparent); }
 .lab-button.secondary:hover { color: var(--sl-color-accent-high); border-color: var(--sl-color-accent); }
+.lab-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-block-start: 1rem;
+}
+.lab-presets[hidden] { display: none; }
+.lab-presets:first-child { margin-block-start: 0; }
+.lab-presets > .lab-note { flex: 0 0 100%; margin: 0; }
+.lab-presets > .lab-button { margin: 0; padding-inline: .75rem; }
 .lab-panel fieldset { padding: 0; margin: 0; border: 0; }
 .lab-panel legend { margin-bottom: 1rem; font-size: .825rem; }
-.lab-panel fieldset .lab-button { margin-top: 1.5rem; }
 .comparison-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; padding-block: 1rem; border-block: 1px solid var(--yuuki-border); }
+.comparison-grid > div, .control-grid.addends > label { margin-block: 0; }
+.comparison-grid .big-number { font-size: clamp(1.05rem, 5vw, 2.5rem); }
 
 @media (min-width: 50rem) {
   :root {
@@ -673,7 +695,7 @@ html[data-display-mode='lightweight'] .reading-frame.with-toc {
   .directory-home .directory-link { min-height: 2rem; padding-block: .2rem; font-size: .875rem; }
   .directory-home .directory-heading { overflow-wrap: anywhere; }
   /* Grid gaps provide spacing here; Markdown block margins would offset the second column. */
-  .control-grid > label, .comparison-grid > div { margin-block: 0; }
+  .control-grid > label { margin-block: 0; }
   site-search button[data-open-modal] {
     height: 2rem;
     max-width: 26rem;
@@ -690,7 +712,7 @@ html[data-display-mode='lightweight'] .reading-frame.with-toc {
 }
 @media (max-width: 40rem) {
   .content-panel:first-child { padding-top: 1rem; }
-  .control-grid, .comparison-grid { grid-template-columns: 1fr; }
+  .control-grid:not(.addends) { grid-template-columns: 1fr; }
 }
 @media (max-width: 27rem) {
   :root {

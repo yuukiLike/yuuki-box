@@ -1,6 +1,6 @@
 # Harness：故障注入与场景回归
 
-用 fake model 和 fake MCP server 注入断连、超时与取消竞态，核对 Agent 终态，无需联网。
+想象工具结果在取消后才返回。先决定在哪一层最容易稳定复现，再用 fake model 和 fake MCP server 对照断连、超时与取消。
 
 实现建议；场景表尚未实现为测试套件。核对：2026-10-23。
 

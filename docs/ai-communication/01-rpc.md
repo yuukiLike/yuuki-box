@@ -1,23 +1,23 @@
 # 第一章：RPC 跨进程调用
 
-[目录](README.md) · [下一课](02-json-rpc.md)
-
-客户端启动本机的另一个进程，通过 RPC 请它读取笔记。
+客户端把读笔记请求发给另一个进程。用 PID 确认跨了进程，用 `id` 把请求和响应配成一对。
 
 ## 先运行
 
-在项目根目录执行：
+在仓库根目录运行。
 
-```bash
+<div class="example-pair">
+
+```bash title="运行命令" frame="code" wrap
 node docs/ai-communication/labs/01-rpc.ts
 ```
 
-预期输出：
-
-```text
+```text title="成功时的输出" wrap
 结果： 今天只追踪一次跨进程调用。
 确认：两个 PID 不同，请求与响应的 id 相同。
 ```
+
+</div>
 
 <div class="heading-alias" id="看图" aria-hidden="true"></div>
 
@@ -53,3 +53,5 @@ node docs/ai-communication/labs/01-rpc.ts
 把客户端 `name: 'welcome'` 改成 `name: 'missing'` 再运行：服务端返回“笔记不存在”，成功检查应失败；观察后改回。
 
 </details>
+
+[目录](README.md) · [下一课](02-json-rpc.md)

@@ -1,8 +1,6 @@
 # 3 · 从 Supabase 后端查询 Apple 天气
 
-[上一课](02-supabase-auth.md) · [目录](README.md) · [下一课：MCP 工具](04-mcp-server.md)
-
-用 Apple 开发者凭证，<mark class="key">在后端取得当前天气</mark>。
+先把 REST 签名所需的三个标识和私钥分开，再看后端怎样用它们发出一次天气请求。
 
 WeatherKit REST API 可由 Supabase Edge Function 调用，无需 Apple 设备。[WeatherKit 概览](https://developer.apple.com/weatherkit/)
 
@@ -213,3 +211,5 @@ import 映射见下一课 `deno.json`；此处先阅读数据路径。
 ## 验收标准
 
 核对私钥留后端、token 只发 Apple、结果保留时间来源，再接 [MCP 工具](04-mcp-server.md)。
+
+[上一课](02-supabase-auth.md) · [目录](README.md) · [下一课：MCP 工具](04-mcp-server.md)

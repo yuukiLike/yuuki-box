@@ -1,6 +1,6 @@
 # 为什么这些项目选择 Rust
 
-调查日期：2026-09-26。先读[调查入口与版本边界](README.md)，具体实现见 [Zed](02-zed-architecture.md) 和 [PI-Desktop](03-pi-desktop.md)。
+问清楚每个项目把哪段工作交给 Rust。Zed 的编辑路径和 PI-Desktop 的宿主通道可以分别验证。调查日期为 2026-09-26。[版本边界](README.md) · [Zed](02-zed-architecture.md) · [PI-Desktop](03-pi-desktop.md)
 
 <div class="heading-alias" id="1-先把推荐-rust还原成具体选择" aria-hidden="true"></div>
 

@@ -8,7 +8,7 @@
 
 深入阅读：[简单、组合、复杂性](../deep/2026-09-26-simplicity-composition-complexity/README.md)比较操作单位与组合契约，加入 Grok Build、固定 Warp 源码及 Yuuki 变化链。
 
-按主题选择研究入口：Zed 的文本更新、Raycast 的命令交互、Warp 的结果与历史。候选方案记录来源与不适用条件。
+带一个决定来读。想减少文本更新成本看 Zed，想组织一次命令看 Raycast，想回查执行结果看 Warp。把本项目仍需要验证的问题和对应的来源一起记下。
 
 ## 1. 结论与当前决策边界
 

@@ -5,13 +5,11 @@ const defaults = { sequences: 1, layers: 32, tokens: 4096, kvHeads: 8, headDim: 
 
 <kv-calculator class="lab-panel">
   <form>
-    <div class="control-grid">
-      <label>上下文 token 数<input name="tokens" type="number" min="1" max="131072" value="4096" required /></label>
-      <label>同时保存的序列<input name="sequences" type="number" min="1" max="64" value="1" required /></label>
-      <label>模型层数<input name="layers" type="number" min="1" max="128" value="32" required /></label>
-      <label>K/V 头数<select name="kvHeads"><option>1</option><option>4</option><option selected>8</option><option>16</option><option>32</option></select></label>
-      <label>每头维度<select name="headDim"><option>64</option><option selected>128</option><option>256</option></select></label>
-      <label>每元素字节数<select name="bytesPerElement"><option value="1">1 字节</option><option value="2" selected>2 字节</option><option value="4">4 字节</option></select></label>
+    <div class="lab-presets" aria-labelledby="kv-presets-label" role="group" hidden>
+      <p id="kv-presets-label" class="lab-note">上下文 token 数 × K/V 头数</p>
+      <button class="lab-button secondary" type="button" data-tokens="4096" data-heads="8">4096 × 8</button>
+      <button class="lab-button secondary" type="button" data-tokens="8192" data-heads="8">8192 × 8</button>
+      <button class="lab-button secondary" type="button" data-tokens="8192" data-heads="4">8192 × 4</button>
     </div>
     <div class="lab-result" aria-live="polite">
       <span class="eyebrow">K 和 V 的有效数据总量</span>
@@ -19,7 +17,18 @@ const defaults = { sequences: 1, layers: 32, tokens: 4096, kvHeads: 8, headDim: 
       <p data-breakdown>每个 token、每条序列 128 KiB × 4,096 个 token × 1 条序列</p>
     </div>
     <p class="lab-note">按完整、未共享的常规 MHA/GQA K/V 计算。模型权重、分配预留和量化元数据需另算。</p>
-    <button class="lab-button secondary" type="reset">恢复示例参数</button>
+    <details>
+      <summary>自定义缓存参数</summary>
+      <div class="control-grid">
+        <label>上下文 token 数<input name="tokens" type="number" min="1" max="131072" value="4096" required /></label>
+        <label>同时保存的序列<input name="sequences" type="number" min="1" max="64" value="1" required /></label>
+        <label>模型层数<input name="layers" type="number" min="1" max="128" value="32" required /></label>
+        <label>K/V 头数<select name="kvHeads"><option>1</option><option>4</option><option selected>8</option><option>16</option><option>32</option></select></label>
+        <label>每头维度<select name="headDim"><option>64</option><option selected>128</option><option>256</option></select></label>
+        <label>每元素字节数<select name="bytesPerElement"><option value="1">1 字节</option><option value="2" selected>2 字节</option><option value="4">4 字节</option></select></label>
+      </div>
+      <button class="lab-button secondary" type="reset">恢复示例参数</button>
+    </details>
   </form>
   <noscript>启用 JavaScript 后可修改参数；默认示例的结果为 512 MiB。</noscript>
 </kv-calculator>
@@ -31,9 +40,12 @@ const defaults = { sequences: 1, layers: 32, tokens: 4096, kvHeads: 8, headDim: 
       if (this.dataset.ready) return;
       this.dataset.ready = 'true';
       const form = this.querySelector('form');
+      const presets = this.querySelector<HTMLElement>('.lab-presets');
+      const tokens = this.querySelector<HTMLInputElement>('[name="tokens"]');
+      const heads = this.querySelector<HTMLSelectElement>('[name="kvHeads"]');
       const output = this.querySelector('output');
       const breakdown = this.querySelector('[data-breakdown]');
-      if (!form || !output || !breakdown) return;
+      if (!form || !presets || !tokens || !heads || !output || !breakdown) return;
       const update = () => {
         if (!form.checkValidity()) {
           output.value = '请检查参数';
@@ -55,7 +67,15 @@ const defaults = { sequences: 1, layers: 32, tokens: 4096, kvHeads: 8, headDim: 
       };
       form.addEventListener('input', update);
       form.addEventListener('submit', (event) => event.preventDefault());
-      form.addEventListener('reset', () => queueMicrotask(update));
+      form.addEventListener('reset', () => requestAnimationFrame(update));
+      presets.addEventListener('click', (event) => {
+        const button = event.target;
+        if (!(button instanceof HTMLButtonElement) || !button.dataset.tokens || !button.dataset.heads) return;
+        tokens.value = button.dataset.tokens;
+        heads.value = button.dataset.heads;
+        update();
+      });
+      presets.hidden = false;
     }
   }
   customElements.define('kv-calculator', KvCalculator);

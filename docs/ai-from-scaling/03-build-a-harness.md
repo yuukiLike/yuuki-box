@@ -10,11 +10,22 @@
 
 20 人参加活动，餐费每人 35 元，场地费 80 元，预算 800 元。先算出余额，再预测没有指定保存路径时，程序能完成哪几步。
 
-```bash
+<div class="example-pair">
+
+```bash title="运行命令" frame="code" wrap
 pnpm agent:tool-calling-harness:offline
 ```
 
-先找日志中的两条 `tool.result`，按工具名核对。
+```text title="三条工具回执与最终回答" wrap
+read_plan → 20 人，预算 800 元
+calculate_total → total=780，remaining=20
+save_note → permission_denied
+run.answered → 已回答
+```
+
+</div>
+
+日志里有三条 `tool.result`。先从 `read_plan` 取出人数和费用，再核对另外两条回执。
 
 - `calculate_total` 返回 `total=780` 和 `remaining=20`。可以用 `800 − (20 × 35 + 80) = 20` 独立复算。
 - `save_note` 返回 `permission_denied`。默认没有指定写入路径，程序没有创建文件。

@@ -1,20 +1,12 @@
 # AI 应用通信：从 RPC、SSE 到 Agent 工具调用
 
-以笔记读取为例，追踪请求、响应、流式事件与失败状态。
+先让另一个进程读一条笔记，再看并发配对、分段接收和超时分别改变了哪一步。
 
 <div class="heading-alias" id="今天只学第一课" aria-hidden="true"></div>
 
 ## 入门实验
 
-打开[第一课](01-rpc.md)，运行：
-
-```bash
-node docs/ai-communication/labs/01-rpc.ts
-```
-
-[![一个程序发出读笔记请求，另一个程序返回结果，两条消息带着相同的 id](../../site/public/diagrams/ai-communication/01-rpc.svg)](../../site/public/diagrams/ai-communication/01-rpc.svg)
-
-验收：按相同 `id` 关联请求与响应。
+[运行第一课的读笔记示例](01-rpc.md#先运行)。在终端找出发送和接收的两条消息，核对它们是否带同一个 `id`。
 
 <details>
 <summary>协议与实验目录</summary>

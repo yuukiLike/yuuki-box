@@ -2,7 +2,7 @@
 
 核实：**2026-09-26**。承接[第一轮研究](../../research/zed-raycast-warp.md)，转看操作、状态与责任的组合。[本轮入口](README.md) · [分析框架](01-framework.md) · [Zed / Grok](03-zed-grok.md) · [Yuuki](04-yuuki.md)。
 
-本章判断：<mark class="key">Raycast 统一操作，Warp 组织执行记录</mark>；宿主维护一致性、生命周期与兼容。下文区分事实与推断，未运行产品、复现完整调用链或测性能。
+先跟随一次 Raycast 添加任务，再看一条终端命令如何成为 Warp Block。记录各自复用的单位和宿主的职责。本轮依据公开资料与源码，未运行产品或测性能。
 
 ## 1. Raycast：小而稳定的操作语法
 

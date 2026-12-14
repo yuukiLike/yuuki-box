@@ -1,6 +1,6 @@
 # OpenAI API：额度、图片与语音
 
-Pro / Business 的 API 赠额可用于文字、图片和语音：<mark class="key">先领取到 API 组织，再用该组织的项目 Key</mark>。其他活动按各自条款判断。[官方范围](https://developers.openai.com/api/docs/guides/chatgpt-api-credits)
+先核对领取额度的 API 组织，再核对项目 Key 的归属。Pro / Business 的文字、图片和语音范围按活动条款判断。[官方范围](https://developers.openai.com/api/docs/guides/chatgpt-api-credits)
 
 核对：**2026-10-31**。`$40` 是费用抵扣额，调用量取决于模型与实际用量。
 

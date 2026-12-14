@@ -10,10 +10,15 @@ const errors = new Set();
 const assets = new Set();
 const routes = new Map();
 const references = [];
+let lessons = 0;
 for (const page of pages) {
   const html = readFileSync(resolve(output, page), 'utf8');
   const path = '/' + page.replace(/index\.html$/, '');
   const anchors = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]));
+  if (html.includes(' data-learning-guide')) {
+    lessons += 1;
+    if ([...html.matchAll(/\sid="learning-step-start"/g)].length !== 1) errors.add(`${path} 当前任务需要唯一的跳转位置`);
+  }
   const route = { anchors };
   routes.set(path, route);
   for (const [tag, href] of html.matchAll(/<(?:a|link|img|script|source)\b[^>]*?\s(?:href|src)="([^"]+)"[^>]*>/g)) {
@@ -53,3 +58,4 @@ for (const [path, { prev, next }] of routes) {
 }
 if (errors.size) throw new Error([...errors].join('\n'));
 console.log(`已验证 ${pages.length} 个页面的站内链接、锚点、翻页路径与 ${assets.size} 个静态资源。`);
+console.log(`已验证 ${lessons} 个当前任务的跳转位置。`);

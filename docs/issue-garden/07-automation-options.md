@@ -12,4 +12,4 @@ next: false
 <div class="heading-alias" id="我们下一次只试什么" aria-hidden="true"></div>
 <div class="heading-alias" id="分阶段验证" aria-hidden="true"></div>
 
-内容已合并至[Issue 自动化与 AI 协作：完整方案](README.md#routes)。流程、路线、审查、通知与多 AI 设计在同一页连续阅读。
+[查看 Issue 自动化路线与费用](README.md#routes)。该节把执行方、额度和适用条件放在一起对照。

@@ -6,7 +6,7 @@ next: false
 
 # Issue 与独立审查：统一入口
 
-内容已合并至 Issue 自动化完整方案。
+从[一次独立审查](../issue-garden/README.md#review)看证据交接。任务流程与实施顺序也在同一个完整方案中。
 
 <div class="heading-alias" id="协作地图issue-夜班独立审查与探索方案" aria-hidden="true"></div>
 <div class="heading-alias" id="协作地图issue-定时处理独立审查与探索方案" aria-hidden="true"></div>

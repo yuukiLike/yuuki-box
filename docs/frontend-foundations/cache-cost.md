@@ -1,8 +1,6 @@
 # 缓存为什么也有成本
 
-[学习入口](README.md) · [上一篇 key 与 Map](keys-and-maps.md) · [选读：KV 为什么这么大](../kv-cache/00-why-so-large.md)
-
-缓存<mark class="key">用保留空间换重复计算</mark>，也增加查找和维护。
+先比较两种保留：把消息引用交给 Map，和新建一个数值缓冲区。前者延长对象的存活，后者直接增加一份数据。
 
 ## 保存引用和复制内容分别发生了什么
 
@@ -71,3 +69,5 @@ Float32Array 每元素 4 字节，128 个共 512 字节，未含视图等开销�
 按每位置数据量、位置数与并发序列计算[KV 容量](../kv-cache/00-why-so-large.md)；KV 与 Map 的复用规则不同。
 
 验证<mark class="key">失效条件与容量淘汰规则</mark>后，继续读 [Worker 与搬运](../wasm/workers-and-memory.md)，或选读模型缓存。
+
+[学习入口](README.md) · [上一篇 key 与 Map](keys-and-maps.md) · [选读：KV 为什么这么大](../kv-cache/00-why-so-large.md)

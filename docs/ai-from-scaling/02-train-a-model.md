@@ -8,9 +8,17 @@
 
 ## 1. 观察未训练输出
 
-```bash
+<div class="example-pair">
+
+```bash title="运行命令" frame="code" wrap
 pnpm model:train-character-model --epochs 0
 ```
+
+```text title="未训练的基线" wrap
+epoch 0: train=3.1781, validation=3.1781
+```
+
+</div>
 
 词表有 24 项，含一个边界标记。27 句用于训练，另留 9 句验证。初始分数均为 0，字符概率为 `1/24`，训练与验证 loss 均约 `ln(24) = 3.1781`。
 

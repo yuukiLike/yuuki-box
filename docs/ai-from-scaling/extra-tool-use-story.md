@@ -7,7 +7,7 @@ next: false
 
 [MCP 入门](00-codex-mcp.md) · [Agent 工程](../agent-engineering/README.md) · [Harness 入门](03-build-a-harness.md)
 
-MCP 与 Agent 共用选读：工具循环、function calling、MCP、Harness、Skills 从哪里来？无需改代码。
+用「请读取这份文件」理解历史。模型提出动作，工具需要可发现，执行要经过权限与结果回传。用这三步对照后面的产品和研究。
 
 按「研究 → 产品接口 → 执行控制」串起历史；日期据发布记录，零件分类只是归纳，<mark class="caution">不代表直接传承</mark>。
 

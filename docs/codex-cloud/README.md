@@ -1,6 +1,6 @@
 # 云端 Codex：环境、任务与验证
 
-**明确任务范围，由 Codex 在云端读取、修改并检查，再审阅结果。** 本机休眠不影响云端任务。 [官方概览](https://learn.chatgpt.com/docs/cloud)
+先用 `for-safe` 要一份能回查文件的只读摘要。有了明确的目标分支、可用命令和缺失条件，再决定是否交给云端实现。本机休眠不影响已在云端运行的任务。 [官方概览](https://learn.chatgpt.com/docs/cloud)
 
 <div class="heading-alias" id="最快开始先用-for-safe" aria-hidden="true"></div>
 

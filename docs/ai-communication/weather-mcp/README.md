@@ -8,7 +8,7 @@ prev:
 
 [本地工具案例](../../mcp-projects/README.md) · [回补通信基础](../README.md) · [开始：用户会经历什么](01-user-journey.md)
 
-Supabase Auth、Postgres、Edge Functions 承载后端，Apple WeatherKit 提供天气；业务代码实现 Server，Codex 提供 Host 和 Client。
+先追踪一次上海天气查询。Codex 连接天气服务，服务核对用户权限，再向 Apple 请求天气。Supabase 提供登录、数据库和后端执行环境。
 
 基于[最简调用](../../ai-from-scaling/00-minimal-mcp.md)与[本地天气](../../ai-from-scaling/07-weatherkit-mcp.md)增加 OAuth 和多用户权限，需 `tools/call`、HTTP 和 TypeScript 基础。
 

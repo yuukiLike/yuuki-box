@@ -62,6 +62,7 @@ export default function repositoryMarkdown() {
       const text = (node) => node.value ?? (node.children ?? []).map(text).join('');
       const start = tree.children.findIndex((node) => node.type === 'heading'
         && (step.section ? text(node) === step.section : node.depth === 2));
+      if (step.section && start === -1) throw new Error(`${relative(docsRoot, sourceFile)} 找不到当前任务的章节「${step.section}」`);
       tree.children.splice(Math.max(0, start), 0, { type: 'html', value: '<span id="learning-step-start"></span>' });
     }
 

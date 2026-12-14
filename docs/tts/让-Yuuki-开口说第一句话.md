@@ -1,6 +1,8 @@
 # TTS 入门：合成并播放中文
 
-在 Mac 终端运行，需 Python 3 与网络。<mark class="caution">edge-tts 会把文字发往微软在线服务。</mark>
+## 合成和播放
+
+在 Mac 终端做一次文字到音频的往返，需 Python 3 与网络。edge-tts 会把合成的文字发往微软在线服务，本课使用一条固定问候语。
 
 ```bash
 python3 -m venv /tmp/voice-demo
@@ -14,7 +16,7 @@ python3 -m venv /tmp/voice-demo
 afplay /tmp/hello.mp3
 ```
 
-应听到 `--text` 中的中文。换一句再运行合成和播放命令，对比停顿与读音。[edge-tts 参数](https://github.com/rany2/edge-tts#usage)
+先听到 `--text` 里的中文，再只换这一句，比较停顿与读音。[edge-tts 参数](https://github.com/rany2/edge-tts#usage)
 
 <details>
 <summary>录音转写、人声检测与应用接入</summary>

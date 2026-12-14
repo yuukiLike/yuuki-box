@@ -3,7 +3,7 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import WasmBridge from '../../components/WasmBridge.astro';
 ---
 <StarlightPage frontmatter={{ title: 'JavaScript 调用 Wasm', description: '实例化一个微型 WebAssembly 模块，观察数值类型与调用边界。', tableOfContents: false, editUrl: false }}>
-  <p>这里调用的是真正的 WebAssembly 模块，导出一个 <code>i32.add</code>。界面与事件处理仍由 JavaScript 完成。</p>
+  <p>用同一组整数比较 JavaScript 普通加法和 WebAssembly <code>i32.add</code>。先加 <code>21 + 21</code>，再试 32 位有符号整数的上限。</p>
   <WasmBridge />
   <h2>沿着这三个步骤读</h2>
   <ol><li>页面取得模块字节，并交给 <code>WebAssembly.instantiate</code>。</li><li>JavaScript 从实例的 <code>exports</code> 取得 <code>add</code>。</li><li>传入两个整数，接收模块返回的数值并更新界面。</li></ol>

@@ -1,5 +1,7 @@
 # AI 与 Agent 工程学习路线
 
+模型提出工具请求，程序检查并执行，界面显示结果。沿着这条路径，可以从字符预测走到 Mac 上的 Agent 工作台。
+
 <div class="heading-alias" id="阅读入口" aria-hidden="true"></div>
 
 ## 学习路线

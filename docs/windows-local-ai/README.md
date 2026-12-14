@@ -1,6 +1,6 @@
 # Windows 本地 AI：图片与音乐生成
 
-在本机 ComfyUI 中，用 Qwen Image <mark class="key">保存首张 PNG 与工作流</mark>，用 ACE-Step 生成 30 秒配乐。
+先确认机器装得下模型、运行时也有余量。第一课用本地 ComfyUI 保存 PNG 和工作流，第二课复用它生成 30 秒配乐。
 
 参考硬件：**RTX 5060 Ti 16GB、i5-10400F、16GB DDR4-3200、1TB 硬盘、500W 电源**。
 

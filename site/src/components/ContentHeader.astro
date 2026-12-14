@@ -130,7 +130,7 @@ const section = sections[sectionIndex];
     background: transparent;
   }
   .content-page-menu :global(summary) { height: 2rem; padding: 0; border: 0; font-size: .75rem; }
-  .content-page-menu :global(.toggle) { gap: .35rem; padding: .45rem .5rem; border-radius: .35rem; }
+  .content-page-menu :global(.toggle) { gap: .35rem; padding: .45rem .5rem; border-radius: .35rem; white-space: nowrap; }
   .content-page-menu :global(.display-current) { display: none; }
   .content-page-menu :global(.dropdown) {
     position: fixed;
@@ -140,6 +140,7 @@ const section = sections[sectionIndex];
     max-height: calc(100dvh - var(--sl-nav-height) - 1rem);
     margin-top: 0;
   }
+  .content-page-menu :global(.dropdown a) { line-height: 1.55; overflow-wrap: anywhere; }
   @media (min-width: 50rem) {
     .content-tools {
       display: grid;
@@ -175,14 +176,17 @@ const section = sections[sectionIndex];
   @media (max-width: 71.999rem) {
     .content-actions :global(.display-mode-toggle span) { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }
   }
-  @media (max-width: 24rem) {
-    .site-caption { display: none; }
-  }
   @media (max-width: 27rem) {
+    .site-caption { display: none; }
     .content-tools, .content-actions { gap: .15rem; }
     .content-actions { flex-shrink: 0; }
     .content-actions :global(.display-mode-toggle) { width: 2rem; padding-inline: 0; }
     .content-actions :global(.reading-account summary) { padding-inline: 0; }
     .content-page-menu :global(.toggle) { gap: .15rem; padding-inline: .3rem; }
+  }
+  @media (max-width: 22rem) {
+    .content-page-menu :global(.toggle .caret),
+    .with-page-menu :global(.reading-skin-picker svg) { display: none; }
+    .with-page-menu :global(.reading-skin-picker) { min-width: 2rem; }
   }
 </style>

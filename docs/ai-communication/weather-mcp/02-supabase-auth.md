@@ -1,8 +1,6 @@
 # 2 · Supabase 登录与天气访问授权
 
-[上一课](01-user-journey.md) · [目录](README.md) · [下一课：Apple WeatherKit](03-apple-weatherkit.md)
-
-让 Codex 取得<mark class="key">专用于天气服务的 access token</mark>。
+从三个地址认清登录、授权和工具请求的边界。Codex 得到的访问令牌应专用于这个天气服务。
 
 先用独立项目；迁入已有项目时保留现有 RLS、OAuth 客户端和 Token Hook。
 
@@ -280,3 +278,5 @@ Auth Redirect URLs 允许 `/oauth/consent` 及授权参数。首轮同浏览器�
 ## 验收标准
 
 核对发现文档、测试用户资格和 Hook 范围；[第五课](05-connect-and-verify.md) 验证登录与 audience，下一步准备 [Apple 凭证](03-apple-weatherkit.md)。
+
+[上一课](01-user-journey.md) · [目录](README.md) · [下一课：Apple WeatherKit](03-apple-weatherkit.md)

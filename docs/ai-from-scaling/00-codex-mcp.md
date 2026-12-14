@@ -1,28 +1,44 @@
 # MCP 服务：保存与取回记录
 
-用「接着做」MCP 在一个会话保存记录，再在新会话取回。两个会话通过磁盘上的同一份 Markdown 接续。
+把最简示例里的固定调用换成对话。给练习取一个项目名，两次会话都用这个名字指向同一份 Markdown。
 
 ## 保存与取回
 
 在 Codex 或 Pi 输入 `/mcp` 检查 `yuuki-continue`。首次使用先[接入 Codex](#接入-codex)或[接入 Pi](#接入-pi)。
 
-**保存一条练习记录**
+同名项目再次保存会覆盖原记录。已有 `mcp-learning` 记录时，先换名，取回时用新名字。
 
-```text
+<div class="example-pair">
+
+```text title="保存提示词" frame="code" wrap
 请调用 yuuki-continue 的 save_checkpoint，为 mcp-learning 保存接续记录。
 我已理解 Codex 提供 MCP 客户端。
 下一步读 examples/mcp/codex-records/src/server.ts，找到保存记录的代码。
 能解释参数怎样变成 Markdown 就停。
 ```
 
-工具返回 `saved=true` 时，打开回执里的 `path` 核对内容。默认路径是 `~/.yuuki/continue/mcp-learning.md`。同一项目再次保存会覆盖原记录。已有同名记录时，换一个练习项目名，并在取回时使用同一个名字。
+```text title="核对保存回执" wrap
+saved=true
+path 指向练习项目的 Markdown
+```
 
-**在新会话取回**
+</div>
 
-```text
+打开回执中的 `path` 核对内容。默认路径是 `~/.yuuki/continue/mcp-learning.md`。
+
+<div class="example-pair">
+
+```text title="新会话提示词" frame="code" wrap
 请调用 yuuki-continue 的 resume，取回 mcp-learning 的接续记录。
 展示返回的 Markdown 原文后就停。
 ```
+
+```text title="核对取回结果" wrap
+found=true
+「下一步」与保存时一致
+```
+
+</div>
 
 核对 `found=true` 和原文中的「下一步」。`resume` 回调只读取记录。已经能换会话取回同一份原文，就可以直接[进入下一个案例](../mcp-projects/codex-cache-statusline.md)。
 

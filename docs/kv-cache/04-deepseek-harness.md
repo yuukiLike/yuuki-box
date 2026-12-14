@@ -1,8 +1,6 @@
 # DeepSeek Harness：怎样保住可复用的请求前缀
 
-[专题入口](README.md) · [上一篇 DeepSeek 缓存规则](03-prefix-cache-and-yuuki.md) · [下一篇 Pi](05-pi.md)
-
-服务端管理 KV，Harness 组织请求。读 `dsh` 时追踪<mark class="key">工具调用后保留了多少原样前缀</mark>。
+模型请求读一个文件后，Harness 要把读出的内容加进下一轮。先看已有的 system 内容何时保持原位，再追踪工具结果放进了哪里。
 
 
 <div class="heading-alias" id="先从你写过的请求函数理解-harness" aria-hidden="true"></div>
@@ -17,9 +15,6 @@
 
 职责划分：模型提议、Harness 执行与装配、服务端判断缓存命中。
 
-<details>
-<summary>源码追踪：一个判断、五个入口</summary>
-
 <div class="heading-alias" id="第一眼先看不需要更新的分支" aria-hidden="true"></div>
 
 ## 文本未变化时的投影分支
@@ -27,6 +22,9 @@
 打开 [`SystemPromptProjection.project`](https://github.com/deepseek-ai/deepseek-harness/blob/22ddee3792402c3e70ec5f86a63c3e3e895a2f60/packages/core/agent-loop/src/runtime-context.ts#L88)，找文本一致时返回空更新的分支，再查新请求序列条件。
 
 前缀身份包含内容、位置和序列；system 文本相同，移动位置仍可能损失缓存。
+
+<details>
+<summary>沿五个源码入口读一次请求</summary>
 
 ## 沿五个入口读一次请求
 
@@ -132,3 +130,5 @@ dsh [`TokenUsage`](https://github.com/deepseek-ai/deepseek-harness/blob/22ddee37
 2026-10-24 静态阅读 [`22ddee379240`](https://github.com/deepseek-ai/deepseek-harness/tree/22ddee3792402c3e70ec5f86a63c3e3e895a2f60)，未安装、运行上游测试或 API 实验；快照标为 developer preview。[项目说明](https://github.com/deepseek-ai/deepseek-harness/blob/22ddee3792402c3e70ec5f86a63c3e3e895a2f60/README.md)
 
 </details>
+
+[专题入口](README.md) · [上一篇 DeepSeek 缓存规则](03-prefix-cache-and-yuuki.md) · [下一篇 Pi](05-pi.md)

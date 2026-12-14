@@ -1,6 +1,6 @@
 # 用 OpenAI API 跑通一次 Issue 到 PR
 
-**在 GitHub runner 中用官方 Codex Action 修一个小问题，再分别验证各项检查，最后发布草稿 PR。** 这条路线使用 OpenAI API，不需要创建 Codex Cloud 环境，也不使用 ChatGPT 登录态额度。
+先核对同一份任务经过哪些环节。Codex Action 在 GitHub runner 内提出改动，独立检查核对固定产物，发布步骤再决定是否创建草稿 PR。计费用 OpenAI API。
 
 按[并行实验总览](../codex-cloud/05-issue-to-pr.md)准备 `for-job` 基线、Issue 和范围。只处理 codec 与单测；不含定时、独立 AI review、持续返修或自动合并。 [OpenAI Docs](https://learn.chatgpt.com/docs/github-action)
 

@@ -52,6 +52,7 @@ test('public diagram images and their full-size links share a local URL while ot
   const target = '../../site/public/diagrams/ai-ideas-map.svg';
   assert.equal(resolveDocumentLink(target, document), '/diagrams/ai-ideas-map.svg');
   const tree = { type: 'root', children: [
+    { type: 'heading', depth: 2, children: [{ type: 'text', value: '独立审查与返修' }] },
     { type: 'image', url: target, alt: '两项已有设想与五个新方向' },
     { type: 'image', url: 'local-image.png', alt: '交给 Astro 处理的图片' },
     { type: 'image', url: 'https://example.com/image.png', alt: '远程图片' },
@@ -64,13 +65,23 @@ test('public diagram images and their full-size links share a local URL while ot
   assert.equal(images[2].url, 'https://example.com/image.png');
 });
 
-test('rendering removes the source H1 once and rewrites links without editing the Markdown source', () => {
+test('rendering links the current task to its section and rewrites Markdown links', () => {
+  const section = { type: 'heading', depth: 2, children: [{ type: 'text', value: '实验一：输入变化与缓存失效' }] };
   const tree = { type: 'root', children: [
     { type: 'heading', depth: 1, children: [{ type: 'text', value: 'Title' }] },
     { type: 'paragraph', children: [{ type: 'link', url: '../README.md', children: [{ type: 'text', value: '导航' }] }] },
+    section,
   ] };
   repositoryMarkdown()(tree, { path: source });
-  assert.equal(tree.children.length, 2);
-  assert.equal(tree.children[0].value, '<span id="learning-step-start"></span>');
-  assert.equal(tree.children[1].children[0].url, '/guide/');
+  assert.equal(tree.children.length, 3);
+  assert.equal(tree.children[0].children[0].url, '/guide/');
+  assert.equal(tree.children[1].value, '<span id="learning-step-start"></span>');
+  assert.equal(tree.children[2], section);
+});
+
+test('a renamed task section is reported during rendering', () => {
+  const tree = { type: 'root', children: [
+    { type: 'heading', depth: 2, children: [{ type: 'text', value: '新标题' }] },
+  ] };
+  assert.throws(() => repositoryMarkdown()(tree, { path: source }), /找不到当前任务的章节/);
 });

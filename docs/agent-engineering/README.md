@@ -1,6 +1,6 @@
 # Agent 工程：工具循环、MCP、Skills 与 Computer Use
 
-从一次<mark class="key">模型与工具循环</mark>开始：用 Skill 复用流程，用 MCP 接入外部工具，再处理运行恢复与界面操作。
+先跑离线预算任务，观察模型怎样提出一个工具、结果怎样回到对话。会走这条路径以后，再用 Skill 复用、用 MCP 接工具，并逐步补权限和恢复。
 
 <div class="heading-alias" id="入门先跑通两课" aria-hidden="true"></div>
 

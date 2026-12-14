@@ -1,6 +1,6 @@
 # CodeQL × Autofix：安全告警修复
 
-从一条告警追到补丁，重跑扫描与正常功能。
+挑一条静态扫描告警，先核对代码路径和补丁改动。验收时用同一提交重跑扫描，并验证原有合法输入仍正常。
 
 **CodeQL 定位，Autofix 提议补丁。** 结合漏洞上下文审阅解释，再创建 PR。 [GitHub 工作原理](https://github.blog/engineering/platform-security/fixing-security-vulnerabilities-with-ai/)
 

@@ -1,10 +1,18 @@
 # KV Cache 专题：从前端数组走到 DeepSeek、Harness 与 Pi
 
-先看消息数组，再运行前缀复用实验；理解 K/V 后，按需读容量、API 与工程源码。
+先比较数组末尾追加和中间修改，观察旧结果能保留到哪里。这个区别是理解 K/V 复用的起点。
 
 本专题研究模型推理状态，借前端数组解释依赖与复用。先分清参数、上下文与生成，必要时回补[模型基础](../ai-from-scaling/01-understand-models.md)；可独立阅读，不是 Agent 入门前置。
 
 更新：2026-10-24。[文档导航](../README.md) · [渲染性能](../learning/rendering-performance.md)。应用篇已查官方文档与固定 commit；真实 API 命中、费用、延迟待测。
+
+<div class="heading-alias" id="第一局改一个输入看缓存从哪里失效" aria-hidden="true"></div>
+
+## 实验一：输入变化与缓存失效
+
+输入 `[3, 5, 2]` 得到累计值 `[3, 8, 10]`。先猜把第二项由 5 改成 8 后还有几项可以保留，再用[前缀复用实验](01-from-frontend.md#前缀复用实验)核对。
+
+每位置依赖此前输入：末尾追加不改旧位置，中间修改可能影响整个后缀。[第一篇](01-from-frontend.md)解释它与 KV 的关系。
 
 <div class="heading-alias" id="今天只从这一页开始" aria-hidden="true"></div>
 
@@ -65,21 +73,7 @@ Harness 有专用与 `pi-ai` 两条适配路径，需分别追踪；应用不直
 </details>
 
 <details>
-<summary>两个本地实验</summary>
-
-<div class="heading-alias" id="第一局改一个输入看缓存从哪里失效" aria-hidden="true"></div>
-
-## 实验一：输入变化与缓存失效
-
-在仓库根目录执行，使用 Node.js 18 或更高版本：
-
-```bash
-node docs/kv-cache/labs/prefix-cache.mjs
-```
-
-输入 `[3, 5, 2]` 得到累计值 `[3, 8, 10]`；追加、修改或截短后观察复用，并与从头计算对照。
-
-每位置依赖此前输入：末尾追加不改旧位置，中间修改可能影响整个后缀。[第一篇](01-from-frontend.md)解释它与 KV 的关系。
+<summary>选读：两层模型对照</summary>
 
 <div class="heading-alias" id="第二局让两层小模型给出对照" aria-hidden="true"></div>
 

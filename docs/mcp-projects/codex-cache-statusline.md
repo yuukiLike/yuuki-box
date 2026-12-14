@@ -1,5 +1,7 @@
 # Codex 缓存状态栏
 
+## 先复算 CH
+
 <figure class="statusline-preview">
   <figcaption>Codex CLI 状态栏 · Catppuccin Mocha · 同一对话的用量示例</figcaption>
   <div class="statusline-preview-surface">
@@ -34,7 +36,7 @@
   </div>
 </figure>
 
-**`CH93.9%` 看最近一次模型生成请求。** 模型接口在响应的 `usage` 里报告这次输入 84,756 个 token，其中 79,616 个从缓存读取。`cache-stats` 用 `79,616 ÷ 84,756` 得到 93.9%。原生栏可以显示旁边的 `48.7M in`、`219K out` 和 `792K used`，这些数都算整个对话的累计量。
+**先复算 `CH93.9%`。** 最近一次请求一共输入 84,756 个 token，79,616 个命中缓存。两项来自该次响应的 `usage`。旁边的 `48.7M in`、`219K out` 和 `792K used` 则用于读整个对话的累计用量。
 
 [手写一个页脚](#手写一个页脚) · [完整流程图](#完整流程图)
 

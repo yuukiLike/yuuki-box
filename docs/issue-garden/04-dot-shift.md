@@ -1,6 +1,6 @@
 # Dot：协调 GitHub 开发任务
 
-在 Dot 对话提目标，让它安排 Codex 开发、检查和返修，GitHub 保存交付。先试一个小 Issue，交回草稿 PR。
+用一条已批准的小 Issue 走通交接。Dot 保留对话与进度，Codex 执行范围内的改动，GitHub 留下草稿 PR 供验收。
 
 **使用已有 Dot／Codex 权限与额度，<mark class="key">无需 `OPENAI_API_KEY`</mark>。** 入口逐步开放，Work／Codex 任务仍计产品用量，资格以账号为准。 [OpenAI Docs 的 Dot 说明](https://learn.chatgpt.com/docs/dots#access)
 

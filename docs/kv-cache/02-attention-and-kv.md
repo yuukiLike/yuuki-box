@@ -1,8 +1,6 @@
 # 从因果 Attention 到 KV Cache
 
-[专题入口](README.md) · [上一篇 前端增量计算](01-from-frontend.md) · [下一篇 前缀缓存与 Yuuki](03-prefix-cache-and-yuuki.md)
-
-用数组认识 Q/K/V 与因果复用；公式和完整实验按需展开。
+在 `A B C` 后追加 `D`。前三个位置的 K/V 可以保留，但 D 的 Q 仍要读取历史。先用本地脚本看到计数，再读 Q/K/V 的分工。
 
 <div class="heading-alias" id="先把模型里的数据看成数组" aria-hidden="true"></div>
 
@@ -126,13 +124,21 @@ D 新算自己的 Q/K/V，再用 Q 读取全部可见 K、组合 V。历史 Q �
 
 ## 用 JavaScript 比较两条计算路径
 
-运行[两层因果 Attention 实验](labs/attention-cache.mjs)：
+运行[两层因果 Attention 实验](labs/attention-cache.mjs)，找到「处理新 token D」。
 
-```bash
+<div class="example-pair">
+
+```bash title="运行命令" frame="code" wrap
 node docs/kv-cache/labs/attention-cache.mjs
 ```
 
-查“新 token D”：新算 K/V 从 8 组降为 2 组，QK 点积仍有 8 次。省重算，不省历史读取。
+```text title="从头算与缓存路径" wrap
+新算 K/V 组       8 → 2
+QK 点积           20 → 8
+最大输出误差      0
+```
+
+</div>
 
 <details>
 <summary>实验范围、函数入口和完整计数</summary>
@@ -218,3 +224,5 @@ GQA 让一组 Query 头共享 K/V 头，因此估算时使用 `H_kv`，不能直
 </details>
 
 下一步：[前缀缓存与 Yuuki](03-prefix-cache-and-yuuki.md)。
+
+[专题入口](README.md) · [上一篇 前端增量计算](01-from-frontend.md) · [下一篇 前缀缓存与 Yuuki](03-prefix-cache-and-yuuki.md)

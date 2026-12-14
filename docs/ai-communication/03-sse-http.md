@@ -1,10 +1,6 @@
 # HTTP SSE：断线重连与结束状态
 
-[SSE 入门](03-sse.md) · [目录](README.md) · [运行时源码](06-yuuki.md)
-
-断流后续接；<mark class="key">收到完成事件才标记完成</mark>。
-
-用真实 HTTP 和浏览器 `EventSource` 接收五条固定事件，无需模型或 API Key。[取消与超时](05-failure.md)
+先让服务在事件 2 后断开，再看浏览器从哪条接着收。本地 `EventSource` 实验用五条固定事件，无需模型或 API Key。[取消与超时](05-failure.md)
 
 <div class="heading-alias" id="先运行再断一次" aria-hidden="true"></div>
 
@@ -18,7 +14,7 @@ node docs/ai-communication/labs/03-sse-http.ts
 
 打开终端打印的 `http://127.0.0.1:端口`，点「模拟断流重连」。
 
-预期流程：
+断流前、重连中和完成后各核对一次页面。
 
 1. 第一次连接收到 `id=1`、`id=2`，页面显示「你好，」。
 2. 服务端提前结束响应。页面保留文字，显示「等待自动重连；尚未完成」。
@@ -151,3 +147,5 @@ node --experimental-eventsource --test docs/ai-communication/labs/sse-http.test.
 提前结束响应只模拟断流；未测真实断网、模型、代理/CDN、鉴权、多用户或持久化恢复。
 
 </details>
+
+[SSE 入门](03-sse.md) · [目录](README.md) · [运行时源码](06-yuuki.md)

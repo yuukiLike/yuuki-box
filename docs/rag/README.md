@@ -7,7 +7,7 @@ next: false
 
 # RAG：检索、引用与资料更新
 
-**RAG** 是 **Retrieval-Augmented Generation** 的缩写，中文为**检索增强生成**。做法是<mark class="key">检索相关资料，补充到模型上下文，再生成回答</mark>。
+Retrieval-Augmented Generation（检索增强生成，RAG）先检索相关资料，再让模型据此回答。用一份虚构的导出政策走完同一个问题：从 14 天核到 7 天，再检查引用是否跟着变了。
 
 ## 什么时候需要 RAG
 
@@ -30,16 +30,18 @@ next: false
 
 在仓库根目录运行：
 
-```bash
+<div class="example-pair">
+
+```bash title="运行命令" frame="code" wrap
 pnpm rag:policy-retrieval "导出文件可下载几天？"
 ```
 
-输出中的政策片段：
-
-```text
+```text title="命中的政策片段" wrap
 [policy.txt#1]
 演示笔记产品的导出保留政策（虚构）：版本 v1；生效日期 2026-11-01；导出文件可下载14天。
 ```
+
+</div>
 
 `policy.txt#1` 表示文件与片段编号，可与[政策原文](labs/knowledge/policy.txt)核对。终端还会列出其他匹配片段。
 

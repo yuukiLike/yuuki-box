@@ -1,6 +1,6 @@
 # MCP：外部工具接入 Harness
 
-把外部工具接入运行流程，让<mark class="key">成功、拒绝和断连都有记录</mark>。
+从已经能读取的 `read_file` 入手，沿一条请求找到执行入口。接外部服务时，先约定正常返回和服务断连分别留下什么。
 
 **实现练习，尚未接入 runtime。** [shared/runtime](../../examples/shared/runtime/README.md) 已有 `list_files`、`read_file`、`write_note`；下文 MCP `ToolSource`、状态和图均待实现。
 
