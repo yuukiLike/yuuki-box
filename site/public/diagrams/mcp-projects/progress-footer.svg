@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="460" viewBox="0 0 448 368" role="img" aria-labelledby="title desc">
+  <title id="title">LabX 如何读取 progress-footer 的内容</title>
+  <desc id="desc">LabX 发现服务后请求工具列表，通过 footer_entry 的 openai/ui 元数据拿到页脚地址，再发出 resources/read 读取页脚。服务端只执行资源回调，没有调用工具。</desc>
+  <style>
+    text { text-anchor: middle; font: 16px -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #263950; }
+    .code { font: 15px ui-monospace, Menlo, Consolas, monospace; }
+    .heading { font-weight: 650; }
+    .blue { fill: #245d9d; }
+    .green { fill: #176655; }
+    .flow { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <rect x=".5" y=".5" width="447" height="367" rx="14" fill="#fff" stroke="#d7e0ec"/>
+  <rect x="14" y="14" width="134" height="35" rx="8" fill="#eaf1fc"/>
+  <rect x="265" y="14" width="169" height="35" rx="8" fill="#eaf6ef"/>
+  <text x="81" y="37" class="heading blue">LabX</text>
+  <text x="349" y="37" class="heading green">progress-footer</text>
+  <path d="M49 49V315 M399 49V315" stroke="#c4cedb" stroke-dasharray="4 5"/>
+  <text x="224" y="73" class="code blue">server/discover</text>
+  <path d="M49 82H398m-7-5 7 5-7 5" class="flow" stroke="#4178ba"/>
+  <text x="224" y="105" class="green">服务信息和能力</text>
+  <path d="M399 114H50m7-5-7 5 7 5" class="flow" stroke="#32806d"/>
+  <text x="224" y="141" class="code blue">tools/list</text>
+  <path d="M49 150H398m-7-5 7 5-7 5" class="flow" stroke="#4178ba"/>
+  <text x="224" y="173" class="green"><tspan class="code green">footer_entry</tspan> 的描述和 <tspan class="code green">_meta</tspan></text>
+  <path d="M399 182H50m7-5-7 5 7 5" class="flow" stroke="#32806d"/>
+  <rect x="21" y="194" width="308" height="53" rx="8" fill="#eaf1fc"/>
+  <text x="175" y="215" class="blue">从状态栏入口取出资源地址</text>
+  <text x="175" y="236" class="code blue">ui://progress-footer/footer</text>
+  <text x="224" y="270" class="code blue">resources/read</text>
+  <path d="M49 279H398m-7-5 7 5-7 5" class="flow" stroke="#4178ba"/>
+  <text x="224" y="302" class="code green">contents[0].text</text>
+  <path d="M399 311H50m7-5-7 5 7 5" class="flow" stroke="#32806d"/>
+  <rect x="21" y="322" width="308" height="33" rx="8" fill="#eaf6ef"/>
+  <text x="175" y="344" class="green">解析得到 <tspan class="code green">custom footer</tspan></text>
+</svg>

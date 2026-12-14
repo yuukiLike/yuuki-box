@@ -108,6 +108,7 @@ export const learningSteps = {
   'learning/rendering-performance': ['选「流式输出时打字」做一次观测。', '能把输入到呈现的延迟和等待模型首字分开记。', '1. 界面响应指标'],
   'learning/ui-stability': ['对比 65 ms 和 395 ms 的界面。', '能解释为什么只延后显示取消按钮。'],
   'mcp-projects': ['从本地案例里选第一个尚未完成的产物。', '知道该跑的命令，以及成功后要找到什么。', '按难度排序'],
+  'mcp-projects/pr-review': ['切换审查目标，再对照修复前后的运费。', '能解释谁发出 `resources/read`，为什么只有 100 元那一行变了。', '一次审查里的三种能力'],
   'mcp-projects/codex-cache-statusline': ['在页脚样例中找 `CH93.9%` 的分子和分母。', '用 `79,616 ÷ 84,756` 复算这次请求的命中率。', '先复算 CH'],
   'plan/first-mac-loop': ['从首轮清单找出输入、工具调用和回传。', '能分别圈出已构建项和还要运行验收的项。', '1. 首轮交付目标'],
   'research/zed-raycast-warp': ['为本地 Agent 选一个问题，例如如何保存一次执行。', '能指出可借鉴的产品机制与本项目仍待验证的假设。', '1. 结论与当前决策边界'],

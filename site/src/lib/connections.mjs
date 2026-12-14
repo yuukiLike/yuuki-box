@@ -5,6 +5,7 @@ export const connections = [
   ['ai-from-scaling/03-build-a-harness', 'ai-from-scaling/00-minimal-mcp', '工具执行', '把本地函数换成独立进程，调用方式会怎样变？'],
   ['ai-from-scaling/04-experiments', 'ai-communication/05-failure', '取消', '客户端停止等待后，执行端还会继续吗？'],
   ['ai-from-scaling/00-codex-mcp', 'ai-communication/04-mcp', '工具发现', '列出了保存工具，怎样确认它真的执行过？'],
+  ['mcp-projects/codex-cache-statusline', 'mcp-projects/pr-review', '资源地址', '从工具描述或提示词里拿到 URI 后，谁决定是否读取？'],
   ['mcp-projects/codex-cache-statusline', 'kv-cache/03-prefix-cache-and-yuuki', '缓存命中', '改动消息开头，为什么可能影响整段输入的命中率？'],
   ['ai-from-scaling/07-weatherkit-mcp', 'ai-communication/weather-mcp/01-user-journey', '远程授权', '天气服务搬到远端后，谁来核对用户身份？'],
   ['ai-communication/01-rpc', 'ai-from-scaling/00-minimal-mcp', '跨进程', '读一条笔记时，请求和文件读取分别发生在哪个进程？'],

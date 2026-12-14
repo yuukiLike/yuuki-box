@@ -1,0 +1,180 @@
+---
+import { amounts, reviewPrompt, reviewVersion, uri } from '../../../examples/mcp/minimal/pr-review/handlers.mjs';
+
+const goals = [
+  { focus: 'boundary', label: '找边界错误' },
+  { focus: 'tests', label: '设计回归测试' },
+].map(goal => ({ ...goal, result: reviewPrompt({ focus: goal.focus }) }));
+const versions = [false, true].map(fixed => {
+  const { readPullRequest, checkShipping } = reviewVersion(fixed);
+  const pr = readPullRequest(new URL(uri));
+  const [rule, source] = pr.contents[0].text.split('\n\n');
+  const results = amounts.map(amount => checkShipping({ amount }).structuredContent);
+  // 构建工具会重排函数字面量。只在源码视图里统一缩进，报文保留原文。
+  const lines = source.replace(/\{\s*/, '{\n  ').replace(/\s*}$/, '\n}');
+  return { fixed, pr, rule, source: lines.split(/(>=?)/), results };
+});
+const json = (value: unknown) => JSON.stringify(value, null, 2);
+---
+
+<div class="review">
+  <div class="step prompt">
+    <strong>Prompt</strong><b>选择审查目标</b><code>prompts/get</code>
+  </div>
+  <fieldset class="study-switch" aria-label="审查目标">
+    {goals.map(({ focus, label }, i) =>
+      <label><input type="radio" name="review-goal" value={focus} checked={i === 0} />{label}</label>
+    )}
+  </fieldset>
+  <div class="message" aria-live="polite">
+    {goals.map(({ focus, result }) => <div data-goal={focus}>{result.messages[0].content.text}</div>)}
+  </div>
+  <div class="link"><code>resource_link</code><span aria-hidden="true">→</span><code>{uri}</code></div>
+
+  <details class="read" open>
+    <summary class="step resource">
+      <strong>Resource</strong><b>读取 PR #42</b><code>resources/read</code>
+    </summary>
+    <div class="rule">{versions[0].rule}</div>
+    <fieldset class="study-switch" aria-label="待审代码版本">
+      {versions.map(({ fixed }) =>
+        <label><input type="radio" name="review-version" value={fixed ? 'fixed' : 'original'} checked={!fixed} />
+          {fixed ? '修复后' : '原代码'} <code>{fixed ? '>=' : '>'}</code>
+        </label>
+      )}
+    </fieldset>
+    {versions.map(({ fixed, source }) =>
+      <div class="source" data-fixed={fixed.toString()}>
+        <code>{source[0]}<mark>{source[1]}</mark>{source[2]}</code>
+      </div>
+    )}
+
+    <div class="step tool">
+      <strong>Tool</strong><b>验证运费</b><code>tools/call</code>
+    </div>
+    <div aria-live="polite">
+      {versions.map(({ fixed, results }) =>
+        <table data-fixed={fixed.toString()} aria-label={fixed ? '修复后的运费' : '原代码的运费'}>
+          <thead><tr><th>订单</th><th>预期运费</th><th>实际运费</th><th>结果</th></tr></thead>
+          <tbody>
+            {results.map(({ amount, expected, actual, passed }) =>
+              <tr class:list={{ failed: !passed }}>
+                <th scope="row">{amount} 元</th><td>{expected} 元</td><td>{actual} 元</td>
+                <td>{passed ? '通过' : '未通过'}</td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      )}
+    </div>
+
+    <details class="packets">
+      <summary>对照请求参数与返回字段</summary>
+      <fieldset class="study-switch" aria-label="报文类型">
+        <label><input type="radio" name="review-packet" checked />Prompt</label>
+        <div class="study-view">
+          {goals.map(({ focus, result }) => <div data-goal={focus}>
+            <small>Host → Server · prompts/get</small>
+            <pre>{json({ name: 'review_pr', arguments: { focus } })}</pre>
+            <small>Server → Host · result</small>
+            <pre>{json(result)}</pre>
+          </div>)}
+        </div>
+        <label><input type="radio" name="review-packet" />Resource</label>
+        <div class="study-view">
+          <small>Host → Server · resources/read</small>
+          <pre>{json({ uri })}</pre>
+          <small>Server → Host · result</small>
+          {versions.map(({ fixed, pr }) => <pre data-fixed={fixed.toString()}>{json(pr)}</pre>)}
+        </div>
+        <label><input type="radio" name="review-packet" />Tool</label>
+        <div class="study-view">
+          <fieldset class="study-switch" aria-label="订单金额">
+            {amounts.map((amount, i) => <>
+              <label><input type="radio" name="review-amount" checked={amount === 100} />{amount} 元</label>
+              <div class="study-view">
+                <small>Host → Server · tools/call</small>
+                <pre>{json({ name: 'check_shipping', arguments: { amount } })}</pre>
+                <small>Server → Host · result.structuredContent</small>
+                {versions.map(({ fixed, results }) =>
+                  <pre data-fixed={fixed.toString()}>{json(results[i])}</pre>
+                )}
+              </div>
+            </>)}
+          </fieldset>
+        </div>
+      </fieldset>
+    </details>
+  </details>
+  <div class="paused">此时 Host 只有指令和链接。展开「读取 PR #42」查看需求、源码和测试结果。</div>
+</div>
+
+<style>
+  .review { font-size: .875rem; line-height: 1.65; overflow-wrap: anywhere; }
+  .step { display: flex; align-items: center; gap: .55rem; margin-bottom: .5rem; }
+  .prompt { --tone: color-mix(in srgb, var(--topic-pink) 55%, var(--topic-sky)); }
+  .resource { --tone: var(--topic-emerald); }
+  .tool { --tone: var(--topic-sky); }
+  strong {
+    font-size: .78rem; text-align: center; min-width: 5rem; padding: .12rem .45rem;
+    color: var(--tone); background: color-mix(in srgb, var(--tone) 11%, transparent); border-radius: .4rem;
+  }
+  .step code { color: var(--tone); margin-left: auto; }
+  code, pre { font: .8rem/1.65 var(--sl-font-mono); }
+  .message { display: grid; margin-top: .5rem; }
+  .message > div { grid-area: 1 / 1; }
+  .review:has([value="boundary"]:checked) [data-goal="tests"],
+  .review:has([value="tests"]:checked) [data-goal="boundary"] { visibility: hidden; }
+  .review:has([value="boundary"]:checked) .packets [data-goal="tests"],
+  .review:has([value="tests"]:checked) .packets [data-goal="boundary"],
+  .review:has([value="original"]:checked) [data-fixed="true"],
+  .review:has([value="fixed"]:checked) [data-fixed="false"] { display: none; }
+  .link { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin-top: .35rem; color: var(--yuuki-muted); }
+  .link code:last-child { color: var(--topic-emerald); }
+  .read, .tool { margin-top: .85rem; padding-top: .85rem; border-top: 1px solid var(--yuuki-border); }
+  summary { cursor: pointer; }
+  summary:focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: .2rem; }
+  .read > summary::-webkit-details-marker { display: none; }
+  .resource b::after { content: ''; display: inline-block; width: .42rem; height: .42rem; margin: 0 .2rem .12rem .6rem;
+    border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); }
+  .read[open] .resource b::after { transform: translateY(-.12rem) rotate(45deg); }
+  .read[open] + .paused { display: none; }
+  .paused { color: var(--yuuki-muted); font-size: .83rem; }
+  .rule { margin-bottom: .4rem; }
+  .source, pre {
+    margin: .5rem 0; padding: .5rem .75rem; background: var(--sl-color-bg); border-radius: .45rem;
+    white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+  .source mark {
+    padding-inline: .1rem; font-weight: 700; color: var(--topic-orange);
+    background: color-mix(in srgb, currentColor 12%, transparent); border-radius: .2rem;
+  }
+  [data-fixed="true"] mark { color: var(--topic-emerald); }
+  table { width: 100%; border-spacing: 0; table-layout: fixed; font-variant-numeric: tabular-nums; }
+  th, td { font-weight: 400; padding: .3rem .55rem; text-align: left; }
+  thead th { color: var(--yuuki-muted); font-size: .8rem; }
+  tbody :is(th, td) { border-top: 1px solid var(--yuuki-border); }
+  tr > :last-child { text-align: right; }
+  td:last-child { color: var(--topic-emerald); }
+  .failed { background: color-mix(in srgb, var(--topic-orange) 9%, transparent); }
+  .failed td:last-child { color: var(--topic-orange); font-weight: 600; }
+  .packets { font-size: .83rem; color: var(--yuuki-muted); margin-top: .55rem; }
+  .packets summary { color: var(--sl-color-text-accent); }
+  .packets > fieldset { margin-top: .6rem; }
+  pre { color: var(--sl-color-white); }
+  small { display: block; font-size: .76rem; margin-top: .5rem; }
+  @container (max-width: 24rem) {
+    .step { flex-wrap: wrap; gap: .15rem .5rem; }
+    .step code { font-size: .72rem; }
+    .link { gap: .25rem; }
+    .source, pre { padding-inline: .5rem; }
+    .source code, .link code, pre { font-size: .74rem; }
+    th, td { font-size: .8rem; padding: .35rem .12rem; }
+    thead th { font-size: .74rem; }
+    .packets label { padding-inline: .4rem; }
+  }
+  @container (max-width: 19rem) {
+    .step code { width: 100%; margin: 0; }
+    .source code { font-size: .69rem; }
+  }
+</style>

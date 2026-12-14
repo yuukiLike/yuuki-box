@@ -1,7 +1,7 @@
 ---
 prev:
-  link: /ai-from-scaling/06-github-lab-mcp/
-  label: GitHub MCP
+  link: /mcp-projects/pr-review/
+  label: PR 审查与三种能力
 ---
 
 # 天气 MCP：从 Codex 里的连接按钮，到 Apple WeatherKit

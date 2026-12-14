@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="672" height="574" viewBox="0 0 672 574" role="img" aria-labelledby="title desc">
+  <title id="title">PR #42 里，谁决定读取与执行？</title>
+  <desc id="desc">用户选择审查目标。Host 通过 Client 请求提示词，拿到资源链接后主动读取需求和代码。模型根据上下文提出边界测试，Host 检查权限后调用工具。模型根据实测结果报告满 100 元时多收 8 元运费。</desc>
+  <style>
+    text { text-anchor: middle; font: 17px -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif; fill: #273951; }
+    .heading { font-size: 18px; font-weight: 650; }
+    .method { font: 600 17px ui-monospace, Menlo, Consolas, monospace; }
+    .prompt { fill: #6549a0; }
+    .resource { fill: #176655; }
+    .tool { fill: #245d9d; }
+    .flow { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+
+  <rect x=".5" y=".5" width="671" height="573" rx="16" fill="#fff" stroke="#d7e0ec"/>
+  <rect x="16" y="16" width="144" height="40" rx="9" fill="#f0f3f7"/>
+  <rect x="240" y="16" width="170" height="40" rx="9" fill="#eaf1fc"/>
+  <rect x="492" y="16" width="164" height="40" rx="9" fill="#eaf6ef"/>
+  <text x="88" y="42" class="heading">模型</text>
+  <text x="325" y="42" class="heading tool">Host 与 Client</text>
+  <text x="574" y="42" class="heading resource">MCP Server</text>
+  <path d="M88 56V513 M325 56V513 M574 56V513" stroke="#c4cedb" stroke-width="1.5" stroke-dasharray="4 5"/>
+  <rect x="198" y="69" width="254" height="34" rx="8" fill="#f0f5fc"/>
+  <text x="325" y="92">用户选择「找边界错误」</text>
+
+  <text x="450" y="130" class="method prompt">prompts/get</text>
+  <path d="M325 140H573m-8-5 8 5-8 5" class="flow" stroke="#8260be"/>
+  <text x="450" y="168" class="prompt">审查指令和资源链接</text>
+  <path d="M574 178H326m8-5-8 5 8 5" class="flow" stroke="#8260be"/>
+  <rect x="215" y="191" width="220" height="32" rx="8" fill="#eaf6ef"/>
+  <text x="325" y="213" class="resource">Host 决定读取 PR #42</text>
+
+  <text x="450" y="249" class="method resource">resources/read</text>
+  <path d="M325 259H573m-8-5 8 5-8 5" class="flow" stroke="#32806d"/>
+  <text x="450" y="287" class="resource">需求和源码</text>
+  <path d="M574 297H326m8-5-8 5 8 5" class="flow" stroke="#32806d"/>
+  <text x="206" y="315">提交指令、需求和代码</text>
+  <path d="M325 325H89m8-5-8 5 8 5" class="flow" stroke="#677993"/>
+  <text x="206" y="354">建议验证 99、100、101 元</text>
+  <path d="M88 364H324m-8-5 8 5-8 5" class="flow" stroke="#677993"/>
+  <rect x="215" y="377" width="220" height="32" rx="8" fill="#eaf1fc"/>
+  <text x="325" y="399" class="tool">Host 检查权限后放行</text>
+
+  <text x="450" y="436" class="method tool">tools/call × 3</text>
+  <path d="M325 446H573m-8-5 8 5-8 5" class="flow" stroke="#4178ba"/>
+  <text x="450" y="474" class="tool">预期运费和实际运费</text>
+  <path d="M574 484H326m8-5-8 5 8 5" class="flow" stroke="#4178ba"/>
+  <text x="206" y="501">交给模型汇总</text>
+  <path d="M325 511H89m8-5-8 5 8 5" class="flow" stroke="#677993"/>
+  <rect x="16" y="522" width="640" height="36" rx="8" fill="#fff3ea"/>
+  <text x="336" y="546" class="heading" style="fill:#8c4324">审查意见  ·  正好 100 元时多收 8 元，建议把 &gt; 改为 &gt;=</text>
+</svg>

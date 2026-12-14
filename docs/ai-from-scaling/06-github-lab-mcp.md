@@ -1,9 +1,3 @@
----
-next:
-  link: /ai-communication/weather-mcp/
-  label: 远程天气 MCP 与授权
----
-
 # GitHub MCP：证明一次修复有效
 
 先用同一条断言检查 `developit/mitt` 的三个版本。它要验证 `off(type)` 会清除该事件的全部监听器，再沿报告找出旧版失败和修改后的通过记录。

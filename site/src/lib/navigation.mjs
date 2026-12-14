@@ -61,6 +61,7 @@ export const navigation = [
       lesson(page('ai-from-scaling/07-weatherkit-mcp', 'Apple 天气 MCP：从查询天气到安排出门', ['WeatherKit', 'MCP'], '4 · 本地天气 MCP'), '本地天气', '让工具查询外部服务', 'weather'),
       page('ai-from-scaling/05-blender-mcp', 'Blender MCP：让参数变成模型', ['Blender', '3D 建模'], '5 · Blender MCP'),
       page('ai-from-scaling/06-github-lab-mcp', 'GitHub MCP：证明一次修复有效', ['GitHub', '修复验证'], '6 · GitHub MCP'),
+      page('mcp-projects/pr-review', '用 MCP 的三种能力审查 PR', ['Prompt', 'Resource', 'Tool', 'resource_link'], '7 · PR 审查与三种能力'),
     ],
   },
   {
