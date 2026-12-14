@@ -11,6 +11,7 @@ export const connections = [
   ['ai-communication/02-json-rpc', 'ai-from-scaling/03-build-a-harness', '调用编号', '多个结果乱序返回时，怎样找到对应的调用？'],
   ['ai-communication/03-sse', 'learning/rendering-performance', '流式渲染', '事件已经到达，为什么界面还可能卡住？'],
   ['ai-communication/04-mcp', 'agent-engineering/02-mcp-policy', '调用权限', '发现一个工具后，谁决定是否允许执行？'],
+  ['ai-communication/04-mcp', 'learning/ui-stability', '界面反馈', '等待工具返回时，怎样让按钮和上次的报文保持原位？'],
   ['ai-communication/05-failure', 'agent-engineering/05-harness-vertical-slice', '运行恢复', '重启后，怎样处理没有收到结果的写入请求？'],
   ['ai-communication/05-failure', 'agent-engineering/08-a2a-runtime', '任务委托', '委托另一个 Agent 审查代码，连接断开后还要再派一次吗？'],
   ['ai-communication/03-sse-http', 'agent-engineering/07-scenario-regression', '断线重连', '重连后怎样验证没有重复消费同一事件？'],

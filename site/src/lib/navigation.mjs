@@ -262,7 +262,7 @@ export const navigation = [
     label: '前端性能',
     color: 'sky',
     description: '比较查找与缓存的成本，用 Wasm 和 Worker 组织浏览器计算，再测量流式文本的解析、更新与输入响应。',
-    tags: [topic('Map 与缓存', 'frontend-foundations'), topic('Wasm / Worker', 'wasm'), topic('浏览器 AI', 'wasm/browser-ai'), topic('流式渲染', 'learning/rendering-performance'), topic('性能场景', 'learning/harness-scenario-lab')],
+    tags: [topic('Map 与缓存', 'frontend-foundations'), topic('Wasm / Worker', 'wasm'), topic('浏览器 AI', 'wasm/browser-ai'), topic('流式渲染', 'learning/rendering-performance'), topic('界面抖动', 'learning/ui-stability'), topic('性能场景', 'learning/harness-scenario-lab')],
     items: [
       page('learning/ai-frontend-intersections', '联读指南：前端与 AI 实验', ['跨专题导读']),
       {
@@ -286,10 +286,11 @@ export const navigation = [
         ],
       },
       {
-        label: '界面响应：流式文本、更新范围与性能测量',
+        label: '界面响应：流式渲染、布局稳定与性能测量',
         tags: ['流式渲染', '性能测量'],
         items: [
           page('learning/rendering-performance', '渲染性能：解析、更新、滚动与输入延迟', ['渲染', '性能测量']),
+          page('learning/ui-stability', 'LabX 界面抖动与手机适配', ['界面抖动', '移动端', '交互实验'], '请求抖动与手机布局'),
           page('learning/harness-scenario-lab', '性能场景：Swift、GPUI、React、WebView 与 Electron', ['五条技术路线', '场景对照']),
         ],
       },

@@ -43,6 +43,8 @@ GPUI 当前是 dev/debug。公平比较需统一 Release、负载和呈现能力
 
 输入延迟、帧间隔、布局稳定和预加载分别测。平均 FPS 无法解释打开面板时的一次停顿；Apple 区分交互延迟与运动 hitch。[界面响应模型](https://developer.apple.com/documentation/xcode/understanding-user-interface-responsiveness/)
 
+按钮变窄、报文闪空或手机键盘挡住菜单时，先看 [LabX 的布局对照](ui-stability.md)。
+
 - 唤起：快捷键到可见、可输入。
 - 操作：输入、选择、滚动、取消的反馈。
 - 吞吐：日志与文本处理能否跟上。

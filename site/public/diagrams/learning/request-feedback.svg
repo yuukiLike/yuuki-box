@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 236" role="img" aria-labelledby="title desc">
+  <title id="title">同一条时间轴上的请求和等待提示</title>
+  <desc id="desc">两次请求都在零毫秒发出并防重。快请求在八十毫秒返回，取消等待计时器。慢请求到两百毫秒才显示取消按钮，到九百毫秒返回。</desc>
+  <style>
+    .paper { fill: #f9fbff; stroke: #dce3ee }
+    .ink { fill: #35475d }
+    .request { fill: #365fba }
+    .feedback { fill: #12745b }
+    .rule { stroke: #becada }
+    .threshold { stroke: #aa6526 }
+    .timer { fill: #914d16 }
+    @media (prefers-color-scheme:dark) {
+      .paper { fill: #202638; stroke: #414b65 }
+      .ink { fill: #e0e5f2 }
+      .request { fill: #acc6ff }
+      .feedback { fill: #98dac6 }
+      .rule { stroke: #536281 }
+      .threshold { stroke: #f0ba9f }
+      .timer { fill: #f0ba9f }
+    }
+  </style>
+  <rect class="paper" x=".5" y=".5" width="479" height="235" rx="12"/>
+  <g class="ink" font-family="-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif" font-size="18">
+    <g font-weight="600">
+      <text x="18" y="65">快请求</text>
+      <text x="18" y="157">慢请求</text>
+    </g>
+    <path class="rule" fill="none" d="M92 37v174m360-174v174M18 118h434"/>
+    <path class="threshold" stroke-width="1.5" stroke-dasharray="4 4" d="M172 37v174"/>
+    <g text-anchor="middle">
+      <text x="92" y="27">发送</text>
+      <text class="timer" x="172" y="27">200 ms</text>
+    </g>
+    <text x="452" y="27" text-anchor="end">900 ms</text>
+    <g class="request">
+      <rect x="92" y="52" width="32" height="14" rx="4"/>
+      <circle cx="124" cy="59" r="4"/>
+      <text x="188" y="65">80 ms 返回，恢复发送</text>
+      <rect x="92" y="144" width="360" height="14" rx="4"/>
+    </g>
+    <path class="rule" d="M131 59h47" stroke-width="1.5"/>
+    <text x="188" y="95">无需显示取消按钮</text>
+    <text x="452" y="138" text-anchor="end">请求期间拦截重复发送</text>
+    <g class="feedback">
+      <rect x="172" y="171" width="280" height="14" rx="4"/>
+      <text x="312" y="212" text-anchor="middle">显示取消按钮和等待提示</text>
+    </g>
+  </g>
+</svg>

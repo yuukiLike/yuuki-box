@@ -106,6 +106,7 @@ export const learningSteps = {
   'learning/apple-reading-sync': ['沿图中的 `40% → 70%` 核对两台设备。', '同账号同文章取最高进度，匿名进度留在本地。', '使用者视角 · 如何跨设备同步'],
   'learning/harness-scenario-lab': ['选 W2 或 G2，在同负载切换两条路径。', '最终输出一致，历史解析次数有前后对照。', '实验步骤'],
   'learning/rendering-performance': ['选「流式输出时打字」做一次观测。', '能把输入到呈现的延迟和等待模型首字分开记。', '1. 界面响应指标'],
+  'learning/ui-stability': ['对比 65 ms 和 395 ms 的界面。', '能解释为什么只延后显示取消按钮。'],
   'mcp-projects': ['从本地案例里选第一个尚未完成的产物。', '知道该跑的命令，以及成功后要找到什么。', '按难度排序'],
   'mcp-projects/codex-cache-statusline': ['在页脚样例中找 `CH93.9%` 的分子和分母。', '用 `79,616 ÷ 84,756` 复算这次请求的命中率。', '先复算 CH'],
   'plan/first-mac-loop': ['从首轮清单找出输入、工具调用和回传。', '能分别圈出已构建项和还要运行验收的项。', '1. 首轮交付目标'],

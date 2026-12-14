@@ -39,7 +39,7 @@
 
 ### 前端性能
 
-按问题选[缓存](frontend-foundations/README.md)、[Wasm／Worker](wasm/README.md)、[渲染](learning/rendering-performance.md)，用[十五场景](learning/harness-scenario-lab.md)追更新与响应。
+按问题选[缓存](frontend-foundations/README.md)、[Wasm／Worker](wasm/README.md)、[渲染](learning/rendering-performance.md)。用 [LabX 修复前后对照](learning/ui-stability.md)排查请求抖动、长报文和手机键盘遮挡，用[十五场景](learning/harness-scenario-lab.md)追更新与响应。
 
 [Map](../site/src/pages/labs/lookup.astro)、[Wasm](../site/src/pages/labs/wasm-bridge.astro)实验随课；跨模型与通信的联系看[联读指南](learning/ai-frontend-intersections.md)。
 

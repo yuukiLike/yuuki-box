@@ -14,6 +14,7 @@
 | 前端性能 | 浏览器计算 | 调一次 Wasm，再把固定计算安排到 Worker | [Wasm](../wasm/README.md)、[Wasm 实验](../../site/src/pages/labs/wasm-bridge.astro)、[已有 Worker](../../examples/react-webview/src/lab-worker.js) |
 | 应用通信 | 请求与响应 | 请另一个程序读笔记，追踪结果怎样回来 | [RPC、SSE 与 Agent 小课](../ai-communication/README.md) |
 | 前端性能 | 界面响应 | 用相同文本和负载切换更新方式，观察解析、输入与滚动 | [渲染与流式输出](rendering-performance.md)、[十五个场景](harness-scenario-lab.md) |
+| 前端性能 | 布局稳定 | 发送同一条请求，切换手机宽度和键盘状态 | [LabX 请求抖动与手机布局](ui-stability.md) |
 | 模型推理 | KV Cache | 修改中间输入，再把上下文长度翻倍，观察复用与容量 | [KV 专题](../kv-cache/README.md)、[KV 内存计算器](../../site/src/pages/labs/kv-memory.astro) |
 
 </div>
