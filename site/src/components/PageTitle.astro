@@ -1,13 +1,11 @@
 ---
 import DefaultPageTitle from '@astrojs/starlight/components/PageTitle.astro';
 import LearningGuide from './LearningGuide.astro';
-import CourseTrail from './CourseTrail.astro';
 import { pageMetadata } from '../lib/navigation.mjs';
 
 const description = pageMetadata(Astro.url.pathname)?.description;
 ---
 
-<CourseTrail />
 <DefaultPageTitle />
 {description && <p class="page-description">{description}</p>}
 <LearningGuide />

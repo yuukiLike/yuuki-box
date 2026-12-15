@@ -4,8 +4,8 @@ Astro 与 Starlight 从 `docs/` 读取正文。[模型与 Agent](../docs/ai-from
 
 ## 维护学习路线
 
-- 在 [navigation.mjs](src/lib/navigation.mjs) 中按前置知识排列专题。带 `course` 的专题以首项为入口，`lesson()` 标出路线节点。若首项也是节点，直接进入第一课。首页、课内路线和侧栏共享顺序。选读分组使用 `separate: true` 独立翻页。
-- 在 [learning-guide.mjs](src/lib/learning-guide.mjs) 写一个操作和可观察的验收条件。在 [connections.mjs](src/lib/connections.mjs) 用一个问题关联两课，两端都会显示入口。
+- 在 [navigation.mjs](src/lib/navigation.mjs) 中按前置知识排列专题。带 `course` 的专题以首项为入口，`lesson()` 标出路线节点。若首项也是节点，直接进入第一课。首页路线图与侧栏共享顺序。选读分组使用 `separate: true` 独立翻页。
+- 在 [learning-guide.mjs](src/lib/learning-guide.mjs) 写一个操作和可观察的验收条件。
 - 缓存工具与页脚共用[服务的计算函数](../examples/mcp/codex-cache-statusline/src/cache.ts)，前缀对照表复用[累计和实验](../docs/kv-cache/labs/prefix-cache.mjs)。网页使用示例数据，不读取本机对话。
 - [lesson-data.mjs](src/lib/lesson-data.mjs) 在构建时运行字符模型和固定脚本。复核图表用 `pnpm --dir site test`，不调用付费模型。
 
@@ -160,7 +160,7 @@ pnpm --dir site exec wrangler pages dev dist
 - 导图等静态资源放在 `public/`；Markdown 使用指向 `site/public/` 的仓库相对路径，站点会将图片与原图链接一起转换为公开资源路径。
 - `src/lib/navigation.mjs` 统一维护阅读顺序、标题、专题描述与快捷链接。`astro.config.ts` 将其接入 Starlight，并监听导航文件触发配置重载。浏览器实验在 `src/pages/labs`，小型交互组件在 `src/components`。
 - 导航按前置递进。Agent 先工具循环与单文件 Skill；通信先基础协议，重连与源码后置；语音先合成播放。Issue 自动化以 `docs/issue-garden/README.md` 为唯一主文，配置与并行实验放在收起的选读分组。模型、KV Cache、Harness、通信与性能各自组织，交互实验归入对应专题。
-- 首页路线图和文末的关联问题提供跨专题入口。调整分组时保留已有 Markdown 文件和路由，同步更新前置要求、选读说明与下一步建议。
+- 调整分组时保留已有 Markdown 文件和路由，同步更新前置要求、选读说明与下一步建议。
 - `README.md` 对应 `/guide/`，子目录的 `README.md` 对应该目录；其他 Markdown 文件名保留在路由中。
 
 浏览器实验只运行本地数据、容量公式和微型 Wasm 模块，不下载 AI 模型。历史文档保留原来的验证范围。
@@ -169,7 +169,7 @@ pnpm --dir site exec wrangler pages dev dist
 
 首页保留完整目录；只有首页显示“继续阅读”图标，且仅在存在未完成任务时出现。文章不再重复提示回到上一任务。
 
-文档与交互实验的「当前任务」默认展开。点击「先做」旁的操作会跳到对应实验或正文小节。最近阅读的任务与章节位置保存在本地，供首页继续阅读。
+文档与交互实验的「当前任务」默认展开，展示「先做」与「验收」。最近阅读的任务与章节位置保存在本地，供首页继续阅读。
 
 正文每篇只选少量短语强调：`<mark class="key">` 标动作与结论，`<mark class="caution">` 标限制与易错点。两类使用颜色和浅底色，适配深浅主题；下划线只用于可点击链接，代码块与整段文字不染色。
 
@@ -179,7 +179,7 @@ pnpm --dir site exec wrangler pages dev dist
 
 阅读页自动记录正文的浏览进度。文末、首页章节和侧栏显示「阅读过」及百分比，浏览到正文末尾后显示「阅读完毕」。百分比按正文到达的最远位置计算，回看前文不会倒退。跳转到末尾也会记为阅读完毕，折叠内容以当前展开状态计算。状态按文档地址保存在当前浏览器，刷新、页面跳转后保留，同一站点的标签页也会同步。配置并登录 Apple 账号后可跨设备同步，配置步骤见上文。浏览器无法保存时会提示，本页仍可记录。
 
-默认开启「专注阅读」。首页各专题展示简述和首篇入口，展开后可查看完整章节列表和主题快捷链接。阅读页可从顶栏打开「本页目录」。宽屏退出专注阅读后，目录显示在正文右侧，并用浅底标记当前小节。专注阅读设置保存在当前浏览器中。
+默认开启「专注阅读」。首页各专题展示简述和首篇入口，展开后可查看完整章节列表。阅读页可从顶栏打开「本页目录」。宽屏退出专注阅读后，目录显示在正文右侧，并用浅底标记当前小节。专注阅读设置保存在当前浏览器中。
 
 用顶栏的「皮肤」预览并选择原版、浅色、暖色或深色。默认使用原版的白底、蓝色链接和多色描边标签。选择保存在当前浏览器中。
 

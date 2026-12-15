@@ -1,11 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { courses, courseFor, pageMetadata, navigation } from '../src/lib/navigation.mjs';
-import { connections, connectionsFor } from '../src/lib/connections.mjs';
 import { learningStep } from '../src/lib/learning-guide.mjs';
 import { toolTrace, trainCharacterModel } from '../src/lib/lesson-data.mjs';
 
-test('map steps follow the sidebar and all have a task and a related lesson', () => {
+test('map steps follow the sidebar and all have a task', () => {
   const paths = courses.map(({ steps }) => steps.map(({ slug }) => slug));
   assert.deepEqual(paths[0], [
     'ai-from-scaling/01-understand-models', 'ai-from-scaling/02-train-a-model',
@@ -22,22 +21,9 @@ test('map steps follow the sidebar and all have a task and a related lesson', ()
       course.steps.map((step) => step.slug));
     for (const { slug, href } of course.steps) {
       assert.equal(courseFor(slug), course);
-      assert.ok(learningStep(slug) && connectionsFor(slug).length, slug);
+      assert.ok(learningStep(slug), slug);
       assert.equal(pageMetadata(href).track, pageMetadata(course.overview).track);
     }
-  }
-});
-
-test('connections have two distinct, navigable endpoints and include reverse links', () => {
-  const pairs = new Set();
-  for (const [from, to, , question] of connections) {
-    const [target] = to.split('#');
-    const key = [from, target].sort().join('|');
-    assert.ok(from !== target && !pairs.has(key), key);
-    pairs.add(key);
-    assert.ok(pageMetadata(from) && pageMetadata(to), key);
-    assert.ok(connectionsFor(from).some(link => link.target === target && link.question === question));
-    assert.ok(connectionsFor(target).some(link => link.target === from && link.question === question));
   }
 });
 

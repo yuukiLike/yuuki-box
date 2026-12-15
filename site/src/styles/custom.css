@@ -115,47 +115,6 @@
   --topic-orange: #b93808;
 }
 
-.topic-tags[data-topic='sky'] { --tag-color: var(--topic-sky); --tag-tint: #38bdf8; }
-.topic-tags[data-topic='emerald'] { --tag-color: var(--topic-emerald); --tag-tint: #10b981; }
-.topic-tags[data-topic='pink'] { --tag-color: var(--topic-pink); --tag-tint: #f472b6; }
-.topic-tags[data-topic='gold'] { --tag-color: var(--topic-gold); --tag-tint: #facc15; }
-.topic-tags[data-topic='orange'] { --tag-color: var(--topic-orange); --tag-tint: #fb923c; }
-.topic-tags {
-  --tag-color: var(--sl-color-text-accent);
-  --tag-tint: var(--tag-color);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .3rem .4rem;
-}
-.topic-tags .topic-tag {
-  max-width: 100%;
-  padding: .15rem .55rem;
-  border-radius: .35rem;
-  color: var(--tag-color);
-  background: color-mix(in srgb, var(--tag-color) 9%, var(--sl-color-bg));
-  font-size: .75rem;
-  line-height: 1.5;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
-.topic-tags a.topic-tag:is(:hover, :focus-visible) {
-  background: color-mix(in srgb, var(--tag-color) 15%, var(--sl-color-bg));
-  text-decoration: underline;
-}
-:root[data-reading-skin='classic'] .topic-tag {
-  padding: .1rem .55rem;
-  border: 1px solid color-mix(in srgb, var(--tag-tint) 35%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--tag-tint) 14%, var(--sl-color-bg));
-  font: 500 .6875rem/1.6 var(--sl-font);
-  letter-spacing: .01em;
-}
-:root[data-reading-skin='classic'] a.topic-tag:is(:hover, :focus-visible) {
-  border-color: color-mix(in srgb, var(--tag-tint) 65%, transparent);
-  background: color-mix(in srgb, var(--tag-tint) 22%, var(--sl-color-bg));
-}
-
 html { scrollbar-gutter: stable; scroll-behavior: auto; }
 body { -webkit-font-smoothing: antialiased; }
 a { text-underline-offset: .2em; }
@@ -553,9 +512,6 @@ footer .meta:empty { display: none; }
   color: var(--sl-color-gray-2);
   font-size: .875rem;
   line-height: 1.7;
-}
-.directory-home .directory-chapters > .topic-tags {
-  margin: .65rem .35rem .1rem;
 }
 .directory-home .directory-link {
   display: flex;

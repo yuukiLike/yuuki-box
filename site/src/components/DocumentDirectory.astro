@@ -1,6 +1,5 @@
 ---
 import type { StarlightRouteData } from '@astrojs/starlight/route-data';
-import TopicTags from './TopicTags.astro';
 import { navigationMetadata } from '../lib/navigation.mjs';
 
 interface Props {
@@ -53,7 +52,6 @@ function firstLink(items: StarlightRouteData['sidebar']): Extract<StarlightRoute
                 <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m5 3 5 5-5 5" /></svg>
               </summary>
               <Astro.self entries={entry.entries} depth={depth + 1} prefix={`${prefix}-${index + 1}`} />
-              <TopicTags tags={metadata?.tags ?? []} color={metadata?.color} />
             </details>
           ) : <Astro.self entries={entry.entries} depth={depth + 1} prefix={`${prefix}-${index + 1}`} />}
         </>

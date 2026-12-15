@@ -15,9 +15,7 @@ function isCurrent(item: StarlightRouteData['sidebar'][number]): boolean {
   return item.type === 'link' ? item.isCurrent : item.entries.some(isCurrent);
 }
 
-const sections = sidebar.filter((item) => item.type === 'group');
-const sectionIndex = sections.findIndex(isCurrent);
-const section = sections[sectionIndex];
+const section = sidebar.find((item) => item.type === 'group' && isCurrent(item));
 ---
 
 <div class:list={['content-tools', { 'with-page-menu': Boolean(toc) }]}>
@@ -34,9 +32,7 @@ const section = sections[sectionIndex];
     </a>
   </div>
   <div class="content-path">
-    {section &&
-      <a class="current-section" href={`${siteTitleHref}#directory-${sectionIndex + 1}`} title={section.label}>{section.label}</a>
-    }
+    {section && <span class="current-section" title={section.label}>{section.label}</span>}
   </div>
   <div class="content-actions">
     <div class="content-search"><Search /></div>
@@ -113,10 +109,9 @@ const section = sections[sectionIndex];
     font-size: .8rem;
     line-height: 1.4;
   }
-  .content-path a { color: var(--sl-color-gray-2); text-decoration: none; }
-  .content-path a:hover { color: var(--sl-color-accent); }
   .current-section {
     min-width: 0;
+    color: var(--sl-color-gray-2);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;

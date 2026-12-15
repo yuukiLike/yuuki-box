@@ -31,8 +31,8 @@ const experiments: Record<string, typeof CacheStats> = {
 const Experiment = experiments[id];
 const experiment = prediction || training || Experiment;
 const instructions = step && [
-  { label: '先做', text: step.first, href: experiment ? '#experiment' : '#learning-step-start' },
-  { label: '验收', text: step.stop, href: null },
+  { label: '先做', text: step.first },
+  { label: '验收', text: step.stop },
 ];
 ---
 
@@ -47,13 +47,10 @@ const instructions = step && [
   data-lesson-id={id} data-lesson-label={label}>
   <summary>当前任务</summary>
   <dl>
-    {instructions.map(({ label, text, href }) => {
-      const Value = href ? 'a' : 'span';
-      return <div>
-        <dt>{label}</dt>
-        <dd><Value href={href ?? undefined}>{text.split(/(`[^`]+`)/).map((part, index) => index % 2 ? <code>{part.slice(1, -1)}</code> : part)}</Value></dd>
-      </div>;
-    })}
+    {instructions.map(({ label, text }) => <div>
+      <dt>{label}</dt>
+      <dd>{text.split(/(`[^`]+`)/).map((part, index) => index % 2 ? <code>{part.slice(1, -1)}</code> : part)}</dd>
+    </div>)}
   </dl>
   {experiment && <div id="experiment">
     {Experiment && <Experiment />}
@@ -122,7 +119,6 @@ const instructions = step && [
   }
   .learning-guide dl > div { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .5rem; }
   .learning-guide dt { color: var(--sl-color-gray-3); white-space: nowrap; }
-  .learning-guide dd a { color: var(--sl-color-text-accent); text-underline-offset: .15em; }
   .learning-guide dd { margin: 0; overflow-wrap: anywhere; }
   .learning-guide code { font-size: .9em; }
   #experiment { container-type: inline-size; border-top: 1px solid var(--yuuki-border); margin-block: .7rem .25rem; padding-top: .7rem; }
