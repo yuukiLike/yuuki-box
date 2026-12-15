@@ -48,16 +48,15 @@ export const navigation = [
   },
   {
     label: 'MCP 工具',
-    link: '/mcp-projects/',
     color: 'sky',
     course: { title: 'MCP 工具', question: '从一次缓存计算到自动更新的页脚' },
-    description: '用同一个 cache-stats 服务调用工具、读取资源。',
+    description: '计算缓存命中率，再接入 Codex 页脚。',
     tags: [topic('缓存命中率', 'mcp-projects'), topic('Codex 状态栏', 'mcp-projects/codex-cache-statusline'), topic('对照报文', 'ai-communication/04-mcp')],
     items: [
       lesson(page('mcp-projects', '用 MCP 计算缓存命中率', ['MCP', 'Tool'], '1 · 调用缓存工具'), '调用缓存工具', '传入两项用量，得到比例', 'tools'),
       lesson(page('mcp-projects/codex-cache-statusline', 'Codex 缓存状态栏', ['Resource', 'Hook'], '2 · 接入 Codex 页脚'), '接入 Codex 页脚', '按对话读取最近一次采样', 'meter'),
       {
-        label: '其他本地案例',
+        label: '本地案例',
         separate: true,
         items: [
           page('ai-from-scaling/00-codex-mcp', '跨会话保存与取回记录', ['Codex', 'Pi'], '记录服务'),
@@ -65,6 +64,34 @@ export const navigation = [
           page('ai-from-scaling/05-blender-mcp', 'Blender 托盘建模与导出', ['Blender', '3D 建模'], 'Blender 建模'),
           page('ai-from-scaling/06-github-lab-mcp', '用同一条断言验证 GitHub 修复', ['GitHub', '回归测试'], 'GitHub 修复验证'),
           page('mcp-projects/pr-review', '用 MCP 的三种能力审查 PR', ['Prompt', 'Resource', 'Tool'], 'PR 审查'),
+        ],
+      },
+      {
+        label: '远程天气与授权',
+        separate: true,
+        items: [
+          page('ai-communication/weather-mcp', '远程天气总览：登录、授权与查询', ['远程服务', '授权'], '远程天气总览'),
+          page('ai-communication/weather-mcp/01-user-journey', '1 · 连接流程：用户授权到工具查询', ['用户流程']),
+          page('ai-communication/weather-mcp/02-supabase-auth', '2 · Supabase：登录、身份与权限', ['身份认证']),
+          page('ai-communication/weather-mcp/03-apple-weatherkit', '3 · WeatherKit：鉴权与天气查询', ['WeatherKit']),
+          page('ai-communication/weather-mcp/04-mcp-server', '4 · MCP 服务：封装天气工具', ['MCP Server']),
+          page('ai-communication/weather-mcp/05-connect-and-verify', '5 · 连接 Codex 并验收天气工具', ['Codex', '验收']),
+        ],
+      },
+      {
+        label: '音乐选修',
+        separate: true,
+        items: [
+          page('ai-from-scaling/07-music-space-mcp', 'MIDI 钢琴排练台', ['Three.js']),
+          page('ai-from-scaling/08-music-photo-mcp', '舞台预演台', ['舞台布局', '视频导出']),
+        ],
+      },
+      {
+        label: '延伸阅读',
+        separate: true,
+        items: [
+          page('ai-from-scaling/extra-mcp-typescript', 'TypeScript 与缓存工具的参数校验', ['TypeScript', 'Zod', 'stdio'], '缓存工具的参数校验'),
+          page('ai-from-scaling/extra-tool-use-story', '工具调用简史：ReAct、函数调用、MCP 与 Skills', ['Agent 历史'], '工具调用简史'),
         ],
       },
     ],
@@ -209,35 +236,6 @@ export const navigation = [
           page('ai-practices/your-workflow', '工作流：复现、修复、验收与返工分析', ['工作流', '验收']),
         ],
       },
-    ],
-  },
-  {
-    label: 'MCP 进阶与选修',
-    link: '/mcp-projects/#进阶与选修',
-    color: 'emerald',
-    description: '需要登录授权时再做远程天气；音乐和实现资料按需选择。',
-    tags: [topic('远程授权', 'ai-communication/weather-mcp'), topic('音乐选修', 'ai-from-scaling/07-music-space-mcp'), topic('TypeScript', 'ai-from-scaling/extra-mcp-typescript')],
-    items: [
-      {
-        label: '远程天气与授权',
-        items: [
-          page('ai-communication/weather-mcp', '远程天气 MCP 总览：登录、查询与客户端连接', ['远程服务', '授权'], '远程天气总览'),
-          page('ai-communication/weather-mcp/01-user-journey', '1 · 连接流程：用户授权到工具查询', ['用户流程']),
-          page('ai-communication/weather-mcp/02-supabase-auth', '2 · Supabase：登录、身份与权限', ['身份认证']),
-          page('ai-communication/weather-mcp/03-apple-weatherkit', '3 · WeatherKit：鉴权与天气查询', ['WeatherKit']),
-          page('ai-communication/weather-mcp/04-mcp-server', '4 · MCP 服务：封装天气工具', ['MCP Server']),
-          page('ai-communication/weather-mcp/05-connect-and-verify', '5 · 连接 Codex 并验收天气工具', ['Codex', '验收']),
-        ],
-      },
-      {
-        label: '音乐选修',
-        items: [
-          page('ai-from-scaling/07-music-space-mcp', 'MIDI 钢琴排练台', ['Three.js']),
-          page('ai-from-scaling/08-music-photo-mcp', '舞台预演台', ['舞台布局', '视频导出']),
-        ],
-      },
-      page('ai-from-scaling/extra-mcp-typescript', 'TypeScript 与缓存工具的参数校验', ['TypeScript', 'Zod', 'stdio'], '缓存工具的参数校验'),
-      page('ai-from-scaling/extra-tool-use-story', '工具调用简史：ReAct、函数调用、MCP 与 Skills', ['Agent 历史'], '工具调用简史'),
     ],
   },
   {

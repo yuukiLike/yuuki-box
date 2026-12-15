@@ -5,7 +5,7 @@
 ## 学习路线
 
 1. **模型与 Agent**　[预测下一个字](ai-from-scaling/01-understand-models.md) → [训练字符模型](ai-from-scaling/02-train-a-model.md) → [执行工具](ai-from-scaling/03-build-a-harness.md) → [验证结果](ai-from-scaling/04-experiments.md)。[两个离线实验](ai-from-scaling/README.md)可直接运行。
-2. **MCP 工具**　[计算缓存命中率](mcp-projects/README.md) → [接入 Codex 页脚](mcp-projects/codex-cache-statusline.md)。[其他案例](mcp-projects/README.md#进阶与选修)按需选择。
+2. **MCP 工具**　[计算缓存命中率](mcp-projects/README.md) → [接入 Codex 页脚](mcp-projects/codex-cache-statusline.md)。
 3. **应用通信**　[跨进程读笔记](ai-communication/01-rpc.md) → [请求配对](ai-communication/02-json-rpc.md) → [接收事件](ai-communication/03-sse.md) → [工具调用](ai-communication/04-mcp.md) → [超时与取消](ai-communication/05-failure.md)。
 
 [网站知识图与专题目录](../site/src/pages/index.astro) · [本地运行](../site/README.md#本地运行)

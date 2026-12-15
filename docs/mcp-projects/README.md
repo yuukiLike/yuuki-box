@@ -68,41 +68,13 @@ pi mcp list
 
 安装后运行 `pnpm mcp:codex-cache-statusline:check`。测试会启动服务，在临时目录验证工具、资源读取和不同对话的隔离。
 
-[协议测试](../../examples/mcp/codex-cache-statusline/tests/cache-statusline.test.ts) · [工具注册](../../examples/mcp/codex-cache-statusline/src/cache-stats-stdio.ts) · [命中率计算](../../examples/mcp/codex-cache-statusline/src/cache.ts)
+总输入为 200 时，命中 100 返回 `0.5`，命中 201 则报错。可对照[参数校验与测试源码](../ai-from-scaling/extra-mcp-typescript.md)。
 
 </details>
 
-## 进阶与选修
-
+<div class="heading-alias" id="进阶与选修" aria-hidden="true"></div>
 <div class="heading-alias" id="两套天气教程怎么选" aria-hidden="true"></div>
 <div class="heading-alias" id="想继续研究哪一层" aria-hidden="true"></div>
 <div class="heading-alias" id="延伸方向" aria-hidden="true"></div>
 
-<details>
-<summary>调用报文与实现</summary>
-
-- [工具调用与资源读取](../ai-communication/04-mcp.md) · 对照两条请求
-- [TypeScript 参数校验](../ai-from-scaling/extra-mcp-typescript.md) · 定位错误输入
-- [工具源](../agent-engineering/01-mcp-tool-source.md) → [调用权限](../agent-engineering/02-mcp-policy.md)
-- [工具调用简史](../ai-from-scaling/extra-tool-use-story.md)
-
-</details>
-
-<details>
-<summary>其他本地案例与远程授权</summary>
-
-- [记录服务](../ai-from-scaling/00-codex-mcp.md) · 跨会话读写同一份文件
-- [本地天气](../ai-from-scaling/07-weatherkit-mcp.md) · 按逐小时预报找出门时段
-- [Blender 建模](../ai-from-scaling/05-blender-mcp.md) · 从尺寸生成 STL
-- [GitHub 修复验证](../ai-from-scaling/06-github-lab-mcp.md) · 三个版本共用一条断言
-- [PR 审查](pr-review.md) · 组合提示词、资源和工具
-- [远程天气与授权](../ai-communication/weather-mcp/README.md) · 在本地天气基础上增加 OAuth，尚未完成真实联调
-
-</details>
-
-<details>
-<summary>音乐选修</summary>
-
-[钢琴排练台](../ai-from-scaling/07-music-space-mcp.md) → [舞台预演台](../ai-from-scaling/08-music-photo-mcp.md)
-
-</details>
+[MCP 工具目录](../../examples/mcp/)

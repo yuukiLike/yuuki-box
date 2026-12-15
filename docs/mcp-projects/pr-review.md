@@ -1,9 +1,3 @@
----
-next:
-  link: /ai-communication/weather-mcp/
-  label: 远程天气与授权
----
-
 # 用 MCP 的三种能力审查 PR
 
 ## 一次审查里的三种能力

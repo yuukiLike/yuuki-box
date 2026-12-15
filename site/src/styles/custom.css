@@ -553,6 +553,13 @@ footer .meta:empty { display: none; }
   list-style: none;
 }
 .directory-home .directory-chapters > summary::before { display: none; }
+/* 直达课程时，浏览器会展开上层目录，给标题和简介留出空间。 */
+.directory-home .document-directory[id] { scroll-margin-block-start: 9rem; }
+.directory-home .document-directory[id] > .directory-group + .directory-group { margin-block-start: .15rem; }
+.directory-home .directory-group > .directory-chapters > summary {
+  font-size: .875rem;
+  color: var(--sl-color-gray-2);
+}
 .directory-chapters > summary::-webkit-details-marker { display: none; }
 .directory-home .directory-chapters > summary:hover { color: var(--sl-color-accent-high); background: var(--yuuki-hover); }
 .directory-chapters[open] > summary svg { transform: rotate(90deg); }

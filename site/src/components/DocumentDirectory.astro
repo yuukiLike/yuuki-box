@@ -6,12 +6,14 @@ interface Props {
   entries?: StarlightRouteData['sidebar'];
   depth?: number;
   prefix?: string;
+  courseId?: string;
 }
 
 const {
   entries = Astro.locals.starlightRoute.sidebar.filter((entry) => entry.type === 'group'),
   depth = 0,
   prefix = 'directory',
+  courseId,
 } = Astro.props;
 
 const Heading = `h${Math.min(depth + 3, 6)}` as 'h3' | 'h4' | 'h5' | 'h6';
@@ -25,11 +27,13 @@ function firstLink(items: StarlightRouteData['sidebar']): Extract<StarlightRoute
 }
 ---
 
-<ul class:list={['document-directory', { 'directory-sections': depth === 0 }]}>
+<ul id={courseId} class:list={['document-directory', { 'directory-sections': depth === 0 }]}>
   {entries.map((entry, index) => {
     const metadata = navigationMetadata(entry);
     const preview = entry.type === 'group' && depth === 0 ? firstLink(entry.entries) : undefined;
     const overview = metadata?.link ?? preview?.href;
+    const optional = courseId && metadata?.separate;
+    const id = `${prefix}-${index + 1}`;
     return <li class:list={{ 'directory-section': depth === 0, 'directory-group': depth > 0 && entry.type === 'group' }}>
       {entry.type === 'link' ? (
         <a class="directory-link" href={entry.href}>
@@ -38,22 +42,25 @@ function firstLink(items: StarlightRouteData['sidebar']): Extract<StarlightRoute
         </a>
       ) : (
         <>
-          <Heading id={`${prefix}-${index + 1}`} class:list={['directory-heading', { 'directory-heading-root': depth === 0 }]}>
+          {!optional && <Heading id={id} class:list={['directory-heading', { 'directory-heading-root': depth === 0 }]}>
             {overview ? (
               <a class="directory-heading-link" href={overview}>{entry.label} <span aria-hidden="true">↗</span></a>
             ) : entry.label}
-          </Heading>
+          </Heading>}
           {metadata?.description && <p class="directory-description">{metadata.description}</p>}
-          {depth === 0 ? (
+          {depth === 0 || optional ? (
             <details class="directory-chapters">
-              <summary aria-label={`${entry.label}章节`}>
-                <span class="chapters-closed">展开章节</span>
-                <span class="chapters-open">收起章节</span>
+              <summary id={optional ? id : undefined} aria-label={optional ? undefined : `${entry.label}章节`}>
+                {optional ? entry.label : <>
+                  <span class="chapters-closed">展开章节</span>
+                  <span class="chapters-open">收起章节</span>
+                </>}
                 <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m5 3 5 5-5 5" /></svg>
               </summary>
-              <Astro.self entries={entry.entries} depth={depth + 1} prefix={`${prefix}-${index + 1}`} />
+              <Astro.self entries={entry.entries} depth={depth + 1} prefix={id}
+                courseId={metadata?.course ? metadata.items?.[0]?.slug : undefined} />
             </details>
-          ) : <Astro.self entries={entry.entries} depth={depth + 1} prefix={`${prefix}-${index + 1}`} />}
+          ) : <Astro.self entries={entry.entries} depth={depth + 1} prefix={id} />}
         </>
       )}
     </li>;

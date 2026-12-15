@@ -27,6 +27,20 @@ test('map steps follow the sidebar and all have a task', () => {
   }
 });
 
+test('MCP has one chapter and its optional groups stay outside the two-lesson route', () => {
+  const topics = navigation.filter(({ label }) => label?.startsWith('MCP'));
+  assert.equal(topics.length, 1);
+  const { items } = topics[0];
+  const groups = items.filter(({ items }) => items);
+  assert.deepEqual(groups.map(({ label }) => label), ['本地案例', '远程天气与授权', '音乐选修', '延伸阅读']);
+  for (const group of groups) {
+    for (const { slug } of group.items) {
+      assert.equal(pageMetadata(slug).track, group.label);
+      assert.equal(courseFor(slug), undefined);
+    }
+  }
+});
+
 test('changing the visible context separates the distributions in the trained model', () => {
   const one = trainCharacterModel(1);
   const two = trainCharacterModel(2);

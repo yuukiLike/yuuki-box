@@ -1,9 +1,3 @@
----
-prev:
-  link: /mcp-projects/pr-review/
-  label: PR 审查
----
-
 # 远程天气 MCP 与授权
 
 [本地天气](../../ai-from-scaling/07-weatherkit-mcp.md)搬到远端后，服务需要确认谁能查询、还有多少额度。这里用独立的 Supabase 工程，只查上海、北京、杭州的当前天气。

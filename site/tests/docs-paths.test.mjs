@@ -24,6 +24,7 @@ test('Markdown links preserve anchors and Chinese paths', () => {
 test('lab pages and downloadable sources point to local built routes', () => {
   assert.equal(resolveDocumentLink('../../site/src/pages/labs/kv-memory.astro', source), '/labs/kv-memory/');
   assert.equal(resolveDocumentLink('../../site/src/pages/index.astro', source), '/');
+  assert.equal(resolveDocumentLink('../../examples/mcp/', source), '/#mcp-projects');
   assert.equal(resolveDocumentLink('labs/prefix-cache.mjs', source), '/source/kv-cache/labs/prefix-cache.mjs');
   assert.equal(resolveDocumentLink('../ai-communication/labs/01-rpc.ts', source), '/source/ai-communication/labs/01-rpc.ts');
 });

@@ -32,6 +32,8 @@ export function resolveDocumentLink(target, sourceFile) {
   const fromDocs = posix(relative(docsRoot, absolute));
 
   if (fromRepo.startsWith('../')) return null;
+  // 仓库中的示例目录在站内对应同一章的课程目录。
+  if (fromRepo === 'examples/mcp' && !suffix) return '/#mcp-projects';
   if (fromRepo.startsWith('site/public/')) {
     return '/' + fromRepo.slice('site/public/'.length).split('/').map(encodeURIComponent).join('/') + suffix;
   }
