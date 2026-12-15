@@ -1,40 +1,33 @@
 ---
-import { getCacheStats } from '../../../examples/mcp/codex-cache-statusline/src/cache';
+import { cacheLabel, getCacheStats } from '../../../examples/mcp/codex-cache-statusline/src/cache';
 const inputTokens = 200;
 const cachedInputTokens = 100;
 const { structuredContent } = getCacheStats({ inputTokens, cachedInputTokens });
 const rate = structuredContent!.hitRate!;
+const footer = cacheLabel({ input_tokens: inputTokens, cached_input_tokens: cachedInputTokens, cache_write_input_tokens: 0 });
 ---
 
 <cache-stats>
-  <div class="heading">
-    <code>get_cache_stats</code>
-    <span>输入单位为 token</span>
-  </div>
   <div class="fields">
-    <label>总输入<input name="inputTokens" type="number" min="0" required inputmode="numeric" value={inputTokens} /></label>
-    <label>缓存命中<input name="cachedInputTokens" type="number" min="0" required inputmode="numeric" value={cachedInputTokens} /></label>
-    <div class="answer" aria-live="polite">
-      <output>{rate * 100}%</output>
-      <code>hitRate = {rate}</code>
-    </div>
+    <label>总输入（token）<input name="inputTokens" type="number" min="0" required inputmode="numeric" value={inputTokens} /></label>
+    <label>缓存命中（token）<input name="cachedInputTokens" type="number" min="0" required inputmode="numeric" value={cachedInputTokens} /></label>
   </div>
   <div class="meter" aria-hidden="true"><div style={`width: ${rate * 100}%`}></div></div>
-  <div class="legend">
-    <span data-hits>命中 {cachedInputTokens}</span>
-    <span data-other>未命中 {inputTokens - cachedInputTokens}</span>
+  <div class="results" aria-live="polite">
+    <div><span>工具返回</span><code>hitRate = {rate}</code></div>
+    <div><span>Codex 页脚</span><output>{footer}</output></div>
   </div>
   <div class="presets" hidden>
     <button type="button" data-usage="200,100">一半命中</button>
-    <button type="button" data-usage="84756,79616">页脚样例</button>
+    <button type="button" data-usage="200,0">本次零命中</button>
     <button type="button" data-usage="0,0">没有输入</button>
     <button type="button" data-usage="200,201">命中超限</button>
   </div>
-  <small>在浏览器内运行服务的计算函数，不读取本机对话。</small>
+  <small>假设对话已有缓存记录。两项结果都用上方的示例数据计算，不读取本机对话。</small>
 </cache-stats>
 
 <script>
-  import { getCacheStats } from '../../../examples/mcp/codex-cache-statusline/src/cache';
+  import { cacheLabel, getCacheStats } from '../../../examples/mcp/codex-cache-statusline/src/cache';
 
   class CacheStats extends HTMLElement {
     connectedCallback() {
@@ -48,14 +41,15 @@ const rate = structuredContent!.hitRate!;
         const result = valid && getCacheStats({ inputTokens, cachedInputTokens });
         const rate = result ? result.structuredContent?.hitRate : undefined;
         const numeric = typeof rate === 'number';
-        const message = !result ? '请输入 0 或正整数' : result.isError ? result.content[0].text
-          : rate === null ? '总输入为 0，无法计算比例' : `hitRate = ${rate}`;
-        this.querySelector('output')!.value = numeric ? `${Number((rate * 100).toFixed(1))}%` : '—';
-        this.querySelector('.answer code')!.textContent = message;
+        this.querySelector('code')!.textContent = !result ? '请输入非负整数' : result.isError ? result.content[0].text
+          : `hitRate = ${rate}`;
+        const sample = result && !result.isError
+          ? { input_tokens: inputTokens, cached_input_tokens: cachedInputTokens, cache_write_input_tokens: 0 }
+          : undefined;
+        // 示例对话在这次采样前已命中过 100 个 token。
+        this.querySelector('output')!.value = cacheLabel(sample, 100 + (sample?.cached_input_tokens ?? 0));
         this.dataset.state = numeric ? 'rate' : rate === null ? 'empty' : 'invalid';
         this.querySelector<HTMLElement>('.meter div')!.style.width = `${numeric ? rate * 100 : 0}%`;
-        this.querySelector('[data-hits]')!.textContent = numeric ? `命中 ${cachedInputTokens.toLocaleString()}` : '';
-        this.querySelector('[data-other]')!.textContent = numeric ? `未命中 ${(inputTokens - cachedInputTokens).toLocaleString()}` : rate === null ? 'hitRate = null' : '请检查输入';
       };
       this.oninput = update;
       presets.onclick = event => {
@@ -74,33 +68,25 @@ const rate = structuredContent!.hitRate!;
 
 <style>
   cache-stats { display: block; font-size: .84rem; line-height: 1.6; font-variant-numeric: tabular-nums; }
-  .heading, .legend, .presets:not([hidden]) { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .3rem .6rem; }
-  .heading, .legend, small { font-size: .78rem; color: var(--yuuki-muted); }
-  code { font: .8rem/1.6 var(--sl-font-mono); color: var(--topic-sky); overflow-wrap: anywhere; }
-  .heading code { font-weight: 600; }
-  .fields { display: grid; grid-template-columns: 1fr 1fr 1.35fr; align-items: end; gap: .75rem; margin: .55rem 0 .9rem; }
-  label, .answer { min-width: 0; }
+  small { font-size: .78rem; color: var(--yuuki-muted); }
+  .fields, .results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: .75rem; }
   input {
     display: block; width: 100%; margin-top: .25rem; font: 500 1.03rem/1.6 var(--sl-font-mono); color: var(--sl-color-white);
     border: 1px solid var(--sl-color-gray-5); border-radius: .4rem; background: var(--sl-color-bg); padding: .4rem .55rem;
   }
-  .answer { text-align: right; }
-  output { display: block; font-size: 1.8rem; font-weight: 650; line-height: 1.25; color: var(--topic-emerald); }
-  .answer code { color: var(--sl-color-gray-2); }
-  [data-state="invalid"] .answer code { color: var(--topic-orange); }
-  .meter, .meter div { height: .88rem; border-radius: .2rem; }
-  .meter { background: repeating-linear-gradient(115deg, var(--sl-color-gray-5) 0 3px, transparent 3px 6px), var(--yuuki-hover); overflow: hidden; }
+  .results { align-items: start; color: var(--yuuki-muted); }
+  code, output { display: block; color: var(--topic-sky); font: 600 1rem/1.6 var(--sl-font-mono); overflow-wrap: anywhere; }
+  output { color: var(--topic-emerald); }
+  [data-state="invalid"] code { color: var(--topic-orange); font-size: .85rem; }
+  .meter, .meter div { height: .65rem; border-radius: .2rem; }
+  .meter { margin-block: .85rem; background: repeating-linear-gradient(115deg, var(--sl-color-gray-5) 0 3px, transparent 3px 6px), var(--yuuki-hover); overflow: hidden; }
   .meter div { background: var(--topic-emerald); }
-  .legend { margin-top: .35rem; }
-  [data-hits] { color: var(--topic-emerald); font-weight: 600; }
-  .presets:not([hidden]) { justify-content: flex-start; margin: .7rem 0 .5rem; gap: .35rem; }
+  .presets:not([hidden]) { display: flex; flex-wrap: wrap; margin: .7rem 0 .5rem; gap: .35rem; }
   button { border: 1px solid var(--yuuki-border); background: var(--sl-color-bg); padding: .35rem .6rem; border-radius: .4rem; color: var(--sl-color-text-accent); font: inherit; cursor: pointer; }
   button:hover { background: var(--yuuki-nav-selected); }
   :is(button, input):focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: 2px; }
   @container (max-width: 32rem) {
-    .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin-bottom: .6rem; }
-    .answer { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: .65rem; }
     .presets:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; }
-    .answer code { font-size: .75rem; }
+    label, code { font-size: .78rem; }
   }
 </style>

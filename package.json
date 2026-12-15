@@ -7,28 +7,9 @@
     "docs:deploy": "pnpm --dir site run deploy",
     "docs:dev": "pnpm --dir site dev",
 
-    "mcp:codex-records:install": "pnpm --dir examples/mcp/codex-records install --frozen-lockfile",
-    "mcp:codex-records:build": "pnpm --dir examples/mcp/codex-records build",
-    "mcp:codex-records:check": "pnpm --dir examples/mcp/codex-records check",
-
     "mcp:codex-cache-statusline:install": "pnpm --dir examples/mcp/codex-cache-statusline install --frozen-lockfile",
     "mcp:codex-cache-statusline:build": "pnpm --dir examples/mcp/codex-cache-statusline build",
     "mcp:codex-cache-statusline:check": "pnpm --dir examples/mcp/codex-cache-statusline check",
-
-    "mcp:local-weather:install": "pnpm --dir examples/mcp/local-weather install --frozen-lockfile",
-    "mcp:local-weather:live": "pnpm --dir examples/mcp/local-weather live",
-    "mcp:local-weather:build": "pnpm --dir examples/mcp/local-weather build",
-    "mcp:local-weather:check": "pnpm --dir examples/mcp/local-weather check",
-
-    "mcp:blender-tray:install": "pnpm --dir examples/mcp/blender-tray install --frozen-lockfile",
-    "mcp:blender-tray:demo": "pnpm --dir examples/mcp/blender-tray demo",
-    "mcp:blender-tray:build": "pnpm --dir examples/mcp/blender-tray build",
-    "mcp:blender-tray:check": "pnpm --dir examples/mcp/blender-tray check",
-
-    "mcp:github-regression:install": "pnpm --dir examples/mcp/github-regression install --frozen-lockfile",
-    "mcp:github-regression:demo": "pnpm --dir examples/mcp/github-regression demo",
-    "mcp:github-regression:build": "pnpm --dir examples/mcp/github-regression build",
-    "mcp:github-regression:check": "pnpm --dir examples/mcp/github-regression check",
 
     "mcp:piano-and-stage:install": "pnpm --dir examples/mcp/piano-and-stage install --frozen-lockfile",
     "mcp:piano-and-stage:demo": "pnpm --dir examples/mcp/piano-and-stage demo",

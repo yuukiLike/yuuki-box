@@ -32,7 +32,7 @@ test('the last visited chapter keeps its return section', () => {
 });
 
 test('legacy in-progress tasks keep their return section', () => {
-  const focus = { id: 'ai-from-scaling/00-codex-mcp', label: 'MCP', anchor: '对照源码' };
+  const focus = { id: 'mcp-projects/pr-review', label: 'MCP', anchor: '哪笔订单多收了运费' };
   assert.deepEqual(parseLearningFocus(JSON.stringify({ ...focus, done: false })), focus);
   assert.equal(parseLearningFocus(JSON.stringify({ ...focus, done: true })), null);
 });
@@ -50,7 +50,7 @@ test('corrupt, foreign and invalid saved tasks cannot become resume links', () =
 });
 
 test('unavailable storage leaves the task instructions usable', () => {
-  const focus = { id: 'ai-from-scaling/00-codex-mcp', label: 'MCP' };
+  const focus = { id: 'mcp-projects/pr-review', label: 'MCP' };
   const blocked = { setItem() { throw new Error('Storage unavailable'); } };
   assert.equal(saveLearningFocus(null, focus), false);
   assert.equal(saveLearningFocus(blocked, focus), false);

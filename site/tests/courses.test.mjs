@@ -11,9 +11,9 @@ test('map steps follow the sidebar and all have a task', () => {
     'ai-from-scaling/03-build-a-harness', 'ai-from-scaling/04-experiments',
   ]);
   assert.deepEqual(paths[1], [
-    'mcp-projects', 'mcp-projects/codex-cache-statusline',
+    'mcp-projects/pr-review', 'mcp-projects/codex-cache-statusline',
   ]);
-  assert.equal(courseFor('ai-from-scaling/00-codex-mcp'), undefined);
+  assert.equal(courses[1].overview, '/mcp-projects/pr-review/');
   for (const course of courses) {
     const group = navigation.find((item) => item.course?.title === course.title);
     const start = course.steps[0].href === course.overview ? 0 : 1;
@@ -32,7 +32,8 @@ test('MCP has one chapter and its optional groups stay outside the two-lesson ro
   assert.equal(topics.length, 1);
   const { items } = topics[0];
   const groups = items.filter(({ items }) => items);
-  assert.deepEqual(groups.map(({ label }) => label), ['本地案例', '远程天气与授权', '音乐选修', '延伸阅读']);
+  assert.deepEqual(groups.map(({ label }) => label), ['远程天气与授权', '延伸阅读']);
+  assert.ok(groups[1].items.some(({ label }) => label.startsWith('音乐选修')));
   for (const group of groups) {
     for (const { slug } of group.items) {
       assert.equal(pageMetadata(slug).track, group.label);

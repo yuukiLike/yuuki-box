@@ -5,7 +5,6 @@ import AgentTrace from './AgentTrace.astro';
 import StabilityLab from './StabilityLab.astro';
 import PrefixCache from './PrefixCache.astro';
 import CacheStats from './CacheStats.astro';
-import CacheFooter from './CacheFooter.astro';
 import McpMessages from './McpMessages.astro';
 import McpReview from './McpReview.astro';
 import { learningStep } from '../lib/learning-guide.mjs';
@@ -16,6 +15,8 @@ const { entry } = Astro.locals.starlightRoute;
 const id = entry.id;
 const label = entry.data.title;
 const step = learningStep(id);
+const inline = id.includes('mcp') || id === 'ai-from-scaling/extra-tool-use-story';
+const Guide = inline ? 'section' : 'details';
 const prediction = id === 'ai-from-scaling/01-understand-models';
 const training = id === 'ai-from-scaling/02-train-a-model';
 const experiments: Record<string, typeof CacheStats> = {
@@ -24,8 +25,7 @@ const experiments: Record<string, typeof CacheStats> = {
   'learning/ui-stability': StabilityLab,
   'mcp-projects/pr-review': McpReview,
   'kv-cache': PrefixCache,
-  'mcp-projects': CacheStats,
-  'mcp-projects/codex-cache-statusline': CacheFooter,
+  'mcp-projects/codex-cache-statusline': CacheStats,
   'ai-communication/04-mcp': McpMessages,
 };
 const Experiment = experiments[id];
@@ -43,9 +43,9 @@ const instructions = step && [
   </svg>
 </a>}
 
-{!resume && instructions && <details class="learning-guide" open data-learning-guide data-pagefind-ignore
+{!resume && instructions && <Guide class="learning-guide" open={!inline} aria-label={inline ? '当前任务' : undefined} data-learning-guide data-pagefind-ignore
   data-lesson-id={id} data-lesson-label={label}>
-  <summary>当前任务</summary>
+  {!inline && <summary>当前任务</summary>}
   <dl>
     {instructions.map(({ label, text }) => <div>
       <dt>{label}</dt>
@@ -56,13 +56,13 @@ const instructions = step && [
     {Experiment && <Experiment />}
     {(prediction || training) && <CharacterLab training={training} />}
   </div>}
-</details>}
+</Guide>}
 {!resume && step && id.startsWith('labs/') && <span id="learning-step-start"></span>}
 
 <script>
   import { learningUrl, learningFocusKey, parseLearningFocus, saveLearningFocus } from '../lib/learning-guide.mjs';
 
-  const panel = document.querySelector<HTMLDetailsElement>('[data-learning-guide]');
+  const panel = document.querySelector<HTMLElement>('[data-learning-guide]');
   const resume = document.querySelector<HTMLAnchorElement>('[data-learning-resume]');
   let storage: Storage | null = null;
   try { storage = window.localStorage; } catch { /* Local reading is still available. */ }
@@ -107,7 +107,8 @@ const instructions = step && [
   .learning-guide { margin-top: .75rem; padding: .55rem .8rem; border: 1px solid var(--yuuki-border); border-radius: .5rem; }
   .learning-guide > summary { color: var(--sl-color-gray-3); font-size: .8rem; cursor: pointer; }
   .learning-guide > summary:focus-visible { outline: 2px solid var(--sl-color-text-accent); outline-offset: .25rem; }
-  .learning-guide[open] { background: var(--yuuki-panel); }
+  section.learning-guide, .learning-guide[open] { background: var(--yuuki-panel); }
+  section.learning-guide dl { margin-top: 0; }
   .learning-guide[open] > summary { color: var(--sl-color-accent-high); }
   .learning-guide dl {
     display: grid;

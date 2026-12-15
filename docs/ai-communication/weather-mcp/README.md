@@ -1,32 +1,16 @@
-# 远程天气 MCP 与授权
+# 远程天气查询与授权
 
-[本地天气](../../ai-from-scaling/07-weatherkit-mcp.md)搬到远端后，服务需要确认谁能查询、还有多少额度。这里用独立的 Supabase 工程，只查上海、北京、杭州的当前天气。
+第一次在 Codex 查询上海天气，浏览器会显示请求方和权限。选择「拒绝」，连接就此中止。选择「允许连接」，Codex 用一次性授权码和 PKCE 校验材料换取用户令牌。
 
-## 两段请求
+![天气服务的同意页示意，显示请求方、权限、用途以及拒绝和允许连接两个选项。](../../../site/public/diagrams/weather-mcp/02-consent.svg)
 
-[![Supabase 给客户端签发天气服务访问令牌。后端用私钥生成 Apple 令牌，只发给 WeatherKit。](../../../site/public/diagrams/weather-mcp/token-boundaries.svg)](../../../site/public/diagrams/weather-mcp/token-boundaries.svg)
+<div class="heading-alias" id="两段请求" aria-hidden="true"></div>
 
-## 实现步骤
+## 一次查询经过两次鉴权
 
-1. [连接与授权](01-user-journey.md) · 允许或拒绝请求
-2. [Supabase](02-supabase-auth.md) · 登录、同意页、资格与额度
-3. [WeatherKit](03-apple-weatherkit.md) · 后端签名、查询和来源
-4. [MCP 工具](04-mcp-server.md) · 在 Edge Function 中组合身份和查询
-5. [连接 Codex](05-connect-and-verify.md) · 验证成功与拒绝路径
+1. **Codex → 天气服务**　天气服务验证 Supabase 签发的用户令牌、检查查询资格，并预占一次额度。
+2. **天气服务 → WeatherKit**　后端用私钥签发 Apple 令牌，向 WeatherKit 查询当前天气。用户令牌只交给天气服务，Apple 私钥留在后端。
 
-<details>
-<summary>开始前准备</summary>
+**允许连接后仍查不到天气**，先检查令牌是否过期。令牌可以续期，查询资格停用或额度用完时，重新登录也无法恢复查询。
 
-- 独立 Supabase 项目和承载 `/oauth/consent` 的 HTTPS 前端。已有项目需限定客户端，保留现有授权配置。
-- Apple 开发者账号、WeatherKit 私钥、Team ID、Key ID 和 Services ID。
-- Codex、Supabase CLI。后端用 Deno、MCP TypeScript SDK v2、Supabase JS v2 和 `jose`。
-
-[Supabase OAuth Server](https://supabase.com/docs/guides/auth/oauth-server/getting-started)
-
-</details>
-
-## 这份教程的验证边界
-
-<mark class="caution">文档站不部署天气服务。</mark> 代码做过本地检查和模拟请求，尚未用真实账号联调 Codex、Supabase 和 WeatherKit。图中界面和天气数值均为示意。
-
-[查看验证记录](05-connect-and-verify.md#本次文档交付的验证记录)
+<mark class="caution">本站未部署天气服务。</mark>示例只做过本地检查和模拟请求，真实账号、授权回调和 Apple 凭证尚未联调。

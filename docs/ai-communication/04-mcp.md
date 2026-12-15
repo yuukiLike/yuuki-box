@@ -1,57 +1,39 @@
 # MCP 工具调用与资源读取
 
-Codex 是宿主应用（Host），内置的 Client 向 `cache-stats` 服务（Server）发请求。**请求方法决定执行哪段代码。**
-
-<div class="heading-alias" id="先分清你hostclientserver" aria-hidden="true"></div>
-
 ## 同一服务的两条路径
 
-- **调用工具**　`tools/list` 找到 `get_cache_stats`。`tools/call` 传入两个计数，服务返回 `hitRate`。
-- **刷新页脚**　Codex 从工具描述的 `_meta` 取得 `resourceUri`。选中提供方后，按这个地址发 `resources/read`，由资源回调生成页脚。刷新无需执行 `tools/call`。
+在 LabX 里，调用 `footer_entry` 得到空数组，点「读取页脚」却能看到 **custom footer**。两次请求都发给同一个服务 `progress-footer`。
 
-页脚地址和快照是 Codex 的扩展约定。标准 MCP 负责发现工具、传递参数和读取资源。
+先看 `tools/list` 的响应。服务把工具名、参数规则和 `_meta` 发给客户端，**回调函数留在服务端**。LabX 在 `_meta["openai/ui"].entrypoints` 中找到类型为 `statusline` 的入口。
 
-<details>
-<summary>两处 _meta 分别由谁发送？</summary>
+- **按地址读取**　LabX 把 `resourceUri` 填入 `resources/read` 的 `params.uri`。服务执行 `renderFooter()`。客户端对 `result.contents[0].text` 做一次 JSON 解析，就得到 `custom footer`。
+- **按名称调用**　LabX 把 `footer_entry` 填入 `tools/call` 的 `params.name`，参数为 `{}`。这个工具的回调只返回 `content: []`。
 
-[![服务在工具描述中给出页脚 URI，Codex 在读取请求中附上当前对话快照。](../../site/public/diagrams/mcp-projects/codex-statusline-resource-binding.svg)](../../site/public/diagrams/mcp-projects/codex-statusline-resource-binding.svg)
+只想显示页脚，拿到地址就可以直接读取。空数组也是这次调用的正常结果。排查失败时，先看 JSON-RPC 响应有没有 `error`，再看工具是否报告 `result.isError: true`。
 
-[工具注册与资源回调](../../examples/mcp/codex-cache-statusline/src/cache-stats-stdio.ts) · [Codex 页脚入口](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/skills/src/assets/samples/create-statusline/SKILL.md)
+## 为什么启动命令里有两个 node
 
-</details>
-
-<details>
-<summary>在本地用 LabX 查看真实报文</summary>
-
-先在本仓库[编译缓存服务](../mcp-projects/README.md#登记服务)。进入 [MCP Box 的 packages/mcp-labx](https://github.com/yuukiLike/mcp-box/tree/main/packages/mcp-labx)，把下面的脚本路径换成编译产物的绝对路径。
+在 [mcp-box](https://github.com/yuukiLike/mcp-box) 根目录运行，使用 Node.js 24 和 pnpm 12.4.2。首次运行先用 `pnpm install --frozen-lockfile` 安装依赖。
 
 ```sh wrap
-pnpm install
-pnpm start --stdio node /absolute/path/to/yuuki-box/examples/mcp/codex-cache-statusline/dist/src/cache-stats-stdio.js
+node packages/mcp-labx/server/index.js \
+  --stdio node packages/codex-progress-statusline/src/stdio.ts
 ```
 
-1. 选择「标准流」，在「能力目录」查看工具的 `_meta`。
-2. 调用 `get_cache_stats`，传总输入 200、命中 100。在「消息记录」按 `id` 配对请求和响应。
-3. 点「读取页脚」。LabX 使用独立连接，没有 Codex 对话快照，此时应看到 `CH —`。
+1. **Host**　终端启动第一个 `node`，运行 LabX。`--stdio` 后面是交给 LabX 的服务启动命令。
+2. **Client**　打开[本机 LabX 能力目录](http://127.0.0.1:4262/?source=stdio#tools)。连接「标准流」时，LabX 内部的 SDK 客户端才启动第二个 `node`。
+3. **Server**　子进程的 `stdio.ts` 调用 `serveStdio(createFooterServer)`。`server.ts` 负责注册能力。单独运行 `stdio.ts` 时，终端空白通常表示进程正在等待输入。
 
-</details>
+服务从标准输入读请求，把响应写到标准输出，每行一条 JSON-RPC 消息。日志另写到标准错误。
 
-<details>
-<summary>连接、传输与报错</summary>
+## 在 LabX 核对三组报文
 
-- 本机 stdio 用标准输入输出传递 JSON-RPC，日志写入 stderr。远程 Streamable HTTP 可返回 JSON 或 SSE。
-- 先核对协议版本。2026-07-28 可用 `server/discover` 查询服务信息，2025-11-25 使用 `initialize` 和 `notifications/initialized`。
-- JSON-RPC `error` 表示协议错误。工具返回 `isError: true` 表示执行出错。`hitRate: null` 表示总输入为零，调用已完成。
+1. 看「消息记录」。本例自动协商先发 `server/discover`，再发 `tools/list`。按 `id` 配对请求和响应，找到 `footer_entry` 的描述。
+2. 在「调试工作台」点「读取页脚」。核对请求中的地址与工具描述里的 `ui://progress-footer/footer` 相同。
+3. 回到「能力目录」，在 `footer_entry` 下点「填入请求」，再发送。对照这次的 `content` 和上次的 `contents`。
 
-[服务发现](https://modelcontextprotocol.io/specification/2026-07-28/server/discover) · [旧版初始化](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle) · [传输](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports) · [工具错误](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#error-handling)
+## 换一个 Host 会怎样
 
-</details>
+复用 `createFooterServer`，另开一个本机 HTTP 端点。LabX 和 `yuuki-ai` 都能列出 `footer_entry`。LabX 保留 `_meta` 并提供「读取页脚」。本次测试的 `yuuki-ai` 只把名称、描述、参数和来源交给工具调用流程，无法从中取得页脚地址。
 
-<details>
-<summary>宿主应用与服务的连接图</summary>
-
-[![宿主应用内的每个 Client 连接一个 Server。应用决定哪些工具可调用，服务负责执行。](../../site/public/diagrams/ai-communication/mcp-roles-platforms.svg)](../../site/public/diagrams/ai-communication/mcp-roles-platforms.svg)
-
-[MCP 架构](https://modelcontextprotocol.io/docs/learn/architecture) · [工具权限](../agent-engineering/02-mcp-policy.md)
-
-</details>
+LabX 只记录自己这条连接的消息。换成缓存服务，工具描述里的 `_meta` 由服务提供页脚地址，读取请求里的 `_meta` 由 Codex 提供对话快照。用 LabX 单独读取，缺少快照时会看到 `CH —`。

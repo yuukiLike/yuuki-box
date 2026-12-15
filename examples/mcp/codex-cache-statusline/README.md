@@ -1,10 +1,10 @@
-# Codex 缓存状态栏
+# 缓存命中率与 Codex 页脚
 
-这个 stdio MCP 服务用 `PostModelRequest` 的最近一次采样用量显示与 Pi 同口径的 `CH`，并沿用 Codex 主题色。
+`get_cache_stats` 计算传入的用量。页脚按对话 ID 读取 `PostModelRequest` 保存的最近一次采样。
 
-[安装与调用](../../../docs/mcp-projects/README.md) · [接入 Codex 页脚](../../../docs/mcp-projects/codex-cache-statusline.md) · [服务端](src/cache-stats-stdio.ts) · [协议测试](tests/cache-statusline.test.ts)
+[安装、调用与接入 Codex](../../../docs/mcp-projects/codex-cache-statusline.md)
 
-在仓库根目录运行（Node.js ≥22.22、pnpm 11.14）：
+在仓库根目录验证服务，需 Node.js ≥22.22 和 pnpm 11.14。
 
 ```sh
 pnpm mcp:codex-cache-statusline:install

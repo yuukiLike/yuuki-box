@@ -49,49 +49,28 @@ export const navigation = [
   {
     label: 'MCP 工具',
     color: 'sky',
-    course: { title: 'MCP 工具', question: '从一次缓存计算到自动更新的页脚' },
-    description: '计算缓存命中率，再接入 Codex 页脚。',
-    tags: [topic('缓存命中率', 'mcp-projects'), topic('Codex 状态栏', 'mcp-projects/codex-cache-statusline'), topic('对照报文', 'ai-communication/04-mcp')],
+    course: { title: 'MCP 工具', question: '应用怎样读取代码、调用工具？' },
+    description: '用三笔订单审查 PR，再看页脚的缓存命中率。',
+    tags: [topic('PR 审查', 'mcp-projects/pr-review'), topic('缓存命中率与页脚', 'mcp-projects/codex-cache-statusline')],
     items: [
-      lesson(page('mcp-projects', '用 MCP 计算缓存命中率', ['MCP', 'Tool'], '1 · 调用缓存工具'), '调用缓存工具', '传入两项用量，得到比例', 'tools'),
-      lesson(page('mcp-projects/codex-cache-statusline', 'Codex 缓存状态栏', ['Resource', 'Hook'], '2 · 接入 Codex 页脚'), '接入 Codex 页脚', '按对话读取最近一次采样', 'meter'),
-      {
-        label: '本地案例',
-        separate: true,
-        items: [
-          page('ai-from-scaling/00-codex-mcp', '跨会话保存与取回记录', ['Codex', 'Pi'], '记录服务'),
-          page('ai-from-scaling/07-weatherkit-mcp', '用本地天气服务筛选出门时段', ['WeatherKit'], '本地天气'),
-          page('ai-from-scaling/05-blender-mcp', 'Blender 托盘建模与导出', ['Blender', '3D 建模'], 'Blender 建模'),
-          page('ai-from-scaling/06-github-lab-mcp', '用同一条断言验证 GitHub 修复', ['GitHub', '回归测试'], 'GitHub 修复验证'),
-          page('mcp-projects/pr-review', '用 MCP 的三种能力审查 PR', ['Prompt', 'Resource', 'Tool'], 'PR 审查'),
-        ],
-      },
+      lesson(page('mcp-projects/pr-review', '用 MCP 审查 PR', ['Prompt', 'Resource', 'Tool'], '1 · 用 MCP 审查 PR'), '审查 PR', '找出多收运费的订单', 'check'),
+      lesson(page('mcp-projects/codex-cache-statusline', '缓存命中率与 Codex 页脚', ['Tool', 'Resource', 'Hook'], '2 · 缓存命中率与页脚'), '计算缓存命中率', '对照工具结果与 Codex 页脚', 'meter'),
       {
         label: '远程天气与授权',
+        collapsed: false,
         separate: true,
         items: [
-          page('ai-communication/weather-mcp', '远程天气总览：登录、授权与查询', ['远程服务', '授权'], '远程天气总览'),
-          page('ai-communication/weather-mcp/01-user-journey', '1 · 连接流程：用户授权到工具查询', ['用户流程']),
-          page('ai-communication/weather-mcp/02-supabase-auth', '2 · Supabase：登录、身份与权限', ['身份认证']),
-          page('ai-communication/weather-mcp/03-apple-weatherkit', '3 · WeatherKit：鉴权与天气查询', ['WeatherKit']),
-          page('ai-communication/weather-mcp/04-mcp-server', '4 · MCP 服务：封装天气工具', ['MCP Server']),
-          page('ai-communication/weather-mcp/05-connect-and-verify', '5 · 连接 Codex 并验收天气工具', ['Codex', '验收']),
-        ],
-      },
-      {
-        label: '音乐选修',
-        separate: true,
-        items: [
-          page('ai-from-scaling/07-music-space-mcp', 'MIDI 钢琴排练台', ['Three.js']),
-          page('ai-from-scaling/08-music-photo-mcp', '舞台预演台', ['舞台布局', '视频导出']),
+          page('ai-communication/weather-mcp', '远程天气查询与授权', ['远程服务', '授权']),
+          page('ai-communication/weather-mcp/05-connect-and-verify', '搭建并验证远程天气服务', ['Supabase', 'WeatherKit', 'Codex']),
         ],
       },
       {
         label: '延伸阅读',
+        collapsed: false,
         separate: true,
         items: [
-          page('ai-from-scaling/extra-mcp-typescript', 'TypeScript 与缓存工具的参数校验', ['TypeScript', 'Zod', 'stdio'], '缓存工具的参数校验'),
-          page('ai-from-scaling/extra-tool-use-story', '工具调用简史：ReAct、函数调用、MCP 与 Skills', ['Agent 历史'], '工具调用简史'),
+          page('ai-from-scaling/extra-tool-use-story', '工具调用简史', ['Agent 历史']),
+          page('ai-from-scaling/07-music-space-mcp', '音乐选修 · 钢琴排练与舞台预演', ['MIDI', '舞台布局']),
         ],
       },
     ],
@@ -174,8 +153,8 @@ export const navigation = [
         label: 'MCP：工具发现、接入与执行权限',
         tags: ['MCP', '工具权限'],
         items: [
-          page('agent-engineering/01-mcp-tool-source', 'MCP 工具源：把外部工具接进 Harness', ['工具发现', 'MCP']),
-          page('agent-engineering/02-mcp-policy', '工具策略：允许、拒绝与确认执行', ['权限策略']),
+          page('agent-engineering/01-mcp-tool-source', '把外部工具接入 Harness', ['工具发现', 'MCP']),
+          page('agent-engineering/02-mcp-policy', 'MCP 工具授权与结果限额', ['权限策略']),
         ],
       },
       {

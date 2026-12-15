@@ -159,7 +159,7 @@ warm and hopeful, 80 BPM, D major, 4/4, sparse arrangement.
 
 保存两份音频/工作流和一句听感对照；首次加载与改提示后耗时分开记，未改输入的缓存命中不算生成测速。
 
-音频可给[舞台预演台](../ai-from-scaling/08-music-photo-mcp.md)驱动灯光和镜头；[钢琴排练台](../ai-from-scaling/07-music-space-mcp.md)需 MIDI 逐音符数据，不能用混音代替。
+在[音乐选修](../ai-from-scaling/07-music-space-mcp.md)中，音频可驱动舞台灯光和镜头。钢琴排练需要 MIDI 的逐音符数据。
 
 模型、节点、模板核对日期 **2026-10-29**；仅做静态连接检查，**未在 Windows 目标环境实测生成、听感或峰值内存**。
 

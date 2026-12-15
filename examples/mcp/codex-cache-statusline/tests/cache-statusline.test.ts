@@ -51,6 +51,10 @@ function textNode(label: string, color = 'status-usage') {
   return { type: 'text', props: { color }, children: [label] };
 }
 
+function query(client: Client, inputTokens: number, cachedInputTokens: number) {
+  return client.callTool({ name: 'get_cache_stats', arguments: { inputTokens, cachedInputTokens } });
+}
+
 async function assertCacheLine(client: Client, state: unknown, label: string) {
   const result = await client.readResource({
     uri: footerUri,
@@ -159,18 +163,24 @@ test('状态栏优先显示当前速度和 CH，并按原生配色和已选顺�
   });
 });
 
-test('保留手动查询接口及其异常行为', async () => {
+test('手动计算不会改写页脚使用的最近一次采样', async () => {
+  await withCacheClient(async (client, stateDir) => {
+    recordModelRequest(stateDir, { input_tokens: 200, cached_input_tokens: 150 });
+    const state = snapshot(1000, 500);
+    assert.deepEqual((await query(client, 200, 150)).structuredContent, { hitRate: 0.75 });
+    await assertCacheLine(client, state, 'CH75.0%');
+    assert.deepEqual((await query(client, 200, 100)).structuredContent, { hitRate: 0.5 });
+    await assertCacheLine(client, state, 'CH75.0%');
+  });
+});
+
+test('手动查询保留精度，区分总输入为零和无效参数', async () => {
   await withCacheClient(async (client) => {
-    const query = (inputTokens: number, cachedInputTokens: number) => client.callTool({
-      name: 'get_cache_stats',
-      arguments: { inputTokens, cachedInputTokens },
-    });
-    assert.deepEqual((await query(200, 100)).structuredContent, { hitRate: 0.5 });
-    assert.deepEqual((await query(200, 150)).structuredContent, { hitRate: 0.75 });
-    assert.deepEqual((await query(84756, 79616)).structuredContent, { hitRate: 79616 / 84756 });
-    assert.equal((await query(200, -1)).isError, true);
-    assert.deepEqual((await query(0, 0)).structuredContent, { hitRate: null });
-    const result = await query(200, 201);
+    assert.deepEqual((await query(client, 200, 0)).structuredContent, { hitRate: 0 });
+    assert.deepEqual((await query(client, 84756, 79616)).structuredContent, { hitRate: 79616 / 84756 });
+    assert.equal((await query(client, 200, -1)).isError, true);
+    assert.deepEqual((await query(client, 0, 0)).structuredContent, { hitRate: null });
+    const result = await query(client, 200, 201);
     assert.equal(result.isError, true);
     assert.deepEqual(result.content, [{ type: 'text', text: '缓存 token 数不能大于总输入 token 数。' }]);
   });

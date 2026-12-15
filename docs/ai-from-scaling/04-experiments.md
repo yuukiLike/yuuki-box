@@ -96,8 +96,10 @@ pnpm agent:tool-calling-harness:live --max-rounds 6
 <details>
 <summary>迁移到代码修复</summary>
 
-[同一条断言](06-github-lab-mcp.md)应在原版失败、候选版通过。还要核对修改范围和[测试是否变弱](../ai-practices/05-test-generation.md)。
+检查「满 100 元免运费」时，让同一条断言在原版失败、修复版通过。还要核对修改范围，确认测试仍然检查相同条件。
+
+[用 MCP 审查 PR](../mcp-projects/pr-review.md)
 
 </details>
 
-[用 MCP 调用缓存工具](../mcp-projects/README.md) · [Agent 工程](../agent-engineering/README.md)
+[Agent 工程](../agent-engineering/README.md)

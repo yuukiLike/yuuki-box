@@ -33,7 +33,7 @@ pnpm agent:tool-calling-harness:offline
 
 [真实模型](04-experiments.md#live-model)需要 DeepSeek API key，发送任务和工具结果会产生用量。
 
-- [MCP 缓存工具](../mcp-projects/README.md) · 调用独立进程
+- [用 MCP 审查 PR](../mcp-projects/pr-review.md) · 读取代码并验证运费
 - [运行恢复](../agent-engineering/05-harness-vertical-slice.md) · 保存运行状态
 - [Attention 与 KV Cache](../kv-cache/02-attention-and-kv.md) · 理解计算复用
 

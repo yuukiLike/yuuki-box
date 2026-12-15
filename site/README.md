@@ -1,6 +1,6 @@
 # Yuuki Astro 文档站
 
-Astro 与 Starlight 从 `docs/` 读取正文。[模型与 Agent](../docs/ai-from-scaling/README.md)、[MCP 工具](../docs/mcp-projects/README.md)与[应用通信](../docs/ai-communication/README.md)可独立学习。
+Astro 与 Starlight 从 `docs/` 读取正文。[模型与 Agent](../docs/ai-from-scaling/README.md)、[MCP 工具](../docs/mcp-projects/pr-review.md)与[应用通信](../docs/ai-communication/README.md)可独立学习。
 
 ## 维护学习路线
 

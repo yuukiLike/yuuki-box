@@ -203,6 +203,12 @@ h1#_top { margin-top: 0; font-weight: 650; line-height: 1.45; text-wrap: pretty;
 .content-panel + .content-panel { border-top: 0; padding-top: .5rem; }
 .sl-markdown-content { line-height: 1.85; overflow-wrap: anywhere; }
 .sl-markdown-content > p { text-wrap: pretty; }
+@media screen {
+  .sl-markdown-content .source-files pre {
+    max-block-size: 14rem;
+    overflow: auto;
+  }
+}
 .sl-markdown-content .example-pair {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
@@ -555,11 +561,6 @@ footer .meta:empty { display: none; }
 .directory-home .directory-chapters > summary::before { display: none; }
 /* 直达课程时，浏览器会展开上层目录，给标题和简介留出空间。 */
 .directory-home .document-directory[id] { scroll-margin-block-start: 9rem; }
-.directory-home .document-directory[id] > .directory-group + .directory-group { margin-block-start: .15rem; }
-.directory-home .directory-group > .directory-chapters > summary {
-  font-size: .875rem;
-  color: var(--sl-color-gray-2);
-}
 .directory-chapters > summary::-webkit-details-marker { display: none; }
 .directory-home .directory-chapters > summary:hover { color: var(--sl-color-accent-high); background: var(--yuuki-hover); }
 .directory-chapters[open] > summary svg { transform: rotate(90deg); }

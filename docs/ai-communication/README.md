@@ -12,13 +12,13 @@
 
 - [JSON-RPC](02-json-rpc.md) · 让后发的请求先返回
 - [SSE](03-sse.md) · 把分段到达的字节拼成事件
-- [MCP](04-mcp.md) · 对照计算缓存命中率和读取页脚
+- [MCP](04-mcp.md) · 在 LabX 对照调用工具和读取页脚
 - [超时与取消](05-failure.md) · 核对停止等待后的执行次数
 
 <details>
 <summary>本地验证与延伸</summary>
 
-需 Node.js ≥22.22，在仓库根目录运行。笔记和事件流实验只用标准库。调试真实 MCP 报文需要另外安装对应服务。
+需 Node.js ≥22.22，在仓库根目录运行。笔记和事件流实验只用标准库。
 
 ```sh
 node --test docs/ai-communication/labs/verify.test.mjs
