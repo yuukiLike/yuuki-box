@@ -279,7 +279,7 @@ pnpm dsh web --patch ./scratch-plugin/cordis.yml
 
 本站可先记工具事件，收尾运行 `pnpm --dir site check` 和 `pnpm docs:build`；无需逐字构建，检查结果须对应当前版本。
 
-模型请求用量不在工具事件中，见 [Codex `PostModelRequest` 示例](../mcp-projects/codex-cache-statusline.md#cache-usage-hook)。
+模型请求用量不在工具事件中，见 [Codex `PostModelRequest` 示例](../mcp-projects/codex-cache-statusline.md#登记用量-hook)。
 
 ## 六个常见误解
 

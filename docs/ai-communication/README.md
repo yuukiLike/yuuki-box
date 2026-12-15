@@ -1,50 +1,30 @@
-# AI 应用通信：从 RPC、SSE 到 Agent 工具调用
-
-先让另一个进程读一条笔记，再看并发配对、分段接收和超时分别改变了哪一步。
-
-<div class="heading-alias" id="今天只学第一课" aria-hidden="true"></div>
+# 应用通信
 
 ## 入门实验
 
-[运行第一课的读笔记示例](01-rpc.md#先运行)。在终端找出发送和接收的两条消息，核对它们是否带同一个 `id`。
+从[读一条笔记](01-rpc.md)开始。客户端发出请求，另一个进程返回结果。
+
+<ol class="process-flow">
+  <li><b>发送</b>指定操作和参数</li>
+  <li><b>执行</b>服务读取笔记</li>
+  <li><b>接收</b>按请求 ID 配对</li>
+</ol>
+
+- [JSON-RPC](02-json-rpc.md) · 让后发的请求先返回
+- [SSE](03-sse.md) · 把分段到达的字节拼成事件
+- [MCP](04-mcp.md) · 对照计算缓存命中率和读取页脚
+- [超时与取消](05-failure.md) · 核对停止等待后的执行次数
 
 <details>
-<summary>协议与实验目录</summary>
+<summary>本地验证与延伸</summary>
 
-| 课 | 学什么 |
-| --- | --- |
-| [1 · RPC](01-rpc.md) | 请另一个程序做事 |
-| [2 · JSON-RPC](02-json-rpc.md) | 用编号找到对应结果 |
-| [3 · SSE](03-sse.md) | 一边接收，一边显示 |
-| [4 · MCP](04-mcp.md) | 让应用调用外部工具 |
-| [5 · 取消与超时](05-failure.md) | 区分停止等待与停止执行 |
-| [HTTP SSE 重连](03-sse-http.md) | 入门后用真实 HTTP 验证断流、续接与完成 |
-| [Yuuki 运行时](06-yuuki.md) | 沿源码定位请求、流式接收与工具执行 |
+需 Node.js ≥22.22，在仓库根目录运行。笔记和事件流实验只用标准库。调试真实 MCP 报文需要另外安装对应服务。
 
-</details>
-
-<div class="heading-alias" id="学完后选做让-codex-查询-apple-天气" aria-hidden="true"></div>
-
-## 远程天气 MCP
-
-[远程天气服务](weather-mcp/README.md)在本地工具调用的基础上增加 Supabase 登录、WeatherKit 凭据与部署。
-
-<details>
-<summary>运行环境与检查</summary>
-
-需 Node.js ≥22.22。新增实验只用标准库，无需安装依赖或模型 Key；直接运行 TypeScript 不会检查类型。[Node 文档](https://nodejs.org/docs/latest-v24.x/api/typescript.html)
-
-第四课使用已有 MCP 示例，首次运行要按原教程安装依赖。
-
-检查新增实验：
-
-```bash
+```sh
 node --test docs/ai-communication/labs/verify.test.mjs
 node --experimental-eventsource --test docs/ai-communication/labs/sse-http.test.mjs
 ```
 
-整理于 2026-10-25，HTTP SSE 补于 2026-10-30。本地实验已运行：入门模拟分片，HTTP 示例验证真实 HTTP、重连与提前关闭；真实模型、界面性能未测。第六课为源码阅读。
+[HTTP 断流与续接](03-sse-http.md) · [Yuuki 运行时](06-yuuki.md) · [远程天气授权](weather-mcp/README.md)
 
 </details>
-
-返回[文档目录](../../site/src/pages/index.astro) · 跨专题联读[前端与 AI 实验](../learning/ai-frontend-intersections.md)。

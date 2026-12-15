@@ -4,28 +4,17 @@ next: false
 
 # 舞台预演台
 
-本案例与[钢琴排练台](07-music-space-mcp.md)共用服务与时间轴。使用 Pi 时，沿用[同一条登记命令](07-music-space-mcp.md#接入-pi)。
-
-先只改音箱间距和机位，留下俯视图做对照。主屏、阶梯、话筒和灯架仍是可分别调整的三维部件，音乐与贴图可以从文件导入。
-
 ![舞台预演台与实际 MCP 调用](../../site/public/images/music-space-photo.png)
 
 ## 打开剧场
 
-按[示例 README](../../examples/mcp/piano-and-stage/README.md)安装后，在根目录执行：
-
-```bash
-pnpm mcp:piano-and-stage:demo
-pnpm mcp:piano-and-stage:preview
-```
+复用[钢琴排练台的启动步骤](07-music-space-mcp.md#打开第一场实验)和 [Pi 登记](07-music-space-mcp.md#接入-pi)。
 
 打开打印的地址，选择“演出舞台预演台”：
 
 1. 点“运行这一步”：`inspect_scene` 读取版本，`update_scene` 把音箱间距改为 8、机位改为 `plan`。
 2. 对照俯视图的音箱、间距线与实际调用记录。
 3. 点“整体展示”“渲染当前预览”，打开返回的 PNG。
-
-**停点：** 把参数对应到部件变化，并找到导出文件。
 
 ![舞台俯视与音箱间距线](../../site/public/images/music-space-stage-plan.png)
 
@@ -38,23 +27,12 @@ pnpm mcp:piano-and-stage:preview
 | `stage.speakers` | `model.speakerSpread`：音箱间距 |
 | `stage.lights` | `cues.light / photo.pulse`：段落与音量响应 |
 
-先将 UUID 和版本替换为 `inspect_scene` 刚返回的值：
+用 `inspect_scene` 返回的 `sceneId` 和 `revision` 填写 `update_scene` 的 `sceneId` 和 `expectedRevision`。核对返回的 `scene.model` 和新版本。
 
-```json
-{
-  "name": "update_scene",
-  "arguments": {
-    "sceneId": "当前场景的 UUID",
-    "expectedRevision": 2,
-    "model": { "speakerSpread": 8, "screenHeight": 4 },
-    "presentation": { "view": "plan", "labels": true }
-  }
-}
-```
+<mark class="caution">展示比例不是场地或声学测量</mark>，也未验证制造尺寸与承重。
 
-比较输入、返回的 `scene.model / revision` 与实际部件；滑块和外部 AI 调用经过同一 MCP。<mark class="caution">展示比例不是场地或声学测量</mark>，也未验证制造尺寸与承重。
-
-## 给主屏换内容，再给片段配灯光
+<details>
+<summary>更换主屏内容与灯光</summary>
 
 `import_music` 接收 MIDI 或音频，`create_photo_scene` 把 `imagePath` 变为主屏内容；可选透明 `layers` 与灰度 `depthPath` 互斥。背景不透明，最多四个有实际 alpha 的图层；素材与生成提示见 [assets/README.md](../../examples/mcp/piano-and-stage/assets/README.md)。实体部件由代码创建，GLB 内嵌屏幕贴图。
 
@@ -70,7 +48,9 @@ pnpm mcp:piano-and-stage:preview
 
 时间须唯一且在素材时长内；`light` 平滑改变冷暖与强度，音量包络参与响应。示例用 MIDI 完整混音，段落标记来自人工安排。
 
-## 交付预演图、短片与三维模型
+</details>
+
+## 导出预演
 
 - `render_preview`：当前机位、时刻的 PNG。
 - `export_clip`：0.5–20 秒、24/30fps 的 H.264/AAC MP4。
@@ -85,13 +65,4 @@ pnpm mcp:piano-and-stage:preview
 
 </details>
 
-## 沿一次调用读代码
-
-```text
-展示页 / AI 宿主 → MCP Client → tools/call
-→ Zod 参数校验 → 场景版本与保存 → 模型更新 → 预览或导出
-```
-
-入口：[工具注册](../../examples/mcp/piano-and-stage/src/tools.ts)、[场景保存](../../examples/mcp/piano-and-stage/src/store.ts)、[舞台部件](../../examples/mcp/piano-and-stage/web/stage.ts)、[时间轴](../../examples/mcp/piano-and-stage/src/timeline.ts)、[逐帧导出](../../examples/mcp/piano-and-stage/src/render.ts)。再只改一次屏幕高度，固定时刻渲染比较；技术检查通过后，画面与听感仍由人验收。
-
-返回[音乐 1](07-music-space-mcp.md)或[MCP 案例](../mcp-projects/README.md)。
+[舞台部件](../../examples/mcp/piano-and-stage/web/stage.ts) · [场景保存](../../examples/mcp/piano-and-stage/src/store.ts) · [逐帧导出](../../examples/mcp/piano-and-stage/src/render.ts)

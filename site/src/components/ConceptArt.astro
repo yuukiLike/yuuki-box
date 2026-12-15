@@ -26,30 +26,17 @@ const { name } = Astro.props;
     <rect x="65" y="24" width="29" height="24" rx="6" class="paper" />
     <path d="m71 36 5-5m-5 5 5 5m12-5-5-5m5 5-5 5"/>
   </>}
-  {['check','file'].includes(name) && <>
+  {name === 'check' && <>
     <path d="M25 9H60L74 23V62H25Z" class="paper"/>
     <path d="M60 9V23H74M35 23H49M35 34H62M35 44H50"/>
-    {name === 'check' ? <>
-      <circle cx="74" cy="49" r="15" fill="currentColor"/>
-      <path d="m67 49 5 5 10-11" stroke="var(--sl-color-bg)" stroke-width="3"/>
-    </> : <path d="M65 46H95m-9-9 9 9-9 9" stroke-width="3"/>}
-  </>}
-  {name === 'messages' && <>
-    <path d="M13 10H65V41H34L22 52V41H13Z" class="paper"/>
-    <path d="M23 21H53M23 30H39"/>
-    <path d="M47 30H91V57H84V65L73 57H47Z" fill="currentColor"/>
-    <path d="M58 43H80" stroke="var(--sl-color-bg)" stroke-dasharray="2 7" stroke-width="3"/>
+    <circle cx="74" cy="49" r="15" fill="currentColor"/>
+    <path d="m67 49 5 5 10-11" stroke="var(--sl-color-bg)" stroke-width="3"/>
   </>}
   {name === 'meter' && <>
     <rect x="10" y="11" width="84" height="50" rx="6" class="paper"/>
     <path d="M11 24H93M21 17H22M29 17H30M37 17H38M21 34H61M21 41H46"/>
     <rect x="21" y="49" width="62" height="5" rx="2" opacity=".25" fill="currentColor"/>
     <rect x="21" y="49" width="43" height="5" rx="2" fill="currentColor"/>
-  </>}
-  {name === 'weather' && <>
-    <circle cx="65" cy="26" r="14" fill="currentColor" opacity=".22"/>
-    <path d="M65 4V7M43 26H46M84 26H88M49 10 52 13M78 13 81 10"/>
-    <path d="M26 58A12 12 0 0 1 26 34A20 20 0 0 1 64 34A12 12 0 1 1 68 58Z" class="paper"/>
   </>}
   {name === 'rpc' && <>
     <rect x="8" y="16" width="27" height="39" rx="5" class="paper"/><rect x="69" y="16" width="27" height="39" rx="5" class="paper"/>

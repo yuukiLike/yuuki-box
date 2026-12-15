@@ -1,7 +1,5 @@
 # 3 · 从 Supabase 后端查询 Apple 天气
 
-先把 REST 签名所需的三个标识和私钥分开，再看后端怎样用它们发出一次天气请求。
-
 WeatherKit REST API 可由 Supabase Edge Function 调用，无需 Apple 设备。[WeatherKit 概览](https://developer.apple.com/weatherkit/)
 
 ## 1. 准备四个值
@@ -19,30 +17,13 @@ WeatherKit REST API 可由 Supabase Edge Function 调用，无需 Apple 设备�
 
 ## 2. 看清 Apple token 代表谁
 
-JWT 的 header：
+<ol class="process-flow">
+  <li><b>标识服务</b>用 Key ID 和团队标识组成请求头</li>
+  <li><b>签名</b>用私钥执行 ES256</li>
+  <li><b>请求</b>只向 WeatherKit 发送开发者令牌</li>
+</ol>
 
-```json
-{
-  "alg": "ES256",
-  "kid": "APPLE_KEY_ID",
-  "id": "APPLE_TEAM_ID.APPLE_SERVICE_ID"
-}
-```
-
-payload 只放 Apple 文档要求的四个 claims：
-
-```json
-{
-  "iss": "APPLE_TEAM_ID",
-  "sub": "APPLE_SERVICE_ID",
-  "iat": 1792972800,
-  "exp": 1792973400
-}
-```
-
-时间在运行时计算；Apple token 代表开发者团队与服务，不放用户邮箱、Supabase token 或 MCP `aud`。
-
-示例选择十分钟有效期，并非 Apple 的强制时长。[JWT 字段与 ES256 签名要求](https://developer.apple.com/documentation/weatherkitrestapi/request-authentication-for-weatherkit-rest-api)
+JWT 头的 `kid` 对应 Key ID，`id` 是 `团队 ID.服务 ID`。载荷由 `iss`（团队）、`sub`（服务）、`iat` 和 `exp` 组成，不放用户资料。示例有效期为十分钟。[JWT 字段](https://developer.apple.com/documentation/weatherkitrestapi/request-authentication-for-weatherkit-rest-api)
 
 ## 3. 写 WeatherKit 适配器
 
@@ -198,18 +179,10 @@ import 映射见下一课 `deno.json`；此处先阅读数据路径。
 
 </details>
 
-## 5. 来源标识属于结果的一部分
+## 4. 显示来源标识
 
 展示须有 Apple Weather 标识及法律来源链接。`/attribution/{language}` 返回标识地址，`metadata.attributionURL` 返回来源；相对标识路径需补 Apple 域名。[标识资源](https://developer.apple.com/documentation/weatherkitrestapi/attribution)、[Apple 展示要求](https://developer.apple.com/weatherkit/)
 
 <mark class="caution">返回标识地址不等于用户看见标识。</mark>Host 可能不渲染图片；第五课独立验收实际标识与来源，未通过前仅作开发联调。
 
 资格与额度仅为访问控制练习。本例不存原始天气或批量下载；商业化需另核对原始数据收费、分发、派生数据库与缓存条款。[Developer Program 协议，Attachment 8](https://developer.apple.com/support/terms/apple-developer-program-license-agreement/)
-
-<div class="heading-alias" id="到这里就停" aria-hidden="true"></div>
-
-## 验收标准
-
-核对私钥留后端、token 只发 Apple、结果保留时间来源，再接 [MCP 工具](04-mcp-server.md)。
-
-[上一课](02-supabase-auth.md) · [目录](README.md) · [下一课：MCP 工具](04-mcp-server.md)

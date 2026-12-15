@@ -1,54 +1,30 @@
 # 语音交互：edge-tts 合成、Whisper 转写与 VAD 人声检测
 
-先用一份文本生成可播放的音频。收到录音后才需要转写，想把录音切段时再做人声检测。按想得到的产物选下面的一站。
-
-| 工具 / 源码 | 做什么 | 费用与联网 |
-|---|---|---|
-| [edge-tts](https://github.com/rany2/edge-tts) | 文字 → 声音（TTS） | 在线免 Key，文字发给微软 |
-| [whisper.cpp](https://github.com/ggml-org/whisper.cpp) | 声音 → 文字（转写） | 下载模型后，本地免费运行 |
-| [silero-vad](https://github.com/snakers4/silero-vad) | 找出人声与静音（VAD） | 安装后，本地免费运行 |
-
-云端语音与赠额范围见 [OpenAI API：额度、图片与语音](../agent-engineering/openai-api.md)，含旧 TTS 迁移安排。
-
-应用选题见[语音、音乐与多模态小项目](../agent-engineering/openai-api-projects.md)：灵感卡、有声笔记或口答复习。
+[edge-tts](https://github.com/rany2/edge-tts) 在线合成，无需 API Key，**文字会发往微软**。转写和人声检测可在下载模型后用 [whisper.cpp](https://github.com/ggml-org/whisper.cpp) 和 [silero-vad](https://github.com/snakers4/silero-vad) 在本地完成。
 
 [![TTS 把文字变音频，VAD 找人声时间段，ASR 将录音转写为文字](../../site/public/diagrams/tts/speech-paths.svg)](../../site/public/diagrams/tts/speech-paths.svg)
 
-**先准备一次：Mac + 独立 Python 环境**
+## 第一站 · edge-tts：先听见一句话
 
-2026-10-14 确认本机有 Homebrew、Python **3.14.6**、pip **26.1.2**；下面在虚拟环境用 `python -m pip`。
+只需试一句中文，见[合成和播放](让-Yuuki-开口说第一句话.md#合成和播放)。生成配音和字幕时，在 Mac 上准备 Python 3 环境。
 
 ```bash
 mkdir -p ~/voice-lab
 cd ~/voice-lab
 python3 -m venv .venv
 source .venv/bin/activate
-```
-
-文件放 `~/voice-lab`，新终端先激活环境：
-
-```bash
-cd ~/voice-lab
-source .venv/bin/activate
-```
-
-## 第一站 · edge-tts：先听见一句话
-
-下载安装：
-
-```bash
 python -m pip install edge-tts
 ```
 
-一句话合成见[播放第一句中文](让-Yuuki-开口说第一句话.md#合成和播放)。要生成配音和字幕，把 UTF-8 文本保存为 `article.txt`，再运行下面的命令。
+把可公开的 UTF-8 文本保存为 `~/voice-lab/article.txt`，在同一终端运行。
 
 ```bash
 edge-tts --voice zh-CN-XiaoxiaoNeural --file article.txt --write-media article.mp3 --write-subtitles article.srt
 ```
 
-得到 `article.mp3` 和 `article.srt`。[官方用法](https://github.com/rany2/edge-tts#usage)
+用 `afplay article.mp3` 播放，打开 `article.srt` 核对字幕时间。换终端时回到 `~/voice-lab` 并执行 `source .venv/bin/activate`。
 
-听到 `hello.mp3`，再按需生成字幕；录音输入部分为选读。
+[命令用法](https://github.com/rany2/edge-tts#usage) · [云端语音与额度](../agent-engineering/openai-api.md) · [语音项目](../agent-engineering/openai-api-projects.md)
 
 <details>
 <summary>选读：录音转写、人声检测与组合验证</summary>
@@ -64,10 +40,10 @@ curl -fL https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.bin
 
 安装包不含模型，需要第二行单独下载。[Homebrew 安装说明](https://formulae.brew.sh/formula/whisper.cpp)、[官方模型说明](https://github.com/ggml-org/whisper.cpp/tree/master/models)
 
-将 `hello.mp3` 或其他录音转为 16 kHz 单声道 WAV：
+将 `article.mp3` 或其他录音转为 16 kHz 单声道 WAV：
 
 ```bash
-ffmpeg -i hello.mp3 -ar 16000 -ac 1 -c:a pcm_s16le audio.wav
+ffmpeg -i article.mp3 -ar 16000 -ac 1 -c:a pcm_s16le audio.wav
 ```
 
 用法 ①：中文录音 → 文字文件。
@@ -130,7 +106,7 @@ PY
 
 ## 组合验证
 
-把 `hello.mp3` 转回文字，再打印人声时间；对照声音、转写和区间。接入工作台见[模型与语音基础](../architecture/ai-and-speech-foundation.md)。
+把 `article.mp3` 转回文字，再打印人声时间；对照声音、转写和区间。接入工作台见[模型与语音基础](../architecture/ai-and-speech-foundation.md)。
 
 </details>
 

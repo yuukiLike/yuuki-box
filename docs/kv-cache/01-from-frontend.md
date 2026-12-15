@@ -1,37 +1,12 @@
 # 从前端数组到前缀复用
 
-对 `[3, 5, 2]` 求累计和。末尾加 4 和把中间的 5 改为 8，分别会让多少旧结果失效？
+## 输入与累计和
 
-## 第一步：区分输入和算出来的结果
-
-三个输入及对应累计和：
-
-```js
-const inputs = [3, 5, 2];
-const totals = [3, 8, 10]; // 3；3 + 5；3 + 5 + 2
-```
-
-`inputs` 是输入，`totals` 是派生结果；过滤列表和 Markdown 解析结果也属于派生数据。
-
-末尾追加 `4`，保留旧结果 `3、8、10`，继续计算：
-
-```js
-const nextTotal = totals.at(-1) + 4; // 10 + 4 = 14
-```
+每个位置的累计和等于上一项的结果加当前输入。末尾追加一个数，只需多算一次。
 
 [![累计和对照：追加 4 只增加 14；将中间的 5 改成 8 后，要从修改处重算 11、13、17](../../site/public/diagrams/kv-cache/04-prefix-change.svg)](../../site/public/diagrams/kv-cache/04-prefix-change.svg)
 
-图中绿色保留旧结果，蓝色只算新增部分，即增量计算。
-
-## 第二步：前缀是什么，为什么修改会往后传播
-
-**前缀**就是从开头开始连续相同的一段。旧输入 `[3, 5, 2, 4]` 改成 `[3, 8, 2, 4]`，共同前缀只剩 `[3]`。
-
-输入 `2、4` 未变，但累计值依赖前一项结果，仍须重算。
-
-**失效**是旧结果不再适用；此处从第二项开始，后续数字相同也不能复用。
-
-若位置只依赖自身与前缀，末尾追加就不改变旧位置；模型的条件见[下一站](02-attention-and-kv.md)。
+**中间修改会影响整个后缀。** 第二项从 5 改为 8 后，前缀只剩 `[3]`。后两项输入虽然没变，累计和也要重算。
 
 <div class="heading-alias" id="只跑一个小实验" aria-hidden="true"></div>
 
@@ -52,16 +27,14 @@ node docs/kv-cache/labs/prefix-cache.mjs
 
 </div>
 
-<mark class="caution">输入不变，依赖变了也会失效</mark>。下一步：[Q/K/V](02-attention-and-kv.md)。
+倍率变化时，即使输入相同，也要重新计算所有项。模型中的例子见 [Q/K/V](02-attention-and-kv.md)。
 
 <details>
-<summary>选读：React useMemo 的复用粒度</summary>
+<summary>React 的 useMemo 复用了什么？</summary>
 
 <div class="heading-alias" id="第三步再回头看-usememo" aria-hidden="true"></div>
 
-## 第三步：useMemo 的复用粒度
-
-假设格式化每条消息的函数只依赖该消息的内容：
+假设格式化函数只依赖单条消息的内容。
 
 ```jsx
 const formatted = useMemo(
@@ -74,7 +47,7 @@ const formatted = useMemo(
 
 [![useMemo 依赖变化时重新调用整个计算；计算内部若自行保留兼容前缀状态，就可以复用前三项，只新算第四项](../../site/public/diagrams/kv-cache/05-cache-granularity.svg)](../../site/public/diagrams/kv-cache/05-cache-granularity.svg)
 
-上图缓存整个返回值，下图自行复用前缀。React 比较 `Object.is`；模型缓存检查输入与配置，条件不同。
+React 用 `Object.is` 比较每个依赖项。按前缀复用时，还要核对输入和计算配置。
 
 </details>
 

@@ -3,6 +3,10 @@ import CharacterLab from './CharacterLab.astro';
 import HarnessTrace from './HarnessTrace.astro';
 import AgentTrace from './AgentTrace.astro';
 import StabilityLab from './StabilityLab.astro';
+import PrefixCache from './PrefixCache.astro';
+import CacheStats from './CacheStats.astro';
+import CacheFooter from './CacheFooter.astro';
+import McpMessages from './McpMessages.astro';
 import McpReview from './McpReview.astro';
 import { learningStep } from '../lib/learning-guide.mjs';
 
@@ -14,11 +18,18 @@ const label = entry.data.title;
 const step = learningStep(id);
 const prediction = id === 'ai-from-scaling/01-understand-models';
 const training = id === 'ai-from-scaling/02-train-a-model';
-const trace = id === 'ai-from-scaling/04-experiments';
-const delegation = id === 'agent-engineering/08-a2a-runtime';
-const stability = id === 'learning/ui-stability';
-const review = id === 'mcp-projects/pr-review';
-const experiment = prediction || training || trace || delegation || stability || review;
+const experiments: Record<string, typeof CacheStats> = {
+  'ai-from-scaling/04-experiments': HarnessTrace,
+  'agent-engineering/08-a2a-runtime': AgentTrace,
+  'learning/ui-stability': StabilityLab,
+  'mcp-projects/pr-review': McpReview,
+  'kv-cache': PrefixCache,
+  'mcp-projects': CacheStats,
+  'mcp-projects/codex-cache-statusline': CacheFooter,
+  'ai-communication/04-mcp': McpMessages,
+};
+const Experiment = experiments[id];
+const experiment = prediction || training || Experiment;
 const instructions = step && [
   { label: '先做', text: step.first, href: experiment ? '#experiment' : '#learning-step-start' },
   { label: '验收', text: step.stop, href: null },
@@ -45,10 +56,7 @@ const instructions = step && [
     })}
   </dl>
   {experiment && <div id="experiment">
-    {stability && <StabilityLab />}
-    {review && <McpReview />}
-    {delegation && <AgentTrace />}
-    {trace && <HarnessTrace />}
+    {Experiment && <Experiment />}
     {(prediction || training) && <CharacterLab training={training} />}
   </div>}
 </details>}

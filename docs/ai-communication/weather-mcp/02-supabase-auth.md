@@ -1,12 +1,6 @@
 # 2 · Supabase 登录与天气访问授权
 
-从三个地址认清登录、授权和工具请求的边界。Codex 得到的访问令牌应专用于这个天气服务。
-
-先用独立项目；迁入已有项目时保留现有 RLS、OAuth 客户端和 Token Hook。
-
-[![用户 token 只发天气服务，Apple token 只发 WeatherKit，私钥留在服务端](../../../site/public/diagrams/weather-mcp/token-boundaries.svg)](../../../site/public/diagrams/weather-mcp/token-boundaries.svg)
-
-本课只做用户授权；Apple 签名留到下一课，两套 Bearer 不能互换。
+在独立项目配置 OAuth。接入已有项目时，保留现有 RLS、客户端和 Token Hook。
 
 ## 1. 记下三个地址
 
@@ -272,11 +266,3 @@ await loadConsent();
 Auth Redirect URLs 允许 `/oauth/consent` 及授权参数。首轮同浏览器完成邮件登录；生产环境另验现有回调、跨设备邮件、限流与错误。[Supabase 邮件登录](https://supabase.com/docs/guides/auth/auth-email-passwordless)、[同意页 API](https://supabase.com/docs/guides/auth/oauth-server/getting-started#build-your-authorization-ui)
 
 仅跳转 Supabase 验证后返回的 `redirect_url`，不用任意 URL 参数；名称和 scope 用 `textContent` 显示。
-
-<div class="heading-alias" id="到这里就停" aria-hidden="true"></div>
-
-## 验收标准
-
-核对发现文档、测试用户资格和 Hook 范围；[第五课](05-connect-and-verify.md) 验证登录与 audience，下一步准备 [Apple 凭证](03-apple-weatherkit.md)。
-
-[上一课](01-user-journey.md) · [目录](README.md) · [下一课：Apple WeatherKit](03-apple-weatherkit.md)

@@ -1,0 +1,62 @@
+---
+import { cacheLabel } from '../../../examples/mcp/codex-cache-statusline/src/cache';
+
+const samples = [
+  { label: '命中缓存', hits: 79616, note: '79,616 ÷ 84,756，保留一位小数。' },
+  { label: '本次零命中', hits: 0, note: '对话有过缓存记录，最近一次命中数为 0。' },
+  { label: '缺少采样', hits: undefined, note: '缺少本次用量，不能拿累计命中率代替。' },
+];
+---
+
+<fieldset class="study-switch" aria-label="最近一次采样">
+  {samples.map(({ label, hits, note }, i) => {
+    const latest = hits === undefined ? undefined : { input_tokens: 84756, cached_input_tokens: hits, cache_write_input_tokens: 0 };
+    return <>
+      <label><input type="radio" name="sample" checked={i === 0} />{label}</label>
+      <figure class="study-view">
+        <div class="flow">
+          <div>
+            <b>Codex 快照</b>
+            <span>对话 A · 有缓存记录</span>
+          </div>
+          <div class="hook">
+            <b>用量 Hook</b>
+            <span>{latest ? `A.json · ${hits?.toLocaleString('en-US')} / 84,756` : '没有 A 的采样'}</span>
+          </div>
+        </div>
+        <svg viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M50 0V6Q50 10 54 10H146Q150 10 150 6V0M100 10V22M98 18L100 22L102 18" />
+        </svg>
+        <div class="provider"><code>cache-stats</code> 按对话 ID 读取用量</div>
+        <div class="terminal">
+          <span>Codex</span>
+          <samp><strong>{cacheLabel(latest, 48085248)}</strong> <span>Context 16% used</span> <span>48.7M in</span></samp>
+        </div>
+        <figcaption>{note}</figcaption>
+      </figure>
+    </>;
+  })}
+</fieldset>
+
+<style>
+  figure { font-size: .83rem; line-height: 1.65; text-align: center; }
+  .flow { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: .4rem; }
+  .flow > div, .provider { border-radius: .45rem; padding: .45rem .2rem; background: color-mix(in srgb, currentColor 7%, var(--sl-color-bg)); color: var(--topic-sky); }
+  .flow .hook { color: var(--topic-gold); }
+  b { display: block; font-weight: 600; }
+  .flow span { color: var(--sl-color-gray-2); font-size: .79rem; }
+  svg { display: block; width: 100%; height: 1.45rem; }
+  path { fill: none; stroke: var(--sl-color-gray-4); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .provider { color: var(--topic-emerald); }
+  code, samp { font: .83rem/1.65 var(--sl-font-mono); }
+  .terminal, samp { display: flex; gap: .3rem 1rem; flex-wrap: wrap; align-items: center; }
+  .terminal { margin-block: .6rem; padding: .65rem .8rem; border-radius: .4rem; background: #1e1e2e; color: #bac2de; }
+  samp { color: #cdd6f4; }
+  strong { color: #fab387; background: #fab3871f; padding: 0 .3rem; border-radius: .2rem; }
+  figcaption { color: var(--sl-color-gray-2); text-align: left; }
+  @container (max-width: 26rem) {
+    .flow span { font-size: .75rem; text-wrap: balance; }
+    .terminal > span, samp span:last-child { display: none; }
+    samp { gap: .5rem; font-size: .79rem; }
+  }
+</style>

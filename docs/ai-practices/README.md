@@ -1,31 +1,18 @@
 # AI 开发案例
 
-手头有故障就从复现开始，有 PR 意见就先看触发条件。六个案例来自公开 PR、团队记录或部署论文。资料核对：2026-10-22。
+## 从问题到验收
 
-[GitHub 实验员](../ai-from-scaling/06-github-lab-mcp.md)用同一断言对照旧代码、候选修改与官方补丁。
+<ol class="process-flow">
+  <li><b>复现</b>用旧版本触发错误</li>
+  <li><b>修改</b>限制改动范围</li>
+  <li><b>复测</b>用同一条件验证</li>
+</ol>
 
-## 从复现与修复开始，或核实一次 PR 审查
+- 问题明确　[从 Issue 到 PR](02-issue-to-pr.md)
+- 根因待查　[故障诊断](03-error-to-fix.md)
+- 目标版本确定　[代码迁移](06-code-migration.md)
+- 收到审查意见　[核实 CodeRabbit 的反馈](01-coderabbit-review.md)
+- 缺少回归测试　[生成测试](05-test-generation.md) → [对照三个版本](../ai-from-scaling/06-github-lab-mcp.md)
+- 收到安全告警　[CodeQL 与 Autofix](04-security-autofix.md)
 
-首次按[Issue 到 PR](02-issue-to-pr.md)定义一个小问题；已有 PR 可先核实一条 [CodeRabbit 审查意见](01-coderabbit-review.md)，无需安装服务。
-
-用[已知错误](05-test-generation.md)检验测试能否抓住回归，按[单任务验证](your-workflow.md#下一次只试一件事)记录版本与验收结果。
-
-## 接任务、追故障、做迁移
-
-| 场景 | 案例与入口 | 已有公开记录 |
-| --- | --- | --- |
-| 复现与预期明确的小问题 | [Issue 到 PR](02-issue-to-pr.md) | GitHub 团队：测试、审查后部署 |
-| 反复发生但根因未明的错误 | [故障诊断与修复](03-error-to-fix.md) | 开发者：Seer 与 Cursor 生成并合并 PR |
-| 目标版本明确的迁移 | [限定范围的代码迁移](06-code-migration.md) | AWS 报告了生产 Java 应用的批量迁移 |
-
-## 审 PR、补测试、修漏洞
-
-| 场景 | 案例与入口 | 已有公开记录 |
-| --- | --- | --- |
-| 待独立审查的 PR | [CodeRabbit 审查](01-coderabbit-review.md) | Nuxt PR 与 Cresta 团队记录 |
-| 需要验证有效性的测试 | [生成与验证测试](05-test-generation.md) | Meta 论文：部署与工程师采纳 |
-| 待修复的安全告警 | [CodeQL × Autofix](04-security-autofix.md) | GitHub：PR 告警修复数据 |
-
-## 把 Issue、修复、测试与审查串成工作流
-
-[Issue 自动化完整流程](../issue-garden/README.md#workflow)把测试、独立审查与人工验收接到同一份改动上。本项目尚未验证整条流程。
+[单任务验证](your-workflow.md#下一次只试一件事)记录版本和结果。[Issue 自动化方案](../issue-garden/README.md#workflow)尚未完成整体验证。

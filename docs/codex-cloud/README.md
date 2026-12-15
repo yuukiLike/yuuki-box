@@ -1,37 +1,21 @@
 # 云端 Codex：环境、任务与验证
 
-先用 `for-safe` 要一份能回查文件的只读摘要。有了明确的目标分支、可用命令和缺失条件，再决定是否交给云端实现。本机休眠不影响已在云端运行的任务。 [官方概览](https://learn.chatgpt.com/docs/cloud)
-
 <div class="heading-alias" id="最快开始先用-for-safe" aria-hidden="true"></div>
 
 ## 起步：for-safe 只读任务
 
-**首轮选 for-safe，只读 README 与目录，交简短小结。** 不要求构建、设备或改代码。
+<ol class="process-flow">
+  <li><b>环境</b>发布或复用配置</li>
+  <li><b>任务</b>只读 README 和目录</li>
+  <li><b>验收</b>按文件路径核对摘要</li>
+</ol>
 
-打开[第一条任务](01-for-safe.md)，选已发布环境、复制只读指令，核对文件依据即可。
+按[第一条任务](01-for-safe.md)创建并发布环境，已有环境可以复用。首轮无需改代码、构建或连接设备。任务在云端运行，本机休眠后仍可继续。
 
-创建、发布环境后才能发起任务；已经有可用环境时直接选用。[OpenAI 官方起步流程](https://learn.chatgpt.com/docs/cloud)
+[云端资源实测](cloud-machine.md) · [官方起步流程](https://learn.chatgpt.com/docs/cloud)
 
-资源配置见[云端实测](cloud-machine.md)：4 vCPU、32 GiB 及复查方法。
-
-<details>
-<summary>扩展案例、目录与验证边界</summary>
-
-首次交付后，再选 `for-job` 的检查与导出，或 `agent-symphony` 的事件回放。
-
-| 阅读顺序 | 内容 |
-| --- | --- |
-| [1 · 用 for-safe 开始](01-for-safe.md) | 创建环境、发布、取得首份只读小结 |
-| [云端电脑实测](cloud-machine.md) | 在已有任务里复查资源，理解 Shell 与多对话 |
-| [for-job：检查与导出](03-for-job.md) | 已有 Web 项目先跑检查基线，再做备份恢复与导出回归 |
-| [agent-symphony：事件回放](04-agent-symphony.md) | 再扩展到事件、存储与浏览器回放，最后接真实宿主 |
-| 选读 · 本页概念与边界 | 分清环境、任务、PR，以及额度与硬件 |
-| [选读 · 社区做法](02-community.md) | 三种公开案例与 Legacy 历史截图 |
-| [选读 · Issue 到 PR 的并行实验](05-issue-to-pr.md) | 单次交付完成后，再比较三条独立执行路线 |
-
-产品规则核对：**2026-10-29**，新增项目见各页。正文为新版 Cloud；旧截图标为 Legacy，不混用缓存、联网或密钥规则。 [新版与 Legacy 的入口](https://learn.chatgpt.com/docs/environments/cloud-environments)
-
-## 三个项目怎样选
+<details id="三个项目怎样选">
+<summary>三个项目怎样选？</summary>
 
 | 项目 | 这次探索什么 | 第一份交付 | 本地继续验什么 |
 | --- | --- | --- | --- |
@@ -39,34 +23,31 @@
 | [for-job](03-for-job.md) | 已有 Web 项目的检查与小改动 | 当前提交的检查基线，再做备份恢复与导出回归 | 版式、字体、旧稿与 iPhone／iCloud |
 | [agent-symphony](04-agent-symphony.md) | 用事件样本验证观察结果是否可靠 | 事件、存储与 HTTP 检查，再做界面回归 | 本地宿主 Hooks 接入、真实声音与听感 |
 
-首次按 `for-safe` 创建环境；其他项目各准备环境、先跑基线再改代码。
-
-自动交付先读[Issue 完整方案](../issue-garden/README.md)；需要比较路线时，再做[并行实验](05-issue-to-pr.md)。
-
-<div class="heading-alias" id="先记三个词" aria-hidden="true"></div>
-
-## 基础概念
-
-| 概念 | 定义 | 配置与操作 |
-| --- | --- | --- |
-| **环境 Environment** | 仓库、依赖、工具与访问配置 | 准备一次，检查后发布，之后复用 |
-| **任务 Task** | 在独立工作区里完成的一次委托 | 给清楚目标、范围和完成标准 |
-| **PR（拉取请求）** | 待审阅、合并的代码改动 | 核对差异与验证证据，再决定是否合并 |
-
-新任务从已发布文件状态开始，<mark class="key">任务间文件独立</mark>，同任务可继续。**Publish 发布环境，PR 交付代码**；状态保存不替代 Git 提交。 [环境与状态](https://learn.chatgpt.com/docs/environments/cloud-environments#reuse-and-update-saved-state)
-
-<details class="qa">
-<summary>云端环境提供哪些资源？</summary>
-
-这是托管开发环境：新版称 VM，Legacy 称容器；无需先搭容器平台。
-
-它不是永久服务器、Mac 或 GPU 承诺；新版默认保留最近启动／恢复后 7 天内的可恢复 VM 状态，重要结果另存。 [环境规格与限制](https://learn.chatgpt.com/docs/environments/cloud-environments)
+各项目先在自己的环境跑检查，记录改动前的结果。[社区案例](02-community.md) · [Issue 自动化](../issue-garden/README.md) · [并行实验](05-issue-to-pr.md)
 
 </details>
 
-<div class="heading-alias" id="for-safe什么交给云端什么回到-mac" aria-hidden="true"></div>
+<details>
+<summary>环境、任务与 PR</summary>
 
-## for-safe：云端与本地验收
+<div class="heading-alias" id="先记三个词" aria-hidden="true"></div>
+
+<div class="heading-alias" id="基础概念" aria-hidden="true"></div>
+
+- **环境**保存仓库、依赖和访问配置。用 Publish 发布环境，之后的新任务从该状态开始。
+- **任务**有独立的工作区。同一任务可以继续，新任务之间的文件改动相互独立。
+- **PR** 提交代码供审查。保留改动要提交到 Git，合并前核对差异和验证记录。
+
+[环境与状态](https://learn.chatgpt.com/docs/environments/cloud-environments#reuse-and-update-saved-state)
+
+新版云端环境使用虚拟机，Legacy 使用容器。新版默认保留最近启动或恢复后 7 天内的可恢复状态。硬件按环境核实，重要结果另存。[环境规格与限制](https://learn.chatgpt.com/docs/environments/cloud-environments)
+
+</details>
+
+<details id="for-safe云端与本地验收">
+<summary>for-safe 要在 Mac 上验证什么？</summary>
+
+<div class="heading-alias" id="for-safe什么交给云端什么回到-mac" aria-hidden="true"></div>
 
 `for-safe` 仍处规格阶段，无可运行应用或测试；下表为任务划分建议。
 
@@ -82,9 +63,12 @@
 
 依据另一个项目 `~/codex/for-safe/docs/spec/` 的架构、交付、敏感访问规格；本站不附代码，以目标仓库实际文件为准。
 
-<div class="heading-alias" id="额度云端和本地会互相影响吗" aria-hidden="true"></div>
+</details>
 
-## 套餐用量与 API 账单
+<details id="套餐用量与-api-账单">
+<summary>套餐用量与 API 账单</summary>
+
+<div class="heading-alias" id="额度云端和本地会互相影响吗" aria-hidden="true"></div>
 
 **ChatGPT 登录的本地与云端 Codex 共享套餐用量。** 消耗随任务变化，余额与重置看[用量面板](https://chatgpt.com/codex/settings/usage)。 [计费说明](https://learn.chatgpt.com/docs/pricing)
 
@@ -92,4 +76,4 @@ API balance 属 API 账单；订阅赠额不支持 Codex API。云端登录态�
 
 </details>
 
-本次最快入口核对：2026-11-01。其他产品规则沿用正文各自标注的核对日期。
+起步流程核对于 2026-11-01，产品规则核对于 2026-10-29。旧版截图标为 Legacy。[版本差异](https://learn.chatgpt.com/docs/environments/cloud-environments)

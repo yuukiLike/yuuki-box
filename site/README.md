@@ -4,32 +4,21 @@ Astro 与 Starlight 从 `docs/` 读取正文。[模型与 Agent](../docs/ai-from
 
 ## 维护学习路线
 
-- 在 [navigation.mjs](src/lib/navigation.mjs) 中按前置知识排列专题。带 `course` 的专题从首项读取导读，从 `lesson()` 读取图中节点。首页、课内路线和侧栏共享顺序。选读分组使用 `separate: true` 独立翻页。
+- 在 [navigation.mjs](src/lib/navigation.mjs) 中按前置知识排列专题。带 `course` 的专题以首项为入口，`lesson()` 标出路线节点。若首项也是节点，直接进入第一课。首页、课内路线和侧栏共享顺序。选读分组使用 `separate: true` 独立翻页。
 - 在 [learning-guide.mjs](src/lib/learning-guide.mjs) 写一个操作和可观察的验收条件。在 [connections.mjs](src/lib/connections.mjs) 用一个问题关联两课，两端都会显示入口。
+- 缓存工具与页脚共用[服务的计算函数](../examples/mcp/codex-cache-statusline/src/cache.ts)，前缀对照表复用[累计和实验](../docs/kv-cache/labs/prefix-cache.mjs)。网页使用示例数据，不读取本机对话。
 - [lesson-data.mjs](src/lib/lesson-data.mjs) 在构建时运行字符模型和固定脚本。复核图表用 `pnpm --dir site test`，不调用付费模型。
 
 ## 本地运行
 
 使用 Node.js 22.22 或更高版本，以及项目声明的 pnpm 11.14。
 
-在仓库根目录执行：
+在仓库根目录启动。
 
 ```bash
 pnpm i
 pnpm docs:dev
 ```
-
-<details>
-<summary>命令说明</summary>
-
-| 命令 | 用途 |
-| --- | --- |
-| `pnpm i` | 安装依赖 |
-| `pnpm docs:dev` | 启动文档站 |
-
-`--frozen-lockfile`：按锁文件安装；需更新时，报错停止。[官方说明](https://pnpm.io/cli/install#--frozen-lockfile)
-
-</details>
 
 终端会打印实际预览地址，默认是 `http://127.0.0.1:4321/`。生产构建后的全文搜索可以用 preview 查看：
 
@@ -164,6 +153,7 @@ pnpm --dir site exec wrangler pages dev dist
 - 正文继续编辑仓库 `docs/**/*.md`；一级标题用作页面标题，正文渲染时去掉重复的一级标题。
 - 写作与手机阅读规范统一维护在根目录 [AGENTS.md](../AGENTS.md)；入口介绍采用列表，保留表格的内容检查窄屏断行与局部滚动。
 - 正文先给结论与必要操作；延伸问答用默认收起的 `<details class="qa">`，补充资料用 `<details>`。折叠行用常规字重、细分隔线，绿色与浅蓝色只点缀箭头和展开标题；展开后的文字也应精简。
+- 流程图用 `<ol class="process-flow">`，每一步用 `<li><b>步骤</b>结果</li>`。窄屏会改为纵向排列。
 - 命令与简短的预期输出可放在 `<div class="example-pair">` 内，分别使用带标题的代码块。宽屏并排，窄屏按顺序排列，调用细节与长日志可折叠。
 - `src/content.config.ts` 基于 Astro glob loader 直接读取这些文件，保留原生文件监听与内容处理。
 - `src/lib/docs-paths.mjs` 将 Markdown 相对链接转换为站内路由；源码链接指向仓库，教学脚本由静态 source 路由提供。其他本机 checkout 的绝对路径显示为文字。

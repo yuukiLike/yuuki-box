@@ -1,7 +1,5 @@
 # 第二章：JSON-RPC 请求与响应配对
 
-让慢请求先发，观察快请求先回。结果的归属由 `id` 决定。
-
 ## 先运行
 
 <div class="example-pair">
@@ -23,19 +21,7 @@ node docs/ai-communication/labs/02-json-rpc.ts
 
 [![先发的 id 1 后回来，后发的 id 2 先回来；每个结果仍按 id 配对](../../site/public/diagrams/ai-communication/02-id.svg)](../../site/public/diagrams/ai-communication/02-id.svg)
 
-| 字段 | 含义 |
-| --- | --- |
-| `method` | 操作名称 |
-| `params` | 操作参数 |
-| `id` | 请求标识 |
-| `result` | 成功时的结果 |
-| `error` | 失败时的原因 |
-
-<div class="heading-alias" id="到这里就停" aria-hidden="true"></div>
-
-## 验收标准
-
-`id: 2` 的响应先到，仍只交给编号 2 的请求。
+请求用 `method` 和 `params` 指定操作和参数。先到的响应带 `id: 2`，客户端就把它交给第二个请求。
 
 <details>
 <summary>错误、通知和清理</summary>
@@ -69,5 +55,3 @@ JSON-RPC 定义消息含义，JSONL 定义一行一个 JSON；本课将两者组
 实验仅支持对象参数、单条消息；服务端接受字符串、数字或 null id，客户端生成数字 id。
 
 </details>
-
-[上一课](01-rpc.md) · [目录](README.md) · [下一课](03-sse.md)

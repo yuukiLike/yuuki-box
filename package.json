@@ -7,12 +7,6 @@
     "docs:deploy": "pnpm --dir site run deploy",
     "docs:dev": "pnpm --dir site dev",
 
-    "mcp:minimal:install": "pnpm --dir examples/mcp/minimal install --frozen-lockfile",
-    "mcp:minimal:demo": "pnpm --dir examples/mcp/minimal demo",
-    "mcp:minimal:build": "pnpm --dir examples/mcp/minimal build",
-    "mcp:minimal:check": "pnpm --dir examples/mcp/minimal check",
-    "mcp:minimal:typecheck": "pnpm --dir examples/mcp/minimal typecheck",
-
     "mcp:codex-records:install": "pnpm --dir examples/mcp/codex-records install --frozen-lockfile",
     "mcp:codex-records:build": "pnpm --dir examples/mcp/codex-records build",
     "mcp:codex-records:check": "pnpm --dir examples/mcp/codex-records check",

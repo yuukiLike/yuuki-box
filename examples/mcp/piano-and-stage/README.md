@@ -1,6 +1,6 @@
 # 音乐 MCP 工作台
 
-[MCP 案例](../../../docs/mcp-projects/README.md) · [客户端与工具调用](../../../docs/ai-from-scaling/00-minimal-mcp.md)
+[MCP 工具](../../../docs/mcp-projects/README.md) · [调用与读取](../../../docs/ai-communication/04-mcp.md)
 
 工作台提供两个场景：
 

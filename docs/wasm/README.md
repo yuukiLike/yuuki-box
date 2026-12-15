@@ -1,12 +1,18 @@
 # JavaScript 调用 WebAssembly
 
-先让页面调用一个真实的 Wasm 加法函数，再把输入改到 32 位整数边界，观察它和 JavaScript 数值计算的差异。
-
 ## 先调用一个真实的小模块
 
-打开[JavaScript 调用 Wasm](../../site/src/pages/labs/wasm-bridge.astro)，点击「调用 Wasm add」，核对默认输入 `21 + 21` 得到 `42`；再修改两个整数。
+打开[JavaScript 调用 Wasm](../../site/src/pages/labs/wasm-bridge.astro)，点「调用 Wasm add」，再点「试 i32 上限」。
 
-下面的小模块只导出整数加法，首次可跳过源码：
+| 输入 | JS 数值 | Wasm 有符号 i32 |
+| --- | --- | --- |
+| `21 + 21` | 42 | 42 |
+| `2147483647 + 1` | 2147483648 | −2147483648 |
+
+`i32` 加法只保留 32 位。最大正数加一后，按有符号整数读取就得到最小负数。
+
+<details>
+<summary>查看模块与导出函数</summary>
 
 ```wasm
 (module
@@ -16,9 +22,9 @@
     i32.add))
 ```
 
-[模块字节与 JavaScript 封装](labs/wasm-add.mjs)随仓库提供。修改输入后测试 `2147483647 + 1`：<mark class="key">核对 i32 整数范围</mark>。
+[模块字节与 JavaScript 封装](labs/wasm-add.mjs)
 
-JS 调用并显示，Wasm 执行导出函数；换模型还需文件、张量、后端与任务状态。
+</details>
 
 ## 先分清三件事
 
@@ -36,23 +42,20 @@ Wasm 通过模块、实例、导入导出和线性内存与 JS 协作，可复�
 
 ## Wasm 的价值从哪里来
 
-适合复用成熟库，或边界明确的数值计算；收益须测完整流程。
+<ol class="process-flow">
+  <li><b>启动</b>下载、编译和实例化</li>
+  <li><b>准备</b>传入数据</li>
+  <li><b>计算</b>调用导出函数</li>
+  <li><b>返回</b>读取并显示结果</li>
+</ol>
 
-总成本可以拆成：
-
-```text
-下载与缓存模块 → 编译或实例化 → 准备输入 → 调用计算 → 读取输出 → 显示
-```
-
-小函数可能主要花在初始化与调用准备；大任务还需测内存、复制与算法。按完整流程比较 JavaScript 和 Wasm。
+对同一份数据比较全程耗时。小函数可能主要耗在启动和参数准备，大任务还要测内存、复制与算法成本。
 
 <div class="heading-alias" id="接着看两个真正相交的地方" aria-hidden="true"></div>
 
 ## 扩展：Worker 与浏览器 AI
 
-| 章节 | 从前端已有经验开始 | 连接到 AI 的问题 |
-| --- | --- | --- |
-| [Worker 与内存搬运](workers-and-memory.md) | 消息、ArrayBuffer、取消和过期结果 | 怎样让推理持续工作而界面仍可操作 |
-| [浏览器里的 AI 后端](browser-ai.md) | 异步初始化、资源加载与能力检测 | Wasm、WebGPU 和模型运行时各在哪一层 |
+1. [Worker 与内存搬运](workers-and-memory.md)　用固定计算检查消息、取消、错误和数据归属。
+2. [浏览器里的 AI 后端](browser-ai.md)　对照 Wasm、WebGPU 与模型运行时的职责。
 
-先以固定计算验证 Worker 的启动、取消、错误与数据归属，再接模型。其他方向见[AI 与前端的交织点](../learning/ai-frontend-intersections.md)。
+[AI 与前端的交织点](../learning/ai-frontend-intersections.md)

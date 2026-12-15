@@ -1,7 +1,5 @@
 # 第三章：从完整响应走到 SSE
 
-同一份 SSE 数据切成不同大小的字节片，仍应拼出相同的事件。OpenAI 的流式回复也用 SSE 逐段返回文字。[官方文档](https://developers.openai.com/api/docs/guides/streaming-responses)
-
 ## 先运行
 
 把同一份流分别切成最多 1、7、1024 字节的片段。
@@ -40,9 +38,7 @@ data: {"text":"你好"}
 
 <div class="heading-alias" id="到这里就停" aria-hidden="true"></div>
 
-## 验收标准
-
-不同分片大小应拼出相同文字；未收到 `completed` 就断流时，保留文字但不标记完成。[HTTP 断线重连](03-sse-http.md)
+未收到 `completed` 就断流时，保留文字但不标记完成。[HTTP 断线重连](03-sse-http.md)
 
 <details>
 <summary>代码与分片细节</summary>
@@ -78,5 +74,3 @@ OpenAI 也提供适合持续工具调用的 [WebSocket 模式](https://developer
 重连续接依赖服务端保留历史，以及应用处理游标和重复事件。
 
 </details>
-
-[上一课](02-json-rpc.md) · [目录](README.md) · [下一课：MCP](04-mcp.md)

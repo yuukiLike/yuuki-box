@@ -165,9 +165,12 @@ test('保留手动查询接口及其异常行为', async () => {
       name: 'get_cache_stats',
       arguments: { inputTokens, cachedInputTokens },
     });
-    assert.deepEqual((await query(1000, 950)).structuredContent, { hitRate: 0.95 });
+    assert.deepEqual((await query(200, 100)).structuredContent, { hitRate: 0.5 });
+    assert.deepEqual((await query(200, 150)).structuredContent, { hitRate: 0.75 });
+    assert.deepEqual((await query(84756, 79616)).structuredContent, { hitRate: 79616 / 84756 });
+    assert.equal((await query(200, -1)).isError, true);
     assert.deepEqual((await query(0, 0)).structuredContent, { hitRate: null });
-    const result = await query(10, 11);
+    const result = await query(200, 201);
     assert.equal(result.isError, true);
     assert.deepEqual(result.content, [{ type: 'text', text: '缓存 token 数不能大于总输入 token 数。' }]);
   });

@@ -10,7 +10,7 @@ import ConceptArt from './ConceptArt.astro';
     <section class="study-view" aria-label={title}>
       <header>
         <h2>{question}</h2>
-        <a href={overview}>路线说明 <span aria-hidden="true">↗</span></a>
+        {overview !== steps[0].href && <a href={overview}>路线说明 <span aria-hidden="true">↗</span></a>}
       </header>
       <ol>
         {steps.map((step, i) => {

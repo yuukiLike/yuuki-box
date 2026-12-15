@@ -1,7 +1,5 @@
 # 工具失败与结果验证
 
-[上一课](03-build-a-harness.md)的预算算对了，文件却没保存。现在让读取计划这一步就失败。先预测最后还能不能看到 `run.answered`，再检查每个工具的回执。
-
 <div class="heading-alias" id="offline-experiments" aria-hidden="true"></div>
 <div class="heading-alias" id="第二十到三十五分钟-故意让工具失败" aria-hidden="true"></div>
 
@@ -14,14 +12,7 @@ pnpm agent:tool-calling-harness:offline
 pnpm agent:tool-calling-harness:offline --scenario bad-json
 ```
 
-两次都返回 `run.answered`。第二次的 `read_plan` 返回 `tool_error`，脚本据此回答读取失败。没有 `calculate_total` 的结果，也没有 `save_note` 的请求。
-
-<details class="qa">
-<summary>哪一条记录能证明程序实际算过预算？</summary>
-
-找 `name=calculate_total` 的 `tool.result`，确认 `ok=true`，再核对总额和余额。`tool.proposed` 只说明有调用提议。
-
-</details>
+两次都到达 `run.answered`。检查 `calculate_total` 的 `tool.result`，只有第一次有计算回执。第二次在 `read_plan` 就收到 `tool_error`。
 
 ## 2. 比较工具拒绝和轮数上限
 
@@ -65,8 +56,6 @@ pnpm agent:tool-calling-harness:offline --write-to "$AI_CANCEL_DIR/summary.md"
 
 ## 4. 核对实际交付
 
-对每次运行分别核对终态、工具回执和文件。这三次运行的终态相同，完成的工作却不同。
-
 | 场景 | 终态 | 算出了余额吗 | 创建了文件吗 |
 | --- | --- | --- | --- |
 | 参数损坏 | `answered` | 未读取计划 | 未申请 |
@@ -104,20 +93,11 @@ pnpm agent:tool-calling-harness:live --max-rounds 6
 
 </details>
 
-<div class="heading-alias" id="最后十分钟-回顾与验收" aria-hidden="true"></div>
-<div class="heading-alias" id="练习后的十分钟-回顾与验收" aria-hidden="true"></div>
+<details>
+<summary>迁移到代码修复</summary>
 
-## 换一个任务再判断
-
-假设助手说“已经修好错误”。先写下还需要哪些证据，再展开核对。
-
-<details class="qa">
-<summary>怎样把预算实验的验收方法用于代码修复？</summary>
-
-把预算换成可重复的测试，把摘要换成代码改动。先看同一条测试能否在原版本失败、在候选版本通过，再检查修改范围与实际需求。还要核对测试本身有没有被改弱。
-
-[用同一条断言复查修复](06-github-lab-mcp.md) · [检查生成的测试](../ai-practices/05-test-generation.md)
+[同一条断言](06-github-lab-mcp.md)应在原版失败、候选版通过。还要核对修改范围和[测试是否变弱](../ai-practices/05-test-generation.md)。
 
 </details>
 
-基础路线到这里结束。需要外部工具时，从 [MCP 最简 demo](00-minimal-mcp.md)开始。需要复用流程、控制权限或恢复任务时，进入 [Agent 工程](../agent-engineering/README.md)。
+[用 MCP 调用缓存工具](../mcp-projects/README.md) · [Agent 工程](../agent-engineering/README.md)

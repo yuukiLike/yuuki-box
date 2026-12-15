@@ -1,11 +1,5 @@
 # 4 · 把天气查询封装成远程 MCP 工具
 
-沿天气工具的一次调用，先定位用户校验，再定位后端查天气的位置。两个环节都由服务端负责。
-
-[![Codex 对话区旁的教程观察栏，展示用户 token 到 Supabase、开发者 token 到 Apple 的两段请求](../../../site/public/diagrams/weather-mcp/03-request.svg)](../../../site/public/diagrams/weather-mcp/03-request.svg)
-
-<div class="heading-alias" id="1-先看完整目录" aria-hidden="true"></div>
-
 ## 1. 项目目录
 
 在独立天气工程汇总前两课与本课文件：
@@ -243,14 +237,8 @@ Deno.serve(async (request: Request) => {
 
 `readOnlyHint` 描述查询性质，不是权限凭证；服务器仍计额度。参数只接受三个城市，不允许任意 URL 或用户身份。
 
-## 5. 走一遍实际消息
-
-客户端第一次访问天气 MCP，没有 token，会收到：
-
-```http
-HTTP/1.1 401 Unauthorized
-WWW-Authenticate: Bearer resource_metadata="https://YOUR_PROJECT_REF.supabase.co/functions/v1/weather-mcp/oauth-protected-resource", scope="openid"
-```
+<details>
+<summary>查看一次授权后的调用</summary>
 
 客户端发现 Supabase，完成浏览器授权与 PKCE，带 token 重试，再按协商版本发现、调用工具：
 
@@ -266,16 +254,8 @@ WWW-Authenticate: Bearer resource_metadata="https://YOUR_PROJECT_REF.supabase.co
 }
 ```
 
-HTTP `Authorization` 传身份，JSON-RPC body 传调用；`tools/list` 提供名称、说明与参数。HTTPS 负责传输，MCP 约定工具协议。
+HTTP `Authorization` 传身份，JSON-RPC 正文传调用。公开路径含 `/functions/v1`，内部以 `/weather-mcp` 开头。令牌的受众和资源标识始终用公开 URL。
 
-`WWW-Authenticate` 指定元数据地址，无需修改域名根路由；此处不是 Supabase 管理平台的 MCP 地址。[MCP 资源发现](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization)
+[MCP 资源发现](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) · [Supabase 路由](https://supabase.com/docs/guides/functions/routing)
 
-公开路径含 `/functions/v1`，内部路径以 `/weather-mcp` 开头；两者都识别，但 audience 与资源标识始终用公开 URL。[Supabase 函数路由](https://supabase.com/docs/guides/functions/routing)
-
-<div class="heading-alias" id="到这里就停" aria-hidden="true"></div>
-
-## 验收标准
-
-找到身份、资格、额度三道门，再去[部署与验收](05-connect-and-verify.md)。
-
-[上一课](03-apple-weatherkit.md) · [目录](README.md) · [下一课：连接与验收](05-connect-and-verify.md)
+</details>

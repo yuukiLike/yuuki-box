@@ -4,10 +4,6 @@ prev: false
 
 # MIDI 钢琴排练台
 
-在排练台独听第八小节的第二声部。先把一个音名和亮起的琴键对上，再查让播放位置改变的 MCP 回执。
-
-钢琴有 88 个独立琴键，可调琴盖、练习提示与机位。它与[舞台预演台](08-music-photo-mcp.md)共用场景、时间轴、播放与导出，独立于 music-eyes。
-
 ![钢琴排练台与实际 MCP 调用](../../site/public/images/music-space-score.png)
 
 ## 打开第一场实验
@@ -26,11 +22,8 @@ pnpm mcp:piano-and-stage:preview
 2. 点“操作近景”与“播放”，核对压下的琴键和音名。
 3. 在“实际 MCP 调用”选 `set_transport`、展开详情，对照参数和结构化结果。
 
-**停点：** 说出小节、声部、定位结果，并找到一个音名对应的琴键。按钮用固定参数，不调用付费模型。
-
-<div class="heading-alias" id="这次调用做了什么" aria-hidden="true"></div>
-
-## 调用行为
+<details>
+<summary>定位参数与回执</summary>
 
 `sceneId` 换成当前场景返回的 UUID：
 
@@ -47,6 +40,8 @@ pnpm mcp:piano-and-stage:preview
 ```
 
 返回 `scene.transport.position`、`soloTrackIds` 与新 `revision`。示例 108 BPM、4/4 拍，第八小节约 15.556 秒；其他文件须按自身速度、拍号换算。空独听数组恢复全部声部。
+
+</details>
 
 <details class="qa" id="为什么声音和画面能对齐">
 <summary>声音和画面怎样对齐？</summary>
@@ -71,21 +66,19 @@ pnpm mcp:piano-and-stage:preview
 
 `presentation.view` 的 `overview / detail / plan` 对应整体、近景、俯视；`presentation.labels` 控制标注。拖动环绕后的姿态也经工具保存。
 
-## 展示页为什么也能用于学习 MCP
+<details>
+<summary>输入、播放与保存</summary>
 
-页面经本地 Node 桥接层、官方 `Client` 与 `InMemoryTransport` 调用真实 MCP；外部宿主经 stdio，两者共用 `MusicStore`。右上角执行 `tools/list`，下方记录真实 `tools/call`、来源与结构化结果，不保存图片 base64。
+钢琴映射 MIDI 21–108（A0–C8）。范围外的音符参与音频，但没有对应琴键。MP3 和 WAV 缺少精确音符与声部，可用于[舞台预演](08-music-photo-mcp.md)。
 
-代码入口：[契约](../../examples/mcp/piano-and-stage/src/contracts.ts)、[工具注册](../../examples/mcp/piano-and-stage/src/tools.ts)、[客户端桥接](../../examples/mcp/piano-and-stage/src/http.ts)、[MIDI 解析](../../examples/mcp/piano-and-stage/src/media.ts)、[琴键映射](../../examples/mcp/piano-and-stage/web/piano.ts)、[时间轴](../../examples/mcp/piano-and-stage/src/timeline.ts)、[播放与组装](../../examples/mcp/piano-and-stage/web/main.ts)。
+网页通过本机 Client 调用工具，外部客户端通过 stdio 连接。`scene.json` 自动保存，导出用固定快照。跨机时需同时复制音乐和场景。
 
-## 保存、重新打开与导出
+[场景工具](../../examples/mcp/piano-and-stage/src/tools.ts) · [琴键映射](../../examples/mcp/piano-and-stage/web/piano.ts) · [播放时间轴](../../examples/mcp/piano-and-stage/src/timeline.ts)
 
-`scene.json` 自动保存；同目录重启可恢复，跨机需同时复制场景与音乐。`render_preview` 导出 PNG，`export_clip` 导出 H.264/AAC MP4，`export_model` 保留独立琴键、琴盖、材质与姿态，可交给 Blender 编辑。
+</details>
 
-导出使用固定配置快照，独听同时作用于画面和混音。键盘对应 MIDI 21–108（A0–C8）；范围外音符仍参与音频和时间分析，但无对应琴键。模型不提供自动指法；基础合成音不代表专业钢琴音色。
-
-普通 MP3/WAV 不提供准确音符与声部，`create_score_scene` 会拒绝；可用于[音乐 2](08-music-photo-mcp.md)。渲染使用 [Three.js WebGPURenderer](https://threejs.org/docs/pages/WebGPURenderer.html)，WebGPU 不可用时回落 WebGL2；确定性捕获固定走 WebGL2。
-
-## 接入 Pi
+<details id="接入-pi">
+<summary>接入 Pi</summary>
 
 在仓库根目录编译并登记。钢琴排练台和舞台预演台共用这项服务。
 
@@ -97,4 +90,4 @@ pi mcp add yuuki-music-space -- \
 
 同一数据目录只开一个可写服务。想从 Pi 操作演示场景时，先停止使用同目录的预览服务。[其他客户端配置](../../examples/mcp/piano-and-stage/README.md#接入-ai-客户端)
 
-返回[MCP 案例](../mcp-projects/README.md)。
+</details>

@@ -5,7 +5,7 @@ next: false
 
 # Issue 自动化与 AI 协作：完整方案
 
-从一条失效的 TTS 链接开始。负责人约定正确目标，AI 复现并修复，审查者按原步骤核对，维护者决定合入。先看[一次交付中谁做什么](#human)，再按需阅读[多人维护](#team)、执行路线和定时流程。
+用一条失效的 TTS 链接说明[谁负责验收](#human)和[多人如何协作](#team)。方案尚未启用，API 示例仅做过手动实验，面向不可信代码的远端隔离仍待验证。
 
 <div class="heading-alias" id="workflow" aria-hidden="true"></div>
 <div class="heading-alias" id="先认识今晚的搭档" aria-hidden="true"></div>
@@ -15,21 +15,11 @@ next: false
 
 ## 完整流程
 
-```text
-人工定义 Issue 与验收条件
-  → 手动或授权事件触发 → 领取已批准内容的 ai-ready 任务
-  → 独立分支编码 → 同一提交的测试与独立审查
-  → 不通过：原任务返修，最多两轮
-  → 草稿 PR → 人工验收与合并 → 邮件通知
-```
-
-GitHub 保存任务与交付，Actions 或 Dot 安排执行，编码 Agent 提交改动，独立审查者只报告问题。合并决定由维护者作出。
-
 [![Issue 领取与去重、修改与独立验证、草稿 PR 交付](../../site/public/diagrams/issue-garden/handoff.svg)](../../site/public/diagrams/issue-garden/handoff.svg)
 
-“扫描所有 Issue”与“执行哪些 Issue”分别决定。可以每天扫描指定仓库的全部未关闭问题，再从 `ai-ready` 中选择已批准内容的小问题；已经有待验收 PR 的任务跳过。批准者、任务内容和代码基线都需要明确，详见[接单规则与安全检查](03-night-shift.md#什么样的-issue-可以接单)。
-
-这是一种建议的首版规则。API 示例仍为手动实验，任务摘要和独立检查解决部分已复现的问题；尚未完成面向不可信代码的远端隔离验收。
+1. **筛选与批准**　扫描未关闭的 Issue，检查问题是否成立、能否自动处理。`ai-ready` 只做筛选，执行前核对批准者、任务内容与代码基线。已有待验收 PR 时跳过。[接单规则](03-night-shift.md#什么样的-issue-可以接单)
+2. **执行与审查**　由人工或获授权的事件触发，Actions 或 Dot 调度独立分支上的修改。测试和独立审查核对同一份固定产物，失败回原任务返修，最多两轮。
+3. **交付**　通过后创建草稿 PR，维护者按验收条件检查，决定是否合并并通知相关人员。
 
 <div class="heading-alias" id="human" aria-hidden="true"></div>
 

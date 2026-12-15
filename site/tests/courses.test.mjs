@@ -12,12 +12,13 @@ test('map steps follow the sidebar and all have a task and a related lesson', ()
     'ai-from-scaling/03-build-a-harness', 'ai-from-scaling/04-experiments',
   ]);
   assert.deepEqual(paths[1], [
-    'ai-from-scaling/00-minimal-mcp', 'ai-from-scaling/00-codex-mcp',
-    'mcp-projects/codex-cache-statusline', 'ai-from-scaling/07-weatherkit-mcp',
+    'mcp-projects', 'mcp-projects/codex-cache-statusline',
   ]);
+  assert.equal(courseFor('ai-from-scaling/00-codex-mcp'), undefined);
   for (const course of courses) {
     const group = navigation.find((item) => item.course?.title === course.title);
-    assert.deepEqual(group.items.slice(1, 1 + course.steps.length).map((page) => page.slug),
+    const start = course.steps[0].href === course.overview ? 0 : 1;
+    assert.deepEqual(group.items.slice(start, start + course.steps.length).map((page) => page.slug),
       course.steps.map((step) => step.slug));
     for (const { slug, href } of course.steps) {
       assert.equal(courseFor(slug), course);

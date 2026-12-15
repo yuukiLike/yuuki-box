@@ -1,25 +1,16 @@
 # 模型怎样预测下一个字
 
-给出“小猫吃”和“小鸟吃”。如果模型只看最后一个字，两次看到的都是“吃”。即使训练很多轮，它仍会给出相同的概率分布。
-
 <div class="heading-alias" id="第二十五到三十五分钟-上下文与-transformer" aria-hidden="true"></div>
 <div class="heading-alias" id="2-上下文与-attention" aria-hidden="true"></div>
 
 ## 1. 模型能看见什么
 
-**上下文**是预测时可以使用的输入。本例用最后一个字或两个字，选出分数表中的一行。表中每列对应一个候选字符。分数越高，这一列被选中的机会就越大。
+**上下文**是预测时可以使用的输入。这个模型用最后一个或两个字选择分数表的一行，列对应候选字符。
 
-- 只看一个字，两次都查“吃”这一行。下一字为“鱼”的概率都是 24.9%。
-- 看两个字，分别查“猫吃”和“鸟吃”。前者预测“鱼”的概率为 96.9%，后者预测“虫”的概率为 98.0%。
+- 一字模型只看到「吃」，下一字为「鱼」的概率都是 24.9%。
+- 两字模型能区分「猫吃」和「鸟吃」，前者预测「鱼」的概率为 96.9%，后者预测「虫」的概率为 98.0%。
 
-数据来自[字符模型实验](02-train-a-model.md)。**同一个模型换输入**，查的行可能变化。**把一字模型换成两字模型**，整张表的大小也变了。
-
-<details class="qa">
-<summary>把“小猫吃”改成“今天小猫吃”，两字模型的预测会变吗？</summary>
-
-不会。两段输入末尾都是“猫吃”。表里查到的概率相同，但如果随机抽样，两次实际抽到的字仍可能不同。
-
-</details>
+把「小猫吃」改成「今天小猫吃」，末尾两字相同，预测分布保持不变。随机抽样仍可能得到不同的字。
 
 <div class="heading-alias" id="第十到二十五分钟-模型怎样学会预测" aria-hidden="true"></div>
 <div class="heading-alias" id="1-下一字符预测与参数更新" aria-hidden="true"></div>
@@ -51,15 +42,21 @@
 
 </details>
 
-训练根据预测误差调整参数，反复执行：
-
-```text
-输入片段 → 预测分数 → 概率 → 和目标比较 → 更新参数
-```
-
-<mark class="key">参数更新就是训练</mark>。核对训练样本、未参与更新的验证样本及生成文本；训练集只反映样本拟合。
+训练根据预测误差更新参数。生成时读取参数，把抽到的字追加到上下文。
 
 [![训练更新参数，生成读取参数并追加上下文，两种循环分开理解](../../site/public/diagrams/ai-from-scaling/training-generation.svg)](../../site/public/diagrams/ai-from-scaling/training-generation.svg)
+
+<details class="qa">
+<summary>模型采样：temperature 与 top_p</summary>
+
+- `temperature` 调整候选 token 的概率差距，温度越低，分布越集中。
+- `top_p` 按概率从高到低保留累计概率达到阈值的候选，再从中抽取。
+
+[![中文小说的示意选词中，调低温度让「雾」的概率从 50% 升至约 92%；英文诗句中，top_p 为 0.8 时排除 song，再按 62.5% 与 37.5% 选取 silence 或 sleep。](../../site/public/diagrams/ai-from-scaling/sampling-memory-card.svg)](../../site/public/diagrams/ai-from-scaling/sampling-memory-card.svg)
+
+固定输入，每次只改一个模型支持的参数。[OpenAI 参数说明](https://developers.openai.com/api/reference/python/resources/responses/methods/create)
+
+</details>
 
 <details>
 <summary>从分数表到 Transformer</summary>
@@ -141,35 +138,10 @@ Chinchilla 进一步指出：固定计算预算下，应搭配参数规模与数
 
 ## 4. 模型提议之后，谁来执行
 
-把要做的事写成一条结构化请求。下面这条请求希望用人数、单价、场地费与预算计算余额。
+<ol class="process-flow">
+  <li><b>模型</b>提出计算预算</li>
+  <li><b>Harness</b>校验参数并执行函数</li>
+  <li><b>模型</b>根据结果继续回答</li>
+</ol>
 
-```json
-{"name":"calculate_total","arguments":{"people":20,"perPerson":35,"venue":80,"budget":800}}
-```
-
-程序验证参数、执行函数、返回结果，模型再继续；模型提出调用，客户端实际执行。[Tool Calls](https://api-docs.deepseek.com/guides/tool_calls/)
-
-管理提议、执行与结果回传的程序称为 Harness。[工具调用课](03-build-a-harness.md)会用固定脚本提供提议，前面的字符模型只用于研究预测。
-
-<details class="qa">
-<summary>loss 下降，就代表任务一定成功吗？</summary>
-
-不一定。loss 衡量预测误差，具体任务仍要单独验收。
-
-</details>
-
-<details class="qa">
-<summary>补背景和训练，分别改变什么？</summary>
-
-补背景改变本次上下文；训练更新模型参数。
-
-</details>
-
-<details class="qa">
-<summary>谁执行保存，怎样证明保存成功？</summary>
-
-Harness 调用工具。核对工具结果和实际文件。
-
-</details>
-
-在[训练实验](02-train-a-model.md)里保持输入不变，观察参数更新如何改变“鱼”的概率。
+降低预测误差只说明模型更擅长预测目标。判断任务是否完成，需另查工具回执和实际产物。[工具调用循环](03-build-a-harness.md) · [Tool Calls](https://api-docs.deepseek.com/guides/tool_calls/)

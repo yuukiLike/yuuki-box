@@ -1,6 +1,6 @@
 # 第五章：取消、超时与重试
 
-客户端只等 20 毫秒，服务端需要 120 毫秒。先预测两端各会记下什么。
+客户端只等 20 毫秒，服务端需要 120 毫秒。
 
 ## 先运行
 
@@ -33,10 +33,6 @@ node docs/ai-communication/labs/05-failure.ts
 
 <div class="heading-alias" id="到这里就停" aria-hidden="true"></div>
 
-## 验收标准
-
-第一次请求超时，服务端仍读了一次；第二次取消等待，服务端读数仍增至两次。
-
 <details>
 <summary>代码与迟到结果</summary>
 
@@ -67,5 +63,3 @@ Yuuki 的 [run.cancel](../../examples/shared/runtime/Sources/main.swift:236) 取
 运行恢复见[把一次运行管到底](../agent-engineering/05-harness-vertical-slice.md)。
 
 </details>
-
-[上一课](04-mcp.md) · [目录](README.md) · [HTTP 重连](03-sse-http.md)

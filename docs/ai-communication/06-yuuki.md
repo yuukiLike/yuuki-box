@@ -24,10 +24,6 @@ runtime 安排模型和工具。当前仅执行内建工具；图中虚线 MCP �
 
 <div class="heading-alias" id="到这里就停" aria-hidden="true"></div>
 
-## 验收标准
-
-从 `run()` 找到 `completion()` 发出的请求，再追踪工具结果怎样进入下一轮。
-
 <details>
 <summary>页面怎样收到变化</summary>
 
@@ -46,17 +42,3 @@ runtime 安排模型和工具。当前仅执行内建工具；图中虚线 MCP �
 本课仅源码阅读，未测真实模型、界面或性能；运行见[客户端说明](../../examples/README.md)。
 
 </details>
-
-<details>
-<summary>后续学习入口</summary>
-
-- 工具循环：[搭建 Harness](../ai-from-scaling/03-build-a-harness.md)。
-- 外部工具：[MCP 工具源](../agent-engineering/01-mcp-tool-source.md)。
-- 远程服务：[Supabase × Apple WeatherKit 天气 MCP](weather-mcp/README.md)。
-- 模型缓存：[KV Cache](../kv-cache/00-first-request.md)。
-- 界面性能：[渲染实验](../learning/rendering-performance.md)。
-- 语音交互：[语音工具](../tts/README.md)。
-
-</details>
-
-[HTTP 重连](03-sse-http.md) · [目录](README.md)

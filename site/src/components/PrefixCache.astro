@@ -1,0 +1,51 @@
+---
+import { updatePrefixCache } from '../../../docs/kv-cache/labs/prefix-cache.mjs';
+const base = updatePrefixCache(null, [3, 5, 2], 1);
+const extended = updatePrefixCache(base, [3, 5, 2, 4], 1);
+const cases = [
+  { title: '末尾追加', before: base, after: extended },
+  { title: '改第 2 项', before: extended, after: updatePrefixCache(extended, [3, 8, 2, 4], 1) },
+  { title: '倍率翻倍', before: extended, after: updatePrefixCache(extended, extended.inputs, 2) },
+];
+---
+
+<fieldset class="study-switch" aria-label="累计和依赖">
+  {cases.map(({ title, before, after }, i) => <>
+    <label><input type="radio" name="prefix" checked={i === 0} />{title}</label>
+    <figure class="study-view">
+      <table>
+        <tbody>
+          {[before, after].map((state, now) => <>
+            <tr>
+              <th scope="row">{now ? '新' : '原'}输入 ×{state.scale}</th>
+              {after.inputs.map((_, j) =>
+                <td class:list={{changed: now && state.inputs[j] !== before.inputs[j]}}>{state.inputs[j] ?? '—'}</td>)}
+            </tr>
+            <tr>
+              <th scope="row">累计和</th>
+              {after.inputs.map((_, j) =>
+                <td class={now ? j < after.reused ? 'kept' : 'new' : ''}>{state.totals[j] ?? '—'}</td>)}
+            </tr>
+          </>)}
+        </tbody>
+      </table>
+      <figcaption>从左到右　<b class="kept">复用 {after.reused} 项</b> → <b class="new">新算 {after.computed} 项</b></figcaption>
+    </figure>
+  </>)}
+</fieldset>
+
+<style>
+  figure { font-size: .84rem; line-height: 1.65; }
+  table { width: 100%; margin-block: .45rem; table-layout: fixed; border-spacing: .2rem; font-variant-numeric: tabular-nums; }
+  th { text-align: start; width: 6rem; font-size: .8rem; font-weight: 400; color: var(--yuuki-muted); }
+  td { padding: .25rem; border-radius: .3rem; text-align: center; }
+  tr:nth-child(3) > * { padding-top: .6rem; border-top: 1px solid var(--yuuki-border); border-radius: 0; }
+  .changed { color: var(--topic-orange); font-weight: 700; }
+  .kept { color: var(--topic-emerald); }
+  .new { color: var(--topic-sky); }
+  td:is(.kept, .new) { background: color-mix(in srgb, currentColor 12%, transparent); font-weight: 600; }
+  @container (max-width: 23rem) {
+    .study-switch > label { padding-inline: .35rem; }
+    th { width: 5rem; }
+  }
+</style>

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { amounts, reviewPrompt, reviewVersion, uri } from '../../examples/mcp/minimal/pr-review/handlers.mjs';
+import { amounts, reviewPrompt, reviewVersion, uri } from '../src/lib/pr-review.mjs';
 
 test('切换目标改变审查指令，保留同一条 PR 资源链接', () => {
   const [boundary, tests] = ['boundary', 'tests'].map(focus => reviewPrompt({ focus }).messages);

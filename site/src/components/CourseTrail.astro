@@ -5,7 +5,7 @@ const course = courseFor(id);
 ---
 
 {course && <nav aria-label={course.title + '学习路线'} data-pagefind-ignore>
-  <a class="overview" href={course.overview} aria-current={course.overview === Astro.url.pathname ? 'page' : undefined}>{course.title}</a>
+  {course.overview !== course.steps[0].href && <a class="overview" href={course.overview} aria-current={course.overview === Astro.url.pathname ? 'page' : undefined}>{course.title}</a>}
   <ol>
     {course.steps.map(({ slug, title, href, detail }) => <li>
       <a href={href} title={detail} aria-current={slug === id ? 'page' : undefined}>{title}</a>

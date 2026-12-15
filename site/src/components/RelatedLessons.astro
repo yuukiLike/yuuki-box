@@ -4,27 +4,16 @@ import { pageMetadata } from '../lib/navigation.mjs';
 const links = connectionsFor(Astro.locals.starlightRoute.entry.id);
 ---
 
-{links.length > 0 && <nav aria-label="知识关联" data-pagefind-ignore>
-  <h2>关联阅读</h2>
-  <ul>
-    {links.map(({ concept, question, target, href }) => <li>
-      <a href={href} title={pageMetadata(target)?.label}>
-        <strong>{concept}</strong>
-        <span>{question}</span>
-        <span aria-hidden="true">↗</span>
-      </a>
-    </li>)}
-  </ul>
+{links.length > 0 && <nav aria-label="关联阅读" data-pagefind-ignore>
+  <span>关联阅读</span>
+  {links.map(({ concept, question, target, href }) =>
+    <a href={href} title={question} aria-label={concept + ' · ' + pageMetadata(target)?.label}>
+      {concept}<span aria-hidden="true"> ↗</span>
+    </a>)}
 </nav>}
 
 <style>
-  nav { margin-top: 1.75rem; }
-  h2 { font-size: .875rem; color: var(--sl-color-gray-2); }
-  ul { list-style: none; margin: .5rem 0 0 .3rem; padding: 0; }
-  li { position: relative; padding-inline-start: 1rem; }
-  li::before { content: ''; position: absolute; left: 0; top: 0; width: 1rem; height: 50%; border: solid var(--sl-color-gray-5); border-width: 0 0 1px 1px; border-bottom-left-radius: .35rem; }
-  li:not(:last-child)::after { content: ''; position: absolute; left: 0; top: 0; height: 100%; border-left: 1px solid var(--sl-color-gray-5); }
-  a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: .65rem; text-decoration: none; padding: .45rem .6rem; color: var(--sl-color-gray-1); border-radius: .4rem; font-size: .875rem; line-height: 1.65; }
-  a:is(:hover, :focus-visible) { background: var(--yuuki-nav-hover); text-decoration: underline; }
-  strong, span:last-child { color: var(--sl-color-text-accent); font-size: .8rem; white-space: nowrap; }
+  nav { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem 1rem; margin-top: 1.5rem; font-size: .82rem; color: var(--yuuki-muted); }
+  a { color: var(--sl-color-text-accent); text-underline-offset: .2em; white-space: nowrap; padding-block: .3rem; text-decoration: none; }
+  a:hover, a:focus-visible { text-decoration: underline; }
 </style>

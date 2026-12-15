@@ -26,7 +26,7 @@ const traces = await Promise.all(scenarios.map(async ([id, label]) => ({ id, lab
           <span>请求模型 {rounds} 次，{status === 'answered' ? '收到最终回答' : '到达轮数上限'}</span>
         </li>
       </ol>
-      <p>{id === 'success' ? '预算已核算，文件未保存。哪条工具回执能证明这一点？'
+      <p>{id === 'success' ? '预算已核算，文件未保存。'
         : id === 'bad-json' ? '模型可以回答“读取失败”。虽然终态相同，这次连预算也没有算出来。'
         : '每次读取都成功了，但模型一直重复请求，始终没有计算或保存。'}</p>
     </figure>

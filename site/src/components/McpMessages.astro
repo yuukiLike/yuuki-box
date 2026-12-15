@@ -1,0 +1,52 @@
+---
+import { cacheLabel, footerUri, getCacheStats, snapshotKey } from '../../../examples/mcp/codex-cache-statusline/src/cache';
+
+const counts = { inputTokens: 200, cachedInputTokens: 100 };
+const label = cacheLabel({ input_tokens: counts.inputTokens, cached_input_tokens: counts.cachedInputTokens, cache_write_input_tokens: 0 });
+const methods = [
+  { title: '发现入口', method: 'tools/list', request: '列出可用工具', reply: '工具名、参数规则和页脚地址',
+    fields: { name: 'get_cache_stats', _meta: { 'openai/ui': { entrypoints: [{ type: 'statusline', resourceUri: footerUri }] } } },
+    source: '返回的工具描述（节选）' },
+  { title: '计算比例', method: 'tools/call', request: '传入总数 200、命中 100', reply: getCacheStats(counts).content[0].text,
+    fields: { name: 'get_cache_stats', arguments: counts }, source: '请求参数' },
+  { title: '刷新页脚', method: 'resources/read', request: '按 URI 读取，带上对话快照', reply: `页脚内容 · ${label}`,
+    fields: { uri: footerUri, _meta: { [snapshotKey]: { thread: { id: '…' } } } }, source: '请求参数（节选）' },
+];
+---
+
+<fieldset class="study-switch" aria-label="MCP 消息">
+  {methods.map(({ title, method, request, reply, fields, source }, i) => <>
+    <label><input name="message" type="radio" checked={i === 0} />{title}</label>
+    <figure class="study-view">
+      <div class="pair"><b>Codex 客户端</b><b>cache-stats</b></div>
+      <div class="exchange">
+        <code>{method}</code>
+        <span class="arrow" aria-label="客户端发送"></span>
+        <span>{request}</span>
+        <span class="arrow back" aria-label="服务端返回"></span>
+        <strong>{reply}</strong>
+      </div>
+      <details>
+        <summary>{source}</summary>
+        <pre>{JSON.stringify(fields, null, 2)}</pre>
+      </details>
+    </figure>
+  </>)}
+</fieldset>
+
+<style>
+  figure { font-size: .85rem; line-height: 1.6; }
+  .pair { display: flex; justify-content: space-between; margin-top: .5rem; color: var(--topic-sky); }
+  b:last-child, strong { color: var(--topic-emerald); }
+  .exchange { margin: .35rem 2.5rem .7rem; padding: .25rem 0; border-inline: 1px dashed var(--sl-color-gray-4); text-align: center; }
+  .arrow { display: block; border-top: 1.5px solid; color: var(--topic-sky); margin-block: .6rem; position: relative; }
+  .arrow::after { content: ''; position: absolute; width: .45rem; height: .45rem; border-top: 1.5px solid; border-right: 1.5px solid; top: -1px; right: .08rem; transform: translateY(-50%) rotate(45deg); }
+  .back { transform: rotate(180deg); color: var(--topic-emerald); margin-top: 1rem; }
+  code { color: var(--topic-sky); font: 600 .88rem/1.65 var(--sl-font-mono); }
+  summary { cursor: pointer; color: var(--sl-color-text-accent); }
+  pre { font: .8rem/1.6 var(--sl-font-mono); margin: .5rem 0 0; padding: .7rem; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--sl-color-bg); border-radius: .4rem; }
+  @container (max-width: 23rem) {
+    .exchange { margin-inline: 1rem; }
+    .study-switch > label { flex: 1; text-align: center; padding-inline: .1rem; }
+  }
+</style>

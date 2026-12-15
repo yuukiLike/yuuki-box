@@ -5,7 +5,7 @@
 先预测结果，改变一个条件，再用实际输出解释差异。
 
 1. [模型与 Agent](docs/ai-from-scaling/README.md)　为什么模型能答完，文件却没保存？从字符预测学到工具执行与验收。
-2. [MCP 工具](docs/mcp-projects/README.md)　换个进程还能读到记录吗？从读写同一个文件学到接入外部服务。
+2. [MCP 工具](docs/mcp-projects/README.md)　用同一个服务计算缓存命中率，再把结果显示在 Codex 页脚。
 3. [应用通信](docs/ai-communication/README.md)　客户端超时后，服务端做了什么？沿着一条笔记请求追踪结果。
 
 三条路线可独立开始。在仓库根目录运行 `pnpm run` 查看命令。

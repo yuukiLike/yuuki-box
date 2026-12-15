@@ -4,8 +4,6 @@ next: false
 
 # 5 · 连接 Codex，完成第一次真实查询
 
-验收第一道门槛是未登录请求被拒绝。随后才检查 OAuth、一次真实工具调用，以及结果里的天气时间与来源。
-
 [![Codex 风格对话中显示上海当前天气、数据时间和来源，所有天气值均为示例](../../../site/public/diagrams/weather-mcp/04-result.svg)](../../../site/public/diagrams/weather-mcp/04-result.svg)
 
 <div class="heading-alias" id="1-把代码放进自己的练习工程" aria-hidden="true"></div>
@@ -31,7 +29,7 @@ deno check --config supabase/functions/weather-mcp/deno.json supabase/functions/
 
 前端安装 `@supabase/supabase-js@2.118.0`，在 `/oauth/consent` 实际加载 HTML 和 `consent.ts`；Supabase 不会自动发现磁盘文件。
 
-## 2. 应用数据库与 Auth 配置
+## 2. 配置数据库和 Auth
 
 先在 Dashboard 创建**独立练习项目**。将 Hook SQL 中的 `YOUR_PROJECT_REF` 换成真实项目引用，再连接 CLI：
 
@@ -120,7 +118,8 @@ codex mcp login weather --scopes openid
 
 核对城市、时间、单位，再检查最终回答；工具成功与展示正确分别验收。
 
-### 接入 Pi
+<details id="接入-pi">
+<summary>接入 Pi</summary>
 
 按第二课启用动态客户端注册，填入部署后的 MCP URL，再发起登录。
 
@@ -131,6 +130,8 @@ pi mcp login weather
 ```
 
 Pi 从服务的元数据发现 `openid` scope。完成浏览器同意后，回到 Pi 检查 `/mcp`，用上面的提示验证天气与署名。真实部署的 OAuth 回调待联调。[Pi OAuth 文档](https://docs.pi.dev/latest/mcp#authenticate-with-oauth)
+
+</details>
 
 <div class="heading-alias" id="6-验证几种会真的遇到的失败" aria-hidden="true"></div>
 
@@ -155,7 +156,8 @@ Pi 从服务的元数据发现 `openid` scope。完成浏览器同意后，回�
 
 <div class="heading-alias" id="7-让普通用户不用输入命令" aria-hidden="true"></div>
 
-## 7. 打包插件连接入口
+<details>
+<summary>选读 · 打包插件连接入口</summary>
 
 CLI 用于开发联调；服务通过后，将名称、说明、MCP URL、OAuth 配置打包为插件，后端不变。
 
@@ -180,7 +182,9 @@ CLI 用于开发联调；服务通过后，将名称、说明、MCP URL、OAuth 
 
 插件仍需发布审核，不能代替用户授权或保存 Apple 私钥。[OpenAI 插件打包](https://developers.openai.com/plugins/build/plugins)、[OAuth 接入](https://developers.openai.com/plugins/build/auth)
 
-## 8. 最终体验单独验收
+</details>
+
+## 7. 核对最终显示
 
 - 第一次连接只有必要的登录与同意步骤，没有复制 token。
 - 用户拒绝后仍保持未连接；允许后能回到 Codex 继续查询。
@@ -193,26 +197,11 @@ Host 若不能稳定显示标识，需补展示界面并重验；工具 descript
 
 <div class="heading-alias" id="本次文档交付的验证记录" aria-hidden="true"></div>
 
-## 文档验证记录
+<details>
+<summary>文档验证记录</summary>
 
-以下为仓库教程的检查记录，不代表实际云端服务验收。整理日期：2026-10-26。
+2026-10-26 已完成文档构建、SVG 检查、固定依赖下的 TypeScript 检查和 13 项 MCP SDK 模拟请求检查。
 
-| 项目 | 状态 |
-| --- | --- |
-| 文档站检查、构建与导航链接 | Astro check：0 errors / warnings / hints；构建 88 页，检查新增 6 页的内部链接、锚点与资源 |
-| SVG 解析、渲染与可读性 | 4 张 SVG 均可解析，含标题与描述；已渲染为图片检查排版 |
-| 固定版本依赖下的 TypeScript 示例 | 从文档提取，使用 TypeScript 6.0.3 严格类型检查通过；Deno API 使用最小声明，未声称执行过真实 Deno 部署 |
-| 实际 MCP SDK + 模拟云端请求 | 13 项检查通过，覆盖 token 校验、权限、工具发现、参数、额度拒绝、Apple JWT、上游错误与数据校验；未模拟证明 SQL 并发正确性 |
-| Supabase migrations、Hook、邮件登录与 OAuth 回调 | 未使用真实项目执行 |
-| Apple 密钥、真实天气与调用额度 | 未使用真实凭证执行 |
-| Codex 中的最终标识显示、刷新与撤销 | 未真实联调；图为预期体验示意 |
+尚未验证真实数据库迁移与并发额度、OAuth 回调、Apple 凭证、Codex 来源显示、令牌刷新与撤销。
 
-检查在临时目录运行，未加天气依赖或读取账号凭据；缺 `site` 的既有警告仅跳过 sitemap。
-
-<div class="heading-alias" id="到这里就停" aria-hidden="true"></div>
-
-## 验收标准
-
-先让获准用户经浏览器授权查到上海当前天气、时间和来源，再验失败分支，最后扩展预报与城市搜索。
-
-[上一课](04-mcp-server.md) · [目录](README.md)
+</details>

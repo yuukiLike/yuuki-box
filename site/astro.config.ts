@@ -6,7 +6,10 @@ import { starlightSidebar } from './src/lib/navigation.mjs';
 
 export default defineConfig({
   trailingSlash: 'always',
-  redirects: { '/labs/mac-terminal/': '/labs/mac-shortcuts/' },
+  redirects: {
+    '/labs/mac-terminal/': '/labs/mac-shortcuts/',
+    '/ai-from-scaling/00-minimal-mcp/': '/mcp-projects/',
+  },
   markdown: { processor: unified({ remarkPlugins: [repositoryMarkdown] }) },
   vite: { server: { fs: { allow: ['..'] } } },
   integrations: [

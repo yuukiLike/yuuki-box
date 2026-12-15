@@ -1,10 +1,9 @@
 import { McpServer } from '@modelcontextprotocol/server';
 import { serveStdio } from '@modelcontextprotocol/server/stdio';
 import { z } from 'zod';
+import { cacheLabel, footerUri, getCacheStats, snapshotKey } from './cache.js';
 import { readLatestModelUsage, threadIdSchema } from './latest-model-usage.js';
 
-const footerUri = 'ui://codex-cache-statusline/footer';
-const snapshotKey = 'com.openai/codex-statusline-state';
 const tokenCount = z.int().nonnegative();
 const optionalTokenCount = tokenCount.optional().catch(undefined);
 const footerSnapshotSchema = z.object({
@@ -40,11 +39,6 @@ const tierLabels = new Map([
   ['ultrafast', 'Ultrafast'],
 ]);
 
-function cacheHitRate(inputTokens: number, cachedInputTokens: number) {
-  if (cachedInputTokens > inputTokens) return undefined;
-  return inputTokens === 0 ? null : cachedInputTokens / inputTokens;
-}
-
 function statusText(label: string | undefined, color: 'status-mode' | 'status-model' | 'status-state' | 'status-usage') {
   return label ? { type: 'text' as const, props: { color }, children: [label] } : undefined;
 }
@@ -62,12 +56,7 @@ async function renderFooter(state: unknown) {
     output_tokens: output,
   } = usage?.total ?? {};
   const latest = id ? await readLatestModelUsage(id) : undefined;
-  const hasCacheUsage = cached || written || latest?.cached_input_tokens || latest?.cache_write_input_tokens;
-  // Codex's input_tokens already includes cache reads and writes.
-  const hitRate = latest && hasCacheUsage
-    ? cacheHitRate(latest.input_tokens, latest.cached_input_tokens)
-    : undefined;
-  const cache = statusText(typeof hitRate === 'number' ? `CH${(hitRate * 100).toFixed(1)}%` : 'CH —', 'status-usage');
+  const cache = statusText(cacheLabel(latest, cached, written), 'status-usage');
   const hasInputCounts = input !== undefined && cached !== undefined;
   const usedTokens = hasInputCounts && cached <= input && output !== undefined
     ? input - cached + output
@@ -112,21 +101,7 @@ serveStdio(() => {
     }),
     annotations: { readOnlyHint: true, openWorldHint: false },
     _meta: { 'openai/ui': { entrypoints: [{ type: 'statusline', resourceUri: footerUri }] } },
-  }, ({ inputTokens, cachedInputTokens }) => {
-    const hitRate = cacheHitRate(inputTokens, cachedInputTokens);
-    if (hitRate === undefined) {
-      return {
-        isError: true,
-        content: [{ type: 'text', text: '缓存 token 数不能大于总输入 token 数。' }],
-      };
-    }
-
-    const result = { hitRate };
-    return {
-      content: [{ type: 'text', text: JSON.stringify(result) }],
-      structuredContent: result,
-    };
-  });
+  }, getCacheStats);
 
   server.registerResource('cache-statusline', footerUri, { mimeType: 'application/json' }, async (uri, { mcpReq }) => {
     const footer = await renderFooter(mcpReq._meta?.[snapshotKey]);

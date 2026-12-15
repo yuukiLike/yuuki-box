@@ -1,4 +1,4 @@
-// 网页和 MCP 服务共用的三个回调。fixed 只在对照修复时开启。
+// 对照两版运费函数，供网页生成审查指令、资源和测试结果。
 export const uri = 'review://pulls/42';
 export const amounts = [99, 100, 101];
 

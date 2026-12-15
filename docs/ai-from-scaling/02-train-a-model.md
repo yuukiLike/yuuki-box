@@ -1,7 +1,5 @@
 # 训练一个字符语言模型
 
-[上一课](01-understand-models.md)看到“猫吃”和“鸟吃”能选中不同的分数行。这一课先固定行数，只增加训练轮数。再换一张更大的表，检查模型能学到什么。
-
 使用 Node.js ≥22.22 和 pnpm 11.14，在仓库根目录运行。[实验源码](labs/tiny-model.mjs)
 
 <div class="heading-alias" id="前五分钟-先看训练之前" aria-hidden="true"></div>
@@ -22,37 +20,24 @@ epoch 0: train=3.1781, validation=3.1781
 
 词表有 24 项，含一个边界标记。27 句用于训练，另留 9 句验证。初始分数均为 0，字符概率为 `1/24`，训练与验证 loss 均约 `ln(24) = 3.1781`。
 
-此时生成可能立刻停止，也可能输出杂乱字符。
-
-记录“鱼”的初始概率，约 4.2%。此时 24 项并列，终端只显示排在前面的 3 项。
+初始「鱼」与其他字符并列，概率约 4.2%。终端只列前三项。
 
 <div class="heading-alias" id="第二十五到三十五分钟-真正训练并检查结果" aria-hidden="true"></div>
 
 ## 2. 训练并核对结果
 
-执行默认的 120 个 epoch（每轮遍历训练样本）：
-
-```bash
+```sh
 pnpm model:train-character-model --context 1
 ```
 
-每 30 轮核对一次损失。训练句用于更新分数，验证句用来检查这些分数在别的句子上是否也有用。两组句子共享短片段，这里只能检查相似的输入。
+每轮（epoch）遍历一次训练样本。训练句用于调整分数，验证句只测效果。两组句子共享短片段，结果只反映相似输入。
 
-先核对第一行。第二行留到下一个实验。
+| 上下文 | 120 轮训练损失 | 验证损失 |
+| --- | ---: | ---: |
+| 一个字 | 0.6448 | 0.6771 |
+| 两个字 | 0.4839 | 0.5023 |
 
-| 配置 | 初始训练 loss | 第 120 个 epoch 训练 loss | 第 120 个 epoch 验证 loss |
-| --- | --- | --- | --- |
-| 看前一个字 | 3.1781 | 0.6448 | 0.6771 |
-| 看前两个字 | 3.1781 | 0.4839 | 0.5023 |
-
-“吃”后面是“鱼”的概率从 4.2% 升到 24.9%。训练损失已经很低，为什么仍会生成“小狗吃鱼”？
-
-<details class="qa">
-<summary>对照三个输入，找出模型缺少的信息</summary>
-
-模型只看“吃”，所以猫、鸟、狗都可能接“鱼”。再训练 120 轮也无法从这一行判断前面是哪种动物。可以改变模型能看到的范围，再检验这个解释。
-
-</details>
+训练后，「吃」接「鱼」的概率升到 24.9%。一字模型仍看不到动物名。
 
 <div class="heading-alias" id="第三十五到四十五分钟-改变上下文再生成" aria-hidden="true"></div>
 
@@ -62,13 +47,9 @@ pnpm model:train-character-model --context 1
 pnpm model:train-character-model --context 2
 ```
 
-现在三种上下文对应不同分数行。固定配置下，“猫吃”后“鱼”约占 96.9%，“鸟吃”后“虫”约占 98.0%；先核对终端概率，再读生成文本。
+「猫吃」接「鱼」的概率为 96.9%。可见范围扩大时，参数也从 576 个增加到 13,824 个。要单独观察训练轮数的作用，保持上下文长度不变。
 
-生成时先取上下文，算出概率，再抽一个字符并追加到历史。遇边界结束，最多生成 50 字。<mark class="key">生成不调用训练</mark>。
-
-固定种子便于对照，仍可能抽中低概率错误字符。
-
-上下文从一字扩到两字时，参数从 576 个增加到 13,824 个。两个模型的损失差异同时受到可见范围和参数量影响。要单独观察训练轮数的作用，保持模型结构和数据不变。
+生成时按概率抽取字符，遇边界或达到 50 字时停止。固定种子便于复现。
 
 <details id="training-epochs">
 <summary>固定上下文，比较训练轮数</summary>
@@ -85,15 +66,13 @@ pnpm model:train-character-model --context 2 --epochs 30
 
 ## 4. 保存模型再加载
 
-创建一个临时目录，在同一终端继续```bash
+```bash
 AI_LAB_DIR=$(mktemp -d)
 pnpm model:train-character-model --context 2 --save "$AI_LAB_DIR/model.json"
 pnpm model:train-character-model --load "$AI_LAB_DIR/model.json"
 ```
 
-第二条训练并保存词表、上下文长度和分数表；第三条加载后只报告 loss、生成文本。已有文件拒绝覆盖。
-
-打开 JSON 指出参数，再在源码中找到语料。参数支持生成，不能按原句检索训练资料。
+保存内容包括词表、上下文长度与分数表。已有文件会拒绝覆盖。加载后只计算损失并生成文本。
 
 <details>
 <summary>选读：样本构造与参数更新</summary>
@@ -169,11 +148,4 @@ export function trainStep(model, { row, target }, rate) {
 
 </details>
 
-<details class="qa">
-<summary>把“猫吃”改成“狗吃”，分数表里的参数变了吗？</summary>
-
-加载同一份模型后，改变输入只会选中另一行。要改变参数，需要运行更新步骤。可以在源码里对照 `generate()` 与 `trainStep()`。
-
-</details>
-
-推理机制可选读 [Attention 与 KV Cache](../kv-cache/README.md)；沿[四小时路线](README.md)联读，则进入 [Agent 入门：搭建 Harness](03-build-a-harness.md)。
+[Attention 与 KV Cache](../kv-cache/README.md)
