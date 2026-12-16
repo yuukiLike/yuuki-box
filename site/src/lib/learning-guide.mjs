@@ -32,7 +32,6 @@ export const learningSteps = {
   'ai-communication/02-json-rpc': ['同时发出一快一慢两条请求。', '快请求先返回，两条结果仍各自配对。', '先运行'],
   'ai-communication/03-sse': ['用三种字节分片运行同一份事件流。', '三次都拼出「你好，RPC」和 `completed`。', '先运行'],
   'ai-communication/03-sse-http': ['启动本地服务，点「模拟断流重连」。', '请求带 `Last-Event-ID: 2`，收到 `completed` 后才完成。', '运行与断流测试'],
-  'ai-communication/04-mcp': ['找到 `resourceUri`，再选「读取页脚」。', '地址相同。读取返回 `custom footer`，调用工具返回空数组。', '同一服务的两条路径'],
   'ai-communication/05-failure': ['运行延迟读取，观察客户端超时后的服务端计数。', '能解释为什么两次都没等到结果，服务端却读了两次。', '先运行'],
   'ai-communication/06-yuuki': ['从 `run()` 跟到 `completion()`，再回到工具调用。', '能指出工具结果进入下一轮模型请求的位置。', '三个代码入口'],
   'ai-communication/weather-mcp': ['对照同意页上的「拒绝」和「允许连接」。', '拒绝时连接中止，允许后还要核对查询资格和额度。', '一次查询经过两次鉴权'],
@@ -98,6 +97,7 @@ export const learningSteps = {
   'learning/ui-stability': ['对比 65 ms 和 395 ms 的界面。', '能解释为什么只延后显示取消按钮。'],
   'mcp-projects/pr-review': ['切换审查目标，再把 `>` 改成 `>=`。', 'PR 地址不变，只有 100 元订单的运费改变。', '哪笔订单多收了运费'],
   'mcp-projects/codex-cache-statusline': ['把命中数从 100 改成 150。', '工具返回 `0.75`，页脚显示 `CH75.0%`。', '工具和页脚从哪里取数'],
+  'mcp-projects/labx-stdio': ['在 `tools/list` 里找页脚地址。', '谁选地址、谁发请求、谁生成页脚？', '页脚已经显示，工具调用了几次'],
   'plan/first-mac-loop': ['从首轮清单找出输入、工具调用和回传。', '能分别圈出已构建项和还要运行验收的项。', '1. 首轮交付目标'],
   'research/zed-raycast-warp': ['为本地 Agent 选一个问题，例如如何保存一次执行。', '能指出可借鉴的产品机制与本项目仍待验证的假设。', '1. 结论与当前决策边界'],
   'side-by-side': ['打开完整方案并选一条执行路线。', '能从任务批准追到独立审查和草稿交付。'],
@@ -130,6 +130,7 @@ export function learningUrl(id, anchor = 'learning-step-start') {
 export function parseLearningFocus(raw) {
   try {
     const value = JSON.parse(raw);
+    if (value?.id === 'ai-communication/04-mcp') value.id = 'mcp-projects/labx-stdio';
     if (!value || !learningStep(value.id) || typeof value.label !== 'string'
       || !value.label.trim() || value.label.length > 180) return null;
     // 旧版只为进行中的任务保留续读入口。

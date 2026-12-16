@@ -1,93 +1,211 @@
 ---
-// mcp-box 的 progress-footer 经 LabX stdio 连接时的报文节选。编号取自同一次连接。
-const tool = {
-  name: 'footer_entry',
-  inputSchema: { type: 'object', properties: {} },
-  _meta: { 'openai/ui': { entrypoints: [{ type: 'statusline', resourceUri: 'ui://progress-footer/footer' }] } },
-};
-const entry = tool._meta['openai/ui'].entrypoints[0];
-const resource = { uri: entry.resourceUri, mimeType: 'application/json', text: JSON.stringify('custom footer') };
-const methods = [
+// 同一次 LabX 标准流连接的报文节选。前三组已能显示页脚，最后一组单独做对照。
+const tool = 'footer_entry';
+const uri = 'ui://progress-footer/footer';
+const footer = 'custom footer';
+const steps = [
   {
-    title: '列出工具', id: 0, method: 'tools/list', request: '获取工具目录', reply: '工具描述',
-    source: 'result.tools[0] 中的字段',
+    title: '连接服务', id: 'server-discover-probe-1', method: 'server/discover',
+    action: '连接标准流', response: '版本与能力', outcome: '连接就绪', sdk: 'connect',
+    question: '连接时，客户端先问什么？',
     fields: [
-      ['name', tool.name],
-      ['inputSchema', JSON.stringify(tool.inputSchema)],
-      ['_meta["openai/ui"].entrypoints[0]', `type = ${entry.type}\nresourceUri = ${entry.resourceUri}`],
+      ['客户端', 'labx-client'],
+      ['服务名称', 'progress-footer'],
+      ['supportedVersions', '["2026-07-28"]'],
+      ['capabilities', 'resources, tools'],
     ],
+    note: '这次自动协商确认服务支持资源和工具。具体有哪些工具，还要再问一次。',
+    source: 'LabX · server/client/connection.js', fn: 'handshake()',
   },
   {
-    title: '读取页脚', id: 1, method: 'resources/read', request: '按地址读取', reply: JSON.parse(resource.text),
-    source: '执行 registerResource 的回调',
+    title: '列出工具', id: 0, method: 'tools/list',
+    action: '加载工具目录', response: '描述和 _meta', outcome: '取得工具目录', sdk: 'listTools',
+    local: '选出 resourceUri', actor: 'host',
+    question: '还没调用工具，地址从哪来？',
     fields: [
-      ['params.uri', resource.uri],
-      ['result.contents[0].mimeType', resource.mimeType],
-      ['result.contents[0].text', resource.text],
+      ['result.tools[0].name', tool],
+      ['inputSchema', '{"type":"object","properties":{}}'],
+      ['_meta["openai/ui"]', 'entrypoints[0].type = statusline'],
+      ['resourceUri', uri],
     ],
+    note: 'LabX 从工具描述里选出 statusline 入口。此时只拿到了地址，工具回调和资源回调都还没执行。',
+    source: 'LabX · web/mcp/requests.js', fn: 'footerUri(tools)',
   },
   {
-    title: '调用工具', id: 2, method: 'tools/call', request: '按工具名调用', reply: '空数组',
-    source: '执行 registerTool 的回调',
+    title: '读取页脚', id: 1, method: 'resources/read',
+    action: '点击读取页脚', response: 'contents', outcome: footer, sdk: 'readResource',
+    local: 'renderFooter()', actor: 'server',
+    question: '谁把地址变成了文字？',
     fields: [
-      ['params.name', tool.name],
+      ['params.uri', uri],
+      ['result.contents[0].mimeType', 'application/json'],
+      ['result.contents[0].text', JSON.stringify(footer)],
+      ['解析后的文字', footer],
+    ],
+    note: 'Client 把刚才选中的地址发给 Server。资源回调生成文字，LabX 收到结果时还没有发过 tools/call。',
+    source: '页脚服务 · src/server.ts', fn: 'registerResource()',
+  },
+  {
+    title: '调用工具', id: 2, method: 'tools/call',
+    action: '选择 footer_entry', response: 'content: []', outcome: '返回空数组', sdk: 'callTool',
+    local: '执行工具回调', actor: 'server',
+    question: '为什么这次没拿到页脚？',
+    fields: [
+      ['params.name', tool],
       ['params.arguments', '{}'],
       ['result.content', '[]'],
     ],
+    note: '这次按名称调用工具。回调返回空数组，表示没有内容要展示。上一步生成页脚的资源回调没有再执行。',
+    source: '页脚服务 · src/server.ts', fn: 'registerTool()',
   },
 ];
 ---
 
-<fieldset class="study-switch" aria-label="在 LabX 中选择操作">
-  {methods.map(({ title, id, method, request, reply, fields, source }, i) => <>
-    <label><input name="message" type="radio" checked={i === 0} />{title}</label>
-    <figure class="study-view">
-      <div class="pair">
-        <b>LabX<span>Host 内的 Client</span></b>
-        <b>progress-footer<span>MCP Server</span></b>
-      </div>
-      <div class="exchange">
+<fieldset class="trace">
+  <legend>LabX 通信时序<span>点选步骤，在<em>右侧</em><em>下方</em>核对报文</span></legend>
+  <div class="sequence">
+    <div class="roles">
+      <b>Host<small>LabX</small></b>
+      <b>Client<small>SDK</small></b>
+      <b>Server<small>progress-footer</small></b>
+    </div>
+    {steps.map(({ title, id, method, action, response, outcome, sdk, actor, local, question, fields, note, source, fn }) => <>
+      <label class:list={['stage', { optional: method === 'tools/call' }]}>
+        <input type="radio" name="message" value={method} checked={method === 'tools/list'}
+          aria-label={title + ' · ' + method} aria-controls={'packet-' + id} />
+        {method === 'tools/call' && <span class="compare">独立对照</span>}
+        <span class="event left">{action}</span>
+        <span class="event right method">{method}</span>
+        {actor === 'server' && <span class="local right">{local}</span>}
+        <span class="event right back">{response}</span>
+        <span class="event left back">{outcome}</span>
+        {actor === 'host' && <span class="local left">{local}</span>}
+        {method === 'resources/read' && <span class="checkpoint">页脚已显示 · 工具调用 0 次</span>}
+      </label>
+      <section class="packet" id={'packet-' + id} aria-label={title + '的报文节选'}>
+        <header><b>{title}</b><span>id {id}</span></header>
         <code>{method}</code>
-        <span class="arrow" aria-label="客户端发送"></span>
-        <span>{request} · id {id}</span>
-        <span class="arrow back" aria-label="服务端返回"></span>
-        <strong>{reply} · id {id}</strong>
-      </div>
-      <div class="fields">{source}</div>
-      <dl>
-        {fields.map(([path, value]) => <div>
-          <dt>{path}</dt>
-          <dd>{value}</dd>
-        </div>)}
-      </dl>
-    </figure>
-  </>)}
+        <strong>{question}</strong>
+        <dl>
+          {fields.map(([name, value]) => <div>
+            <dt>{name}</dt>
+            <dd class:list={{ address: value === uri }}>{value}</dd>
+          </div>)}
+        </dl>
+        <p>{note}</p>
+        <footer>
+          <span>SDK 对应方法</span>
+          <code>client.{sdk}()</code>
+          <span>{source}</span>
+          <code>{fn}</code>
+        </footer>
+      </section>
+    </>)}
+  </div>
 </fieldset>
 
 <style>
-  /* 三组报文共用一行，切换时正文位置保持不变。 */
-  .study-switch { display: grid; grid-template-columns: repeat(3, max-content) 1fr; }
-  .study-switch > label { grid-row: 1; }
-  .study-view { grid-area: 2 / 1 / 3 / -1; }
-  .study-switch > label:has(input:not(:checked)) + .study-view { display: block; visibility: hidden; }
-  figure { font-size: .85rem; line-height: 1.6; }
-  .pair { display: flex; justify-content: space-between; margin-top: .5rem; color: var(--topic-sky); }
-  .pair span { display: block; color: var(--yuuki-muted); font-weight: 400; font-size: .76rem; }
-  b:last-child { text-align: right; }
-  b:last-child, strong { color: var(--topic-emerald); }
-  .exchange { margin: .35rem 2.5rem .7rem; padding: .25rem 0; border-inline: 1px dashed var(--sl-color-gray-4); text-align: center; }
-  .arrow { display: block; border-top: 1.5px solid; color: var(--topic-sky); margin-block: .6rem; position: relative; }
-  .arrow::after { content: ''; position: absolute; width: .45rem; height: .45rem; border-top: 1.5px solid; border-right: 1.5px solid; top: -1px; right: .08rem; transform: translateY(-50%) rotate(45deg); }
-  .back { transform: rotate(180deg); color: var(--topic-emerald); margin-top: 1rem; }
-  code { color: var(--topic-sky); font: 600 .88rem/1.65 var(--sl-font-mono); }
-  .fields, dt { color: var(--yuuki-muted); }
-  dl { font: .8rem/1.6 var(--sl-font-mono); margin: .4rem 0 0; padding: .7rem; overflow-wrap: anywhere; background: var(--sl-color-bg); border-radius: .4rem; }
-  dl div + div { margin-top: .4rem; }
-  dd { margin: 0; white-space: pre-wrap; }
-  @container (max-width: 23rem) {
-    .exchange { margin-inline: 1rem; }
-    .study-switch { grid-template-columns: repeat(3, 1fr); }
-    .study-switch > label { text-align: center; padding-inline: .1rem; }
-    dl { font-size: .74rem; }
+  .trace {
+    --send: var(--topic-sky);
+    --return: var(--topic-emerald);
+    --focus: color-mix(in srgb, var(--topic-pink) 58%, var(--topic-sky));
+    --edge: 11%;
+    min-width: 0; margin: 0; border: none; padding: 0; font-size: .85rem; line-height: 1.5;
+  }
+  legend { padding: 0; color: var(--sl-color-white); font-weight: 600; margin-bottom: .6rem; }
+  legend span { margin-left: .7rem; color: var(--yuuki-muted); font-size: .78rem; font-weight: 400; }
+  legend em { font-style: normal; }
+  legend em:last-child { display: none; }
+  .sequence { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); column-gap: 1rem; }
+  .roles, .stage { grid-column: 1; }
+  .roles { display: grid; grid-template-columns: 1fr 1fr 1fr; text-align: center; color: var(--focus); }
+  .roles b { padding-bottom: .35rem; }
+  .roles b:first-child { justify-self: start; width: calc(6 * var(--edge)); color: var(--send); }
+  .roles b:last-child { justify-self: end; color: var(--return); }
+  small { display: block; font-size: .75rem; font-weight: 400; color: var(--yuuki-muted); }
+  .stage {
+    position: relative; display: flex; flex-direction: column; justify-content: center;
+    padding: .23rem var(--edge) .55rem; margin: 0; cursor: pointer; border-radius: .45rem;
+    background: repeating-linear-gradient(var(--sl-color-gray-4) 0 3px, transparent 3px 6px)
+      center top / 1px 100% no-repeat;
+  }
+  .stage::before {
+    content: ''; position: absolute; inset: 0 var(--edge);
+    border-inline: 1px dashed var(--sl-color-gray-4); pointer-events: none;
+  }
+  .stage:hover { background-color: var(--yuuki-hover); }
+  .stage:has(:checked) {
+    background-color: color-mix(in srgb, var(--focus) 8%, transparent);
+    box-shadow: inset 3px 0 var(--focus);
+  }
+  .stage:has(:focus-visible) { outline: 2px solid var(--sl-color-text-accent); outline-offset: 1px; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+  .left { align-self: flex-start; }
+  .right { align-self: flex-end; }
+  .event, .local { position: relative; min-width: 0; text-align: center; font-size: .79rem; }
+  .event { width: 50%; padding: .2rem 0 .08rem; color: var(--send); border-bottom: 1.5px solid; }
+  .event::after {
+    content: ''; position: absolute; right: .05rem; bottom: -.24rem; width: .43rem; height: .43rem;
+    border-top: 1.5px solid; border-right: 1.5px solid; transform: rotate(45deg);
+  }
+  .method { font-family: var(--sl-font-mono); font-weight: 600; }
+  .back { border-bottom-style: dashed; color: var(--return); }
+  .back::after { right: auto; left: .05rem; transform: rotate(-135deg); }
+  .local, .compare {
+    margin-top: .4rem; padding: .12rem .36rem; border-radius: .25rem; font-size: .75rem;
+    background: color-mix(in srgb, var(--focus) 9%, var(--sl-color-bg)); color: var(--focus);
+  }
+  .local.left { margin-left: -9%; }
+  .local.right { margin-right: -9%; }
+  .checkpoint {
+    margin-top: .65rem; align-self: center; padding: .12rem .5rem; font-size: .78rem; font-weight: 600;
+    color: var(--return); background: var(--sl-color-bg); border-radius: .25rem;
+  }
+  .optional { margin-top: .4rem; outline: 1px dashed var(--sl-color-gray-4); }
+  .compare { position: absolute; right: 16%; top: 0; color: var(--yuuki-muted); background: var(--sl-color-bg); }
+  .packet {
+    grid-area: 1 / 2 / span 5; min-width: 0; margin: 0; padding: .85rem; border-radius: .5rem;
+    background: var(--sl-color-bg); overflow-wrap: anywhere;
+  }
+  .stage:not(:has(:checked)) + .packet { visibility: hidden; }
+  .packet header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .15rem .5rem; color: var(--focus); }
+  .packet header span { color: var(--yuuki-muted); font: .72rem var(--sl-font-mono); }
+  .packet > code { display: block; margin-top: .3rem; font: 600 .95rem var(--sl-font-mono); color: var(--send); }
+  .packet strong { display: block; margin-block: 1.15rem .6rem; color: var(--sl-color-white); }
+  dl { padding-block: .65rem; margin: 0; border-block: 1px solid var(--yuuki-border); font: .76rem/1.6 var(--sl-font-mono); }
+  dl div + div { margin-top: .55rem; }
+  dt { color: var(--yuuki-muted); }
+  dd { margin: 0; color: var(--sl-color-white); }
+  .address { color: var(--return); font-weight: 600; }
+  p { margin-block: .65rem; line-height: 1.7; }
+  footer { padding-top: .65rem; border-top: 1px solid var(--yuuki-border); }
+  footer span { display: block; color: var(--yuuki-muted); font-size: .75rem; }
+  footer code { color: var(--sl-color-white); font: .78rem/1.65 var(--sl-font-mono); }
+  footer code + span { margin-top: .45rem; }
+  @container (max-width: 41rem) {
+    legend em:first-child { display: none; }
+    legend em:last-child { display: inline; }
+    .sequence { grid-template-columns: minmax(0, 1fr); }
+    .packet { grid-area: 6 / 1; margin-top: .8rem; }
+    .packet strong { margin-top: .7rem; }
+    dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .5rem; }
+    dl div + div { margin-top: 0; }
+  }
+  @container (min-width: 35rem) and (max-width: 41rem) {
+    .roles b:last-child { width: calc(6 * var(--edge)); }
+  }
+  @container (max-width: 22rem) {
+    .trace { --edge: 9%; }
+    .event, .local, .compare, small { font-size: .72rem; }
+    .local { padding-inline: .2rem; }
+    .roles b:first-child { width: auto; }
+    .roles b:last-child { min-width: 0; }
+    legend span { margin-left: .4rem; font-size: .72rem; }
+  }
+  @container (max-width: 18rem) {
+    .trace { --edge: 8%; }
+    .method { letter-spacing: -.025em; }
+    .packet { padding: .65rem; }
+    dl { font-size: .72rem; }
   }
 </style>

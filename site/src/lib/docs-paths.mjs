@@ -61,6 +61,9 @@ export default function repositoryMarkdown() {
 
     const step = learningStep(documentId(posix(relative(docsRoot, sourceFile))));
     if (step) {
+      // 仓库里直接读 Mermaid，网站由开头的交互实验展示同一张图。
+      tree.children = tree.children.filter((node) =>
+        !(node.type === 'code' && node.lang === 'mermaid' && node.meta === 'experiment'));
       const text = (node) => node.value ?? (node.children ?? []).map(text).join('');
       const start = tree.children.findIndex((node) => node.type === 'heading'
         && (step.section ? text(node) === step.section : node.depth === 2));

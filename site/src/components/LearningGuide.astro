@@ -26,7 +26,7 @@ const experiments: Record<string, typeof CacheStats> = {
   'mcp-projects/pr-review': McpReview,
   'kv-cache': PrefixCache,
   'mcp-projects/codex-cache-statusline': CacheStats,
-  'ai-communication/04-mcp': McpMessages,
+  'mcp-projects/labx-stdio': McpMessages,
 };
 const Experiment = experiments[id];
 const experiment = prediction || training || Experiment;

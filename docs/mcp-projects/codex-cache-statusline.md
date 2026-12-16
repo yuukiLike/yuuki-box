@@ -74,4 +74,6 @@ printf '%s\n' "$PWD/examples/mcp/codex-cache-statusline/dist/src/latest-model-us
 
 找不到提供方时检查实验开关和服务路径。读取超时按 F2 查看警告。恢复原生页脚时选择 **Default status line**。
 
-[用 LabX 对照两种请求](../ai-communication/04-mcp.md) · [Codex 页脚约定](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/skills/src/assets/samples/create-statusline/SKILL.md)
+页脚能显示，是否就说明 `get_cache_stats` 被调用过？下一章用 LabX 逐条核对请求。
+
+[Codex 页脚约定](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/skills/src/assets/samples/create-statusline/SKILL.md)

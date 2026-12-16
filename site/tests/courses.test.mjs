@@ -11,7 +11,10 @@ test('map steps follow the sidebar and all have a task', () => {
     'ai-from-scaling/03-build-a-harness', 'ai-from-scaling/04-experiments',
   ]);
   assert.deepEqual(paths[1], [
-    'mcp-projects/pr-review', 'mcp-projects/codex-cache-statusline',
+    'mcp-projects/pr-review', 'mcp-projects/codex-cache-statusline', 'mcp-projects/labx-stdio',
+  ]);
+  assert.deepEqual(paths[2], [
+    'ai-communication/01-rpc', 'ai-communication/02-json-rpc', 'ai-communication/03-sse', 'ai-communication/05-failure',
   ]);
   assert.equal(courses[1].overview, '/mcp-projects/pr-review/');
   for (const course of courses) {
@@ -27,7 +30,7 @@ test('map steps follow the sidebar and all have a task', () => {
   }
 });
 
-test('MCP has one chapter and its optional groups stay outside the two-lesson route', () => {
+test('MCP has one topic and its optional groups stay outside the three-lesson route', () => {
   const topics = navigation.filter(({ label }) => label?.startsWith('MCP'));
   assert.equal(topics.length, 1);
   const { items } = topics[0];

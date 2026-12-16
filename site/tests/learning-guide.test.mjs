@@ -21,6 +21,14 @@ test('every chapter and interactive lab has a concrete first action and stopping
   }
 });
 
+test('LabX 迁入 MCP 后，原来的续读位置指向第三章', () => {
+  const last = { id: 'ai-communication/04-mcp', label: 'MCP 工具调用与资源读取', anchor: '为什么启动命令里有两个-node' };
+  const saved = parseLearningFocus(JSON.stringify(last));
+  assert.equal(saved.id, 'mcp-projects/labx-stdio');
+  assert.equal(saved.anchor, last.anchor);
+  assert.equal(decodeURIComponent(learningUrl(saved.id, saved.anchor)), '/mcp-projects/labx-stdio/#为什么启动命令里有两个-node');
+});
+
 test('the last visited chapter keeps its return section', () => {
   const values = new Map();
   const storage = { setItem: (key, value) => values.set(key, value) };

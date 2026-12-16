@@ -86,3 +86,12 @@ test('a renamed task section is reported during rendering', () => {
   ] };
   assert.throws(() => repositoryMarkdown()(tree, { path: source }), /找不到当前任务的章节/);
 });
+
+test('the interactive experiment only replaces the marked Mermaid diagram', () => {
+  const diagram = { type: 'code', lang: 'mermaid', value: 'sequenceDiagram' };
+  const example = { type: 'code', lang: 'ts', value: 'server.registerTool()' };
+  const heading = { type: 'heading', depth: 2, children: [{ type: 'text', value: '页脚已经显示，工具调用了几次' }] };
+  const tree = { type: 'root', children: [heading, { ...diagram, meta: 'experiment' }, example, diagram] };
+  repositoryMarkdown()(tree, { path: resolve(docsRoot, 'mcp-projects/labx-stdio.md') });
+  assert.deepEqual(tree.children.slice(1), [heading, example, diagram]);
+});

@@ -9,6 +9,7 @@ export default defineConfig({
   redirects: {
     '/labs/mac-terminal/': '/labs/mac-shortcuts/',
     '/mcp-projects/': '/mcp-projects/pr-review/',
+    '/ai-communication/04-mcp/': '/mcp-projects/labx-stdio/',
     '/ai-from-scaling/00-minimal-mcp/': '/mcp-projects/pr-review/',
     '/ai-from-scaling/extra-mcp-typescript/': '/mcp-projects/codex-cache-statusline/#参数校验',
     '/ai-from-scaling/08-music-photo-mcp/': '/ai-from-scaling/07-music-space-mcp/#舞台预演',

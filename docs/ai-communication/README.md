@@ -12,7 +12,6 @@
 
 - [JSON-RPC](02-json-rpc.md) · 让后发的请求先返回
 - [SSE](03-sse.md) · 把分段到达的字节拼成事件
-- [MCP](04-mcp.md) · 在 LabX 对照调用工具和读取页脚
 - [超时与取消](05-failure.md) · 核对停止等待后的执行次数
 
 <details>

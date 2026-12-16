@@ -49,12 +49,13 @@ export const navigation = [
   {
     label: 'MCP 工具',
     color: 'sky',
-    course: { title: 'MCP 工具', question: '应用怎样读取代码、调用工具？' },
-    description: '用三笔订单审查 PR，再看页脚的缓存命中率。',
-    tags: [topic('PR 审查', 'mcp-projects/pr-review'), topic('缓存命中率与页脚', 'mcp-projects/codex-cache-statusline')],
+    course: { title: 'MCP 工具', question: '应用怎样调用工具、读取资源？' },
+    description: '用三笔订单审查 PR，计算缓存命中率，再用 LabX 追踪页脚请求。',
+    tags: [topic('PR 审查', 'mcp-projects/pr-review'), topic('缓存命中率与页脚', 'mcp-projects/codex-cache-statusline'), topic('LabX 通信时序', 'mcp-projects/labx-stdio')],
     items: [
       lesson(page('mcp-projects/pr-review', '用 MCP 审查 PR', ['Prompt', 'Resource', 'Tool'], '1 · 用 MCP 审查 PR'), '审查 PR', '找出多收运费的订单', 'check'),
       lesson(page('mcp-projects/codex-cache-statusline', '缓存命中率与 Codex 页脚', ['Tool', 'Resource', 'Hook'], '2 · 缓存命中率与页脚'), '计算缓存命中率', '对照工具结果与 Codex 页脚', 'meter'),
+      lesson(page('mcp-projects/labx-stdio', '用 LabX 追踪一次页脚读取', ['Host', 'Client', 'Server', 'stdio'], '3 · 用 LabX 追踪页脚读取'), '追踪页脚请求', '在 LabX 对照消息与回调', 'tools'),
       {
         label: '远程天气与授权',
         collapsed: false,
@@ -79,21 +80,20 @@ export const navigation = [
     label: '应用通信',
     color: 'sky',
     course: { title: '应用通信', question: '跨进程请求与响应' },
-    description: '从跨进程读笔记到流式返回，区分请求配对、工具调用、超时与取消。',
-    tags: [topic('RPC', 'ai-communication/01-rpc'), topic('JSON-RPC', 'ai-communication/02-json-rpc'), topic('SSE', 'ai-communication/03-sse'), topic('MCP', 'ai-communication/04-mcp'), topic('超时与取消', 'ai-communication/05-failure')],
+    description: '从跨进程读笔记到流式返回，观察请求配对、超时与取消。',
+    tags: [topic('RPC', 'ai-communication/01-rpc'), topic('JSON-RPC', 'ai-communication/02-json-rpc'), topic('SSE', 'ai-communication/03-sse'), topic('超时与取消', 'ai-communication/05-failure')],
     items: [
-      page('ai-communication', '通信课程总览：请求、流式响应与工具调用', ['协议课程']),
+      page('ai-communication', '通信课程总览 · 请求、事件流与超时', ['协议课程']),
       lesson(page('ai-communication/01-rpc', '1 · RPC：跨进程读取笔记', ['RPC']), '跨进程', '把读笔记交给服务端', 'rpc'),
       lesson(page('ai-communication/02-json-rpc', '2 · JSON-RPC：用 ID 匹配请求与响应', ['JSON-RPC']), '请求配对', '用 ID 对上结果', 'pair'),
       lesson(page('ai-communication/03-sse', '3 · SSE：接收事件并逐步显示结果', ['SSE', '流式响应']), '事件流', '分段接收内容', 'stream'),
-      lesson(page('ai-communication/04-mcp', '4 · MCP 工具调用与资源读取', ['MCP']), 'MCP 消息', '对照调用和读取', 'tools'),
-      lesson(page('ai-communication/05-failure', '5 · 通信失败：超时、取消与远端执行', ['超时', '取消']), '超时与取消', '核对远端执行次数', 'clock'),
+      lesson(page('ai-communication/05-failure', '4 · 超时、取消与远端执行', ['超时', '取消']), '超时与取消', '核对远端执行次数', 'clock'),
       {
         label: 'HTTP 重连与源码追踪',
         tags: ['断线重连', '项目源码'],
         items: [
           page('ai-communication/03-sse-http', 'HTTP SSE：断线重连与结束状态', ['SSE', '断线重连']),
-          page('ai-communication/06-yuuki', '6 · Yuuki：在项目中追踪通信路径', ['代码追踪']),
+          page('ai-communication/06-yuuki', '在 Yuuki 中追踪通信路径', ['代码追踪']),
         ],
       },
     ],
